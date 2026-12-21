@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Clínica Venus de Milo | Medicina Estética en Escazú y Heredia</title>
+<meta name="description" content="Medicina estética personalizada: facial, corporal y láser. Tecnología avanzada y equipo médico especializado. Resultados naturales. Escazú y Heredia, Costa Rica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --ink-soft:#2a2725;
+    --cream:#f7f1ec;
+    --blush:#ead9cf;
+    --sand:#d8c3b4;
+    --gold:#b08d6e;
+    --white:#fffdfb;
+    --muted:#6f6660;
+    --serif:'Playfair Display',Georgia,serif;
+    --script:'Pinyon Script',cursive;
+    --sans:'Jost',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,90%);margin-inline:auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
+  .lead{color:var(--muted);max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.8rem;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:.9rem;letter-spacing:.06em;transition:transform .2s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:var(--ink-soft)}
+  .btn-line{border:1px solid currentColor}
+  .btn-line:hover{background:var(--ink);color:var(--white)}
+  .btn svg{width:18px;height:18px}
+
+  /* NAV */
+  header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+  header.nav.solid{background:rgba(247,241,236,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand-mark{width:44px;height:44px;border-radius:50%;background:var(--white);border:1px solid var(--sand);display:grid;place-items:center}
+  .brand-mark{overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:cover}
+  .brand-txt{line-height:1}
+  .brand-txt small{display:block;font-family:var(--script);font-size:1.1rem;color:var(--gold)}
+  .brand-txt b{font-family:var(--serif);font-weight:600;letter-spacing:.14em;font-size:.95rem}
+  .menu{display:flex;gap:2rem;font-size:.85rem;letter-spacing:.08em}
+  .menu a{position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .25s}
+  .menu a:hover::after{width:100%}
+  .nav .btn{padding:.7rem 1.3rem;font-size:.8rem}
+  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+  .burger span{display:block;height:1.5px;background:var(--ink);margin:6px 8px;transition:.3s}
+
+  /* HERO */
+  .hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-12vw;top:8vh;width:62vw;height:62vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--white),var(--blush) 70%);z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:800;letter-spacing:-.01em;margin:1rem 0 .4rem}
+  .hero h1 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);font-size:.8em;display:block;margin-bottom:-.1em}
+  .hero .tag{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink-soft);margin-bottom:1.6rem}
+  .pills{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+  .pills span{border:1px solid var(--sand);padding:.35rem 1rem;border-radius:999px;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(255,255,255,.5)}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 24px 24px;background:#f3eee9;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,20,20,.45)}
+  .hero-art .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .hero-art .badge{position:absolute;left:-1px;bottom:28px;background:var(--white);padding:1rem 1.4rem;border-radius:0 16px 16px 0;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  .hero-art .badge b{font-family:var(--serif);font-size:1.6rem;display:block;line-height:1}
+  .hero-art .badge small{font-size:.75rem;color:var(--muted);letter-spacing:.08em}
+
+  /* STRIP */
+  .strip{background:var(--ink);color:var(--cream);padding:1.1rem 0;overflow:hidden;white-space:nowrap}
+  .strip-track{display:inline-flex;gap:3rem;animation:marq 28s linear infinite;font-family:var(--serif);font-size:1.15rem;font-style:italic}
+  .strip-track span::after{content:"✦";margin-left:3rem;color:var(--gold);font-style:normal}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:center}
+  .about-art{aspect-ratio:1;border-radius:50%;background:var(--white);border:1px solid var(--sand);display:grid;place-items:center;position:relative}
+  .about-art::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed var(--sand)}
+  .about-art .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.9rem);text-align:center;padding:16%;line-height:1.35}
+  .about-art .quote small{display:block;margin-top:1rem;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+  .value{border-top:1px solid var(--sand);padding-top:1rem}
+  .value b{font-family:var(--serif);font-size:1.15rem;font-weight:600;display:block;margin-bottom:.3rem}
+  .value p{font-size:.9rem;color:var(--muted)}
+
+  .about-photos{position:relative;aspect-ratio:1/1.05}
+  .about-photos img{position:absolute;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -30px rgba(20,20,20,.5)}
+  .about-photos .ph1{left:0;top:0;width:62%;height:86%}
+  .about-photos .ph2{right:0;bottom:0;width:50%;height:66%;border:6px solid var(--cream)}
+  .since{position:absolute;left:8%;bottom:2%;background:var(--ink);color:var(--cream);border-radius:18px;padding:.9rem 1.2rem;display:flex;gap:.7rem;align-items:center}
+  .since b{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--sand)}
+  .since span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+  /* SERVICES */
+  .services{background:var(--white)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{background:var(--cream);border-radius:22px;padding:2.4rem 2rem 2rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(20,20,20,.35)}
+  .card .num{font-family:var(--serif);font-size:4.5rem;line-height:1;color:var(--blush);position:absolute;right:1.4rem;top:1rem}
+  .card .ico{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:1.6rem}
+  .card .ico svg{width:26px;height:26px;stroke:var(--cream);fill:none;stroke-width:1.4}
+  .card h3{font-size:1.7rem;margin-bottom:.6rem}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+  .card ul{list-style:none;display:grid;gap:.45rem;font-size:.92rem}
+  .card li{display:flex;gap:.6rem;align-items:baseline}
+  .card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-2px)}
+  .card a{display:inline-block;margin-top:1.6rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+  /* PROMO */
+  .promo{background:var(--ink);color:var(--cream);padding:90px 0}
+  .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+  .promo-box{border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:2.6rem}
+  .promo-box.light{background:var(--cream);color:var(--ink);border:0}
+  .promo .big{font-family:var(--serif);font-weight:800;font-size:clamp(3.2rem,8vw,6rem);line-height:.9;margin:.6rem 0}
+  .promo .big small{font-size:.35em;font-weight:400;font-style:italic;display:block;margin-top:.6rem}
+  .promo p{opacity:.8;margin-bottom:1.6rem;max-width:420px}
+  .promo .btn-light{background:var(--cream);color:var(--ink)}
+  .gift{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
+.gift-img{width:100%;max-width:340px;border-radius:16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+  .gift-card{aspect-ratio:1.6;border-radius:16px;background:linear-gradient(135deg,#1b1917,#3a332e);color:var(--cream);padding:1.4rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);max-width:360px}
+  .gift-card .s{font-family:var(--script);font-size:2.2rem;color:var(--sand);line-height:1}
+  .gift-card .t{font-family:var(--serif);letter-spacing:.2em;font-size:.85rem}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;counter-reset:s}
+  .step{padding:1.8rem 1.4rem;border-radius:18px;background:var(--white);border:1px solid var(--blush)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:1.9rem;color:var(--gold);display:block;margin-bottom:.6rem}
+  .step b{font-family:var(--serif);font-size:1.15rem;font-weight:600;display:block;margin-bottom:.3rem}
+  .step p{font-size:.9rem;color:var(--muted)}
+
+  /* GALLERY */
+  .gallery{background:var(--white)}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:1rem}
+  .g{border-radius:18px;position:relative;overflow:hidden;display:flex;align-items:end;padding:1.1rem;color:var(--white)}
+  .g::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.55))}
+  .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .g:hover img{transform:scale(1.05)}
+  .g span{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:1.05rem}
+  .g{background:var(--blush)}.g1{grid-column:span 2;grid-row:span 2}
+  .g2{background:linear-gradient(150deg,#2b2623,#5a4c43)}
+  .g3{background:linear-gradient(150deg,#d8c3b4,#9c7b66)}
+  .g4{grid-column:span 2;background:linear-gradient(150deg,#f2e6de,#c9a995)}
+  .g-note{margin-top:1.2rem;font-size:.8rem;color:var(--muted);text-align:center}
+
+  /* TESTIMONIALS */
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .t{background:var(--white);border-radius:20px;padding:2rem;border:1px solid var(--blush)}
+  .t .stars{color:var(--gold);letter-spacing:.2em;margin-bottom:.8rem}
+  .t p{font-family:var(--serif);font-style:italic;font-size:1.05rem;margin-bottom:1.2rem}
+  .t small{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+  /* LOCATIONS */
+  .loc{background:var(--blush)}
+  .loc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .sede{background:var(--white);border-radius:22px;padding:2.4rem;display:flex;flex-direction:column;gap:1rem}
+  .sede h3{font-size:2rem}
+  .sede .row{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft)}
+  .sede .row svg{width:20px;height:20px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6;margin-top:3px}
+  .sede .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+  .sede .acts .btn{padding:.7rem 1.2rem;font-size:.8rem}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem}
+
+  /* CTA */
+  .cta{text-align:center;padding:120px 0}
+  .cta .script{font-family:var(--script);font-size:clamp(2.4rem,6vw,4rem);color:var(--gold);line-height:1}
+  .cta h2{max-width:760px;margin:.4rem auto 1.4rem}
+  .cta p{margin:0 auto 2.2rem}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--sand);padding:60px 0 30px;font-size:.9rem}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer .brand-txt b{color:var(--cream)}
+  footer h4{font-family:var(--serif);color:var(--cream);font-weight:400;font-size:1.1rem;margin-bottom:.8rem}
+  footer ul{list-style:none;display:grid;gap:.4rem}
+  footer a:hover{color:var(--white)}
+  .f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.6rem;font-size:.78rem;opacity:.7}
+
+  /* WHATSAPP FLOAT */
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:32px;height:32px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .menu{position:fixed;inset:76px 0 auto;flex-direction:column;background:var(--cream);padding:1.6rem 5%;gap:1.2rem;transform:translateY(-130%);transition:transform .35s;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
+    .menu.open{transform:none}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero-grid,.about-grid,.promo-grid{grid-template-columns:1fr}
+    .hero-art{max-width:420px;width:100%;margin-inline:auto}
+    .cards,.t-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .loc-grid{grid-template-columns:1fr}
+    .about-photos{max-width:460px;width:100%;margin-inline:auto}
+    .f-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    section{padding:80px 0}
+    .values{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+    .hero{padding-top:110px}
+    .promo-box{padding:2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .strip-track{animation:none}.reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Icono del busto reutilizable -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="bust" viewBox="0 0 200 240">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- cabello / moño -->
+        <path d="M70 62c-6-22 10-44 34-46 22-2 40 12 42 32"/>
+        <path d="M84 30c8-8 22-10 32-4M76 46c10-10 30-14 46-6M72 60c14-8 34-10 52-2"/>
+        <circle cx="132" cy="34" r="11"/>
+        <path d="M126 27c4 2 8 6 9 11M135 25c2 4 2 9 0 13"/>
+        <!-- perfil rostro -->
+        <path d="M70 62c-4 10-6 18-4 26l-8 14c-2 3 0 5 3 5h7c-2 4-1 7 2 8-2 3-1 7 3 8 1 8 6 12 14 12h10"/>
+        <path d="M78 78c4-2 8-2 11 0"/>
+        <path d="M74 96c3 1 6 1 8-1"/>
+        <!-- nuca y cuello -->
+        <path d="M146 48c6 18 4 40-8 58-6 9-8 18-6 28"/>
+        <path d="M98 135c-2 12-2 22 2 32M132 134c4 12 10 22 20 30"/>
+        <!-- hombros -->
+        <path d="M100 167c-20 4-40 14-52 30M152 164c14 6 24 16 30 32"/>
+        <path d="M48 197h134"/>
+        <path d="M60 214h110M74 228h82"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand" aria-label="Clínica Venus de Milo">
+      <span class="brand-mark"><img src="img/logo.jpg" alt=""></span>
+      <span class="brand-txt"><small>Clínica</small><b>VENUS DE MILO</b></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#promociones">Promociones</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#sedes">Sedes</a>
+    </nav>
+    <a class="btn btn-dark" href="#" data-wa>Agendar cita</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Medicina estética avanzada</span>
+        <h1><em>Clínica</em>Venus de Milo</h1>
+        <p class="tag">Medicina estética personalizada para resultados naturales.</p>
+        <div class="pills"><span>Facial</span><span>Corporal</span><span>Láser</span></div>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#" data-wa>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>
+            Agendar valoración
+          </a>
+          <a class="btn btn-line" href="#tratamientos">Ver tratamientos</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <img class="hero-img" src="img/p08.jpg" alt="Logo Clínica Venus de Milo">
+        <div class="badge"><b>7 años</b><small>CUIDANDO TU BELLEZA</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Resultados naturales</span><span>Tecnología avanzada</span><span>Equipo médico especializado</span><span>Facial · Corporal · Láser</span><span>Belleza con criterio médico</span>
+      <span>Resultados naturales</span><span>Tecnología avanzada</span><span>Equipo médico especializado</span><span>Facial · Corporal · Láser</span><span>Belleza con criterio médico</span>
+    </div>
+  </div>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <div class="wrap about-grid">
+      <div class="about-photos reveal">
+        <img class="ph1" src="img/p12.jpg" alt="Fachada de Clínica Venus de Milo">
+        <img class="ph2" src="img/p05.jpg" alt="Equipo médico de Clínica Venus de Milo">
+        <div class="since"><b>7</b><span>años de<br>experiencia</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Sobre nosotros</span>
+        <h2>Tu mejor versión, con respaldo médico</h2>
+        <p class="lead" style="margin-bottom:1rem"><strong>Siete años</strong> acompañando a nuestras pacientes en Escazú y Heredia.</p>
+        <p class="lead">En Clínica Venus de Milo creemos que cada rostro y cada cuerpo son únicos. Por eso diseñamos tratamientos estéticos personalizados, combinando tecnología avanzada con un equipo médico especializado para lograr resultados que se ven —y se sienten— naturales.</p>
+        <div class="values">
+          <div class="value"><b>Personalizado</b><p>Plan a la medida tras una valoración médica.</p></div>
+          <div class="value"><b>Tecnología</b><p>Equipos de última generación, seguros y efectivos.</p></div>
+          <div class="value"><b>Natural</b><p>Realzamos tu belleza sin perder tu esencia.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRATAMIENTOS -->
+  <section class="services" id="tratamientos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Tratamientos</span><h2>Facial · Corporal · Láser</h2></div>
+        <p class="lead">Cada tratamiento inicia con una valoración para recomendarte lo que realmente necesitás.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 9h.01M15 9h.01M9.5 12.5c1.4 1 3.6 1 5 0M7 20c1.5-2 3-3 5-3s3.5 1 5 3"/></svg></div>
+          <h3>Facial</h3>
+          <p>Rejuvenecimiento y cuidado de la piel con protocolos médicos.</p>
+          <ul><li>Limpiezas faciales profundas</li><li>Hidratación y luminosidad</li><li>Armonización facial</li><li>Tratamiento de manchas y textura</li></ul>
+          <a href="#" data-wa data-msg="Hola, me interesa información sobre tratamientos faciales.">Consultar</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4-2 5-2 9s3 5 3 9M16 3c0 4 2 5 2 9s-3 5-3 9M9 12h6"/></svg></div>
+          <h3>Corporal</h3>
+          <p>Moldea y tonifica con tecnología no invasiva.</p>
+          <ul><li>Reducción de medidas</li><li>Reafirmación de la piel</li><li>Tratamiento de celulitis</li><li>Drenaje y moldeo corporal</li></ul>
+          <a href="#" data-wa data-msg="Hola, me interesa información sobre tratamientos corporales.">Consultar</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Láser</h3>
+          <p>Precisión y resultados visibles con tecnología láser.</p>
+          <ul><li>Depilación láser</li><li>Rejuvenecimiento de la piel</li><li>Cicatrices y marcas</li><li>Unificación del tono</li></ul>
+          <a href="#" data-wa data-msg="Hola, me interesa información sobre tratamientos con láser.">Consultar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES -->
+  <section class="promo" id="promociones">
+    <div class="wrap promo-grid">
+      <div class="promo-box reveal">
+        <span class="eyebrow">Ya empezó</span>
+        <div class="big">Black Month<small>hasta 75% OFF en tratamientos seleccionados</small></div>
+        <p>No solo ahorrás, también regalás belleza. Más de 500 regalos para compartir: consultá las promociones vigentes por WhatsApp.</p>
+        <a class="btn btn-light" href="#" data-wa data-msg="Hola, quiero información sobre las promociones vigentes.">Ver promociones</a>
+      </div>
+      <div class="promo-box light gift reveal">
+        <div>
+          <span class="eyebrow">Regalá bienestar</span>
+          <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Gift Cards</h2>
+          <p style="opacity:1;color:var(--muted)">El regalo perfecto para quien querés consentir: tratamientos faciales, corporales o láser.</p>
+        </div>
+        <img class="gift-img" src="img/p04.jpg" alt="Gift Card Clínica Venus de Milo">
+        <a class="btn btn-dark" href="#" data-wa data-msg="Hola, quiero comprar una Gift Card." style="align-self:flex-start">Quiero una Gift Card</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Cómo funciona</span><h2>Tu experiencia, paso a paso</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>Escribinos</b><p>Agendá por WhatsApp en la sede que te quede mejor.</p></div>
+        <div class="step reveal"><b>Valoración</b><p>Un profesional evalúa tu piel y tus objetivos.</p></div>
+        <div class="step reveal"><b>Tu plan</b><p>Diseñamos un tratamiento personalizado para vos.</p></div>
+        <div class="step reveal"><b>Resultados</b><p>Seguimiento cercano para resultados naturales.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA / RESULTADOS -->
+  <section class="gallery" id="resultados">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">Resultados</span><h2>Belleza que se nota</h2></div>
+        <a class="btn btn-line" href="https://www.instagram.com/clinica.venusdemilo/" target="_blank" rel="noopener">Ver más en Instagram</a>
+      </div>
+      <div class="g-grid">
+        <div class="g g1 reveal"><img src="img/p12.jpg" alt=""><span>Nuestra clínica</span></div>
+        <div class="g reveal"><img src="img/p05.jpg" alt=""><span>Equipo médico</span></div>
+        <div class="g reveal"><img src="img/p10.jpg" alt=""><span>7 años contigo</span></div>
+        <div class="g reveal"><img src="img/p02.jpg" alt=""><span>Black Month</span></div>
+        <div class="g reveal"><img src="img/p04.jpg" alt=""><span>Gift Cards</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div><span class="eyebrow">Testimonios</span><h2>Lo que dicen nuestras pacientes</h2></div></div>
+      <div class="t-grid">
+        <div class="t reveal"><div class="stars">★★★★★</div><p>“Ejemplo de testimonio: atención excelente y resultados muy naturales.”</p><small>Paciente · Escazú</small></div>
+        <div class="t reveal"><div class="stars">★★★★★</div><p>“Ejemplo de testimonio: me explicaron todo con detalle desde la valoración.”</p><small>Paciente · Heredia</small></div>
+        <div class="t reveal"><div class="stars">★★★★★</div><p>“Ejemplo de testimonio: un espacio hermoso y un equipo muy profesional.”</p><small>Paciente · Escazú</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEDES -->
+  <section class="loc" id="sedes">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><span class="eyebrow">Ubicación y horario</span><h2>Dos sedes para atenderte</h2></div></div>
+      <div class="loc-grid">
+        <div class="sede reveal">
+          <span class="eyebrow">Sede</span>
+          <h3>Escazú</h3>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>A solo 400 metros del Cruce de La Paco, Escazú.</span></div>
+          <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Citas previa reserva por WhatsApp<br><strong>6163-4973</strong></span></div>
+          <div class="acts">
+            <a class="btn btn-dark" href="https://maps.app.goo.gl/tbUhQJQLBNMcFzyQA" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-line" href="https://waze.com/ul?q=Cruce%20La%20Paco%20Escazu" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+        <div class="sede reveal">
+          <span class="eyebrow">Sede</span>
+          <h3>Heredia</h3>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Heredia, Costa Rica.</span></div>
+          <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Citas previa reserva por WhatsApp<br><strong>6163-4973</strong></span></div>
+          <div class="acts">
+            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Heredia%20Costa%20Rica" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-line" href="https://waze.com/ul?q=Heredia%20Costa%20Rica" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="script">Tu mejor versión</div>
+      <h2>Agendá hoy tu valoración personalizada</h2>
+      <p class="lead">Escribinos por WhatsApp y te ayudamos a elegir el tratamiento ideal para vos.</p>
+      <a class="btn btn-dark" href="#" data-wa>Escribir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand" style="margin-bottom:1rem">
+          <span class="brand-mark"><img src="img/logo.jpg" alt=""></span>
+          <span class="brand-txt"><small>Clínica</small><b>VENUS DE MILO</b></span>
+        </div>
+        <p>Medicina estética personalizada. Facial · Corporal · Láser. Resultados naturales.</p>
+      </div>
+      <div>
+        <h4>Explorar</h4>
+        <ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#promociones">Promociones</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#sedes">Sedes</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#" data-wa>WhatsApp 6163-4973</a></li>
+          <li><a href="https://www.instagram.com/clinica.venusdemilo/" target="_blank" rel="noopener">@clinica.venusdemilo</a></li>
+          <li>Escazú · Heredia, Costa Rica</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr"></span> Clínica Venus de Milo. Todos los derechos reservados.</span>
+      <span>Sitio demo · Propuesta de diseño</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-wa aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>
+</a>
+
+<script>
+  const WHATSAPP = '50661634973';
+  const DEFAULT_MSG = 'Hola, me gustaría agendar una valoración en Clínica Venus de Milo.';
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    const msg = a.dataset.msg || DEFAULT_MSG;
+    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
