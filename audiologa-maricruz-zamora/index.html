@@ -113,23 +113,23 @@
   @media (max-width:860px){.signs-grid{grid-template-columns:1fr;gap:30px}}
 
   /* Media */
-  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .media-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .media-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
   .media-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
   .media-card div{padding:18px 20px}
   .media-card b{color:var(--ink);display:block;font-family:"Fraunces",serif;font-size:1.1rem}
   .media-card small{font-size:.88rem}
-  @media (max-width:860px){.media-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:1000px){.media-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.media-grid{grid-template-columns:1fr}.media-card img{aspect-ratio:1/1}}
 
   /* Stories */
   .stories{background:#fff}
-  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .story-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
   .story{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
   .story img{width:100%;height:100%;object-fit:cover}
   .story figcaption{position:absolute;inset:auto 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(30,63,76,.88));color:#fff;font-family:"Fraunces",serif;font-style:italic;font-size:1.05rem;line-height:1.35}
-  @media (max-width:860px){.story-grid{grid-template-columns:1fr 1fr}.story-grid .story:last-child{grid-column:1/-1;aspect-ratio:16/10}}
-  @media (max-width:540px){.story-grid{grid-template-columns:1fr}.story-grid .story:last-child{aspect-ratio:4/5}}
+  @media (max-width:860px){.story-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.story-grid{grid-template-columns:1fr}}
 
   /* Steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -271,13 +271,14 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">En los medios</span>
-      <h2>Hablando de salud auditiva en Teletica</h2>
-      <p>Invitada al programa <i>Los Doctores</i> de Teletica Canal 7 para compartir información sobre el cuidado del oído.</p>
+      <h2>Hablando de salud auditiva en TV y radio</h2>
+      <p>Invitada a <i>Los Doctores</i> de Teletica Canal 7, a Repretel y a Bésame 89.9 FM para compartir información sobre el cuidado del oído.</p>
     </div>
     <div class="media-grid">
       <article class="media-card reveal"><img src="img/p02.jpg" alt="Pérdida auditiva silenciosa, programa Los Doctores" loading="lazy"><div><b>Pérdida auditiva silenciosa</b><small>Los Doctores · Teletica Canal 7</small></div></article>
       <article class="media-card reveal"><img src="img/p03.jpg" alt="Pérdida auditiva antes de los 60 años" loading="lazy"><div><b>Pérdida auditiva antes de los 60</b><small>Señales de alerta y evaluación a tiempo</small></div></article>
-      <article class="media-card reveal"><img src="img/p05.jpg" alt="Consecuencias auditivas de las infecciones de oído" loading="lazy"><div><b>Infecciones de oído</b><small>Sus consecuencias en la audición</small></div></article>
+      <article class="media-card reveal"><img src="img/i05.jpg" alt="Entrevista sobre pérdida auditiva por exceso de ruido en Repretel" loading="lazy"><div><b>Pérdida auditiva por ruido</b><small>Giros · Repretel</small></div></article>
+      <article class="media-card reveal"><img src="img/i03.jpg" alt="Entrevista radial sobre audición y salud cognitiva en Bésame" loading="lazy"><div><b>Audición y salud cognitiva</b><small>Entrevista · Bésame 89.9 FM</small></div></article>
     </div>
   </div>
 </section>
@@ -292,6 +293,7 @@
       <figure class="story reveal"><img src="img/p06.jpg" alt="Maricruz con un paciente niño" loading="lazy"><figcaption>Acompañar cada proceso, y volver a verlos crecer.</figcaption></figure>
       <figure class="story reveal"><img src="img/p08.jpg" alt="Maricruz abrazando a una paciente" loading="lazy"></figure>
       <figure class="story reveal"><img src="img/p09.jpg" alt="Maricruz con una paciente" loading="lazy"></figure>
+      <figure class="story reveal"><img src="img/i12.jpg" alt="Maricruz revisando el oído de una niña en el Día mundial de la audición" loading="lazy"></figure>
     </div>
   </div>
 </section>
