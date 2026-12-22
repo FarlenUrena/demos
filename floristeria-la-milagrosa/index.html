@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Floristería La Milagrosa | En flores, lo hacemos todo · Pérez Zeledón</title>
+<meta name="description" content="Floristería La Milagrosa, Mercado Municipal de Pérez Zeledón (local #63): ramos personalizados, arreglos florales, graduaciones y detalles para toda ocasión. Cotizaciones por WhatsApp.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#141012;
+    --noir-2:#1e171a;
+    --wine:#7a1230;
+    --red:#c0183a;
+    --rose:#e8789a;
+    --blush:#fbeef1;
+    --gold:#c9a24a;
+    --gold-2:#e6c977;
+    --cream:#fffaf6;
+    --ink:#2b1d22;
+    --muted:#77626a;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --script:'Allura',cursive;
+    --sans:'Jost',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,90%);margin-inline:auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08}
+  h2{font-size:clamp(2.2rem,5vw,3.3rem);margin:.2rem 0 1rem}
+  .script{font-family:var(--script);color:var(--red);font-size:clamp(2rem,4.5vw,2.7rem);line-height:1}
+  .lead{color:var(--muted);max-width:580px;font-weight:300;font-size:1.06rem}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:500;font-size:.95rem;letter-spacing:.02em;transition:transform .2s,background .2s,box-shadow .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 12px 26px -12px rgba(192,24,58,.8)}
+  .btn-red:hover{background:var(--wine)}
+  .btn-gold{border:1.5px solid var(--gold);color:var(--gold-2)}
+  .btn-gold:hover{background:var(--gold);color:var(--noir)}
+
+  /* nav */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+  header.solid{background:rgba(20,16,18,.92);backdrop-filter:blur(8px);box-shadow:0 2px 20px -8px rgba(0,0,0,.6)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;color:#fff}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-weight:600;font-size:1.3rem}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .nav ul{display:flex;gap:1.9rem;list-style:none;font-size:.92rem;letter-spacing:.03em}
+  .nav ul a{opacity:.85}
+  .nav ul a:hover{opacity:1;color:var(--gold-2)}
+  .nav .btn{padding:.6rem 1.2rem;font-size:.85rem}
+  @media(max-width:860px){.nav ul{display:none}}
+  @media(max-width:420px){.nav .btn span{display:none}.nav .btn{padding:.6rem}}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--noir);color:#fff;overflow:hidden;padding:110px 0 70px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(192,24,58,.35),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(201,162,74,.18),transparent 50%)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+  .hero .kicker{display:inline-flex;align-items:center;gap:.6rem;color:var(--gold-2);font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+  .hero .kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(3rem,7.5vw,5.6rem);margin:.6rem 0 .2rem;font-weight:600}
+  .hero h1 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;color:var(--rose);font-size:.72em;margin-top:.15em}
+  .hero p{color:#e8dde0;font-weight:300;font-size:1.12rem;max-width:480px;margin:1rem 0 2rem}
+  .hero .ctas{display:flex;gap:.9rem;flex-wrap:wrap}
+  .hero-photo{position:relative;justify-self:center;width:min(430px,100%)}
+  .hero-photo .frame{border-radius:220px 220px 22px 22px;overflow:hidden;border:1.5px solid rgba(201,162,74,.7);padding:10px;background:rgba(255,255,255,.03)}
+  .hero-photo .frame img{border-radius:210px 210px 14px 14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+  .hero-photo .badge{position:absolute;left:-28px;bottom:42px;background:var(--cream);color:var(--ink);border-radius:16px;padding:.8rem 1rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);font-size:.88rem;line-height:1.3}
+  .hero-photo .badge b{display:block;font-family:var(--serif);font-size:1.15rem}
+  .hero-photo .badge span.ic{width:38px;height:38px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:1.2rem}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+    .hero .kicker{justify-content:center;letter-spacing:.14em;font-size:.74rem}
+    .hero .kicker::before{display:none}
+    .hero p{margin-inline:auto}
+    .hero .ctas{justify-content:center}
+    .hero-photo{width:min(330px,88%)}
+    .hero-photo .badge{left:50%;transform:translateX(-50%);bottom:-22px;white-space:nowrap}
+  }
+
+  /* strip */
+  .strip{background:var(--wine);color:#fff;padding:1rem 0;overflow:hidden}
+  .strip .row{display:flex;gap:2.4rem;justify-content:center;flex-wrap:wrap;font-family:var(--serif);font-size:1.2rem;font-style:italic}
+  .strip .row span::before{content:"✿ ";color:var(--gold-2);font-style:normal}
+
+  section{padding:clamp(4.5rem,9vw,7rem) 0}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
+  .about-pics{position:relative;height:520px}
+  .about-pics img{position:absolute;object-fit:cover;border-radius:18px;box-shadow:0 26px 50px -24px rgba(43,29,34,.55)}
+  .about-pics .a{width:68%;height:78%;left:0;top:0}
+  .about-pics .b{width:54%;height:58%;right:0;bottom:0;border:8px solid var(--cream)}
+  .about .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+  .about .facts div{border-top:1px solid var(--gold);padding-top:.8rem}
+  .about .facts b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--wine);line-height:1}
+  .about .facts small{color:var(--muted);font-size:.85rem}
+  @media(max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .about-pics{height:400px}
+  }
+
+  /* services */
+  .services{background:var(--blush)}
+  .head{text-align:center;margin-bottom:3rem}
+  .head .lead{margin-inline:auto}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(122,18,48,.5);transition:transform .25s}
+  .card:hover{transform:translateY(-6px)}
+  .card img{aspect-ratio:1/1;object-fit:cover;width:100%}
+  .card .body{padding:1.3rem 1.4rem 1.6rem}
+  .card h3{font-size:1.55rem;margin-bottom:.35rem}
+  .card p{color:var(--muted);font-size:.95rem;font-weight:300}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+  /* personaliza */
+  .extras{background:var(--noir);color:#fff;position:relative;overflow:hidden}
+  .extras::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(201,162,74,.3)}
+  .extras-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+  .extras .script{color:var(--rose)}
+  .extras .lead{color:#d9cdd1}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.8rem 0 2.2rem}
+  .chip{border:1px solid rgba(201,162,74,.55);color:var(--gold-2);padding:.55rem 1.1rem;border-radius:999px;font-size:.92rem}
+  .extras img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%;border:1.5px solid rgba(201,162,74,.5)}
+  @media(max-width:860px){.extras-grid{grid-template-columns:1fr}.extras img{max-width:380px;margin-inline:auto}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .gallery a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1}
+  .gallery a.tall{grid-row:span 2;aspect-ratio:auto}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery a:hover img{transform:scale(1.06)}
+  .center{text-align:center;margin-top:2.4rem}
+  .btn-outline{border:1.5px solid var(--wine);color:var(--wine)}
+  .btn-outline:hover{background:var(--wine);color:#fff}
+  @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+  /* visit */
+  .visit{background:var(--blush)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .box{background:#fff;border-radius:22px;padding:2.2rem;box-shadow:0 18px 40px -30px rgba(122,18,48,.5)}
+  .box h3{font-size:1.8rem;margin-bottom:1rem}
+  .box ul{list-style:none}
+  .box li{display:flex;gap:.9rem;padding:.8rem 0;border-bottom:1px dashed #ead6dc}
+  .box li:last-child{border:0}
+  .box li .ic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:1.1rem}
+  .box li small{display:block;color:var(--muted);font-size:.85rem}
+  .box li b{font-weight:500}
+  .box .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  .box .actions a{flex:1 1 150px;justify-content:center}
+  .note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+  @media(max-width:860px){.visit-grid{grid-template-columns:1fr}.box{padding:1.6rem}}
+
+  /* cta */
+  .cta{background:linear-gradient(135deg,var(--wine),#4a0b1d);color:#fff;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#f3dfe5;max-width:540px;margin:0 auto 2rem;font-weight:300}
+  .cta .script{color:var(--gold-2)}
+  .cta .btn-red{background:#fff;color:var(--wine)}
+  .cta .btn-red:hover{background:var(--gold-2)}
+
+  footer{background:var(--noir);color:#bba9af;padding:2.5rem 0;text-align:center;font-size:.88rem}
+  footer .brand{justify-content:center;color:#fff;margin-bottom:.8rem}
+  footer .demo{margin-top:.8rem;font-size:.78rem;opacity:.6}
+
+  /* floating wa */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45);animation:pulse 2.6s infinite}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5),0 12px 26px -8px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0),0 12px 26px -8px rgba(0,0,0,.45)}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wa-float{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="img/logo.jpg" alt="Logo Floristería La Milagrosa">La Milagrosa</a>
+    <ul>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#arreglos">Arreglos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#visitenos">Visítenos</a></li>
+    </ul>
+    <a class="btn btn-red" href="https://wa.me/50685789834?text=Hola%20Florister%C3%ADa%20La%20Milagrosa%2C%20quisiera%20cotizar%20un%20arreglo" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+      <span>Cotizar</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="kicker">Pérez Zeledón · Mercado Municipal</span>
+      <h1>Floristería <em>La Milagrosa</em></h1>
+      <p>En flores, lo hacemos todo. Ramos, arreglos y detalles hechos a mano para decir lo que las palabras no alcanzan.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="https://wa.me/50685789834?text=Hola%20Florister%C3%ADa%20La%20Milagrosa%2C%20quisiera%20cotizar%20un%20arreglo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+          Cotizar por WhatsApp
+        </a>
+        <a class="btn btn-gold" href="#arreglos">Ver arreglos</a>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="frame"><img src="img/p10.jpg" alt="Arreglo de rosas y gerberas en caja blanca"></div>
+      <div class="badge"><span class="ic">🌹</span><div><b>Local #63</b>Mercado Municipal, P.Z.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap row">
+    <span>Ramos personalizados</span><span>Graduaciones</span><span>Cumpleaños</span><span>Aniversarios</span><span>Detalles para regalar</span>
+  </div>
+</div>
+
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-pics reveal">
+      <img class="a" src="img/p02.jpg" alt="Ramo de rosas rojas y rosadas con tarjeta">
+      <img class="b" src="img/p07.jpg" alt="Ramo de gerberas y rosas en papel durazno">
+    </div>
+    <div class="reveal">
+      <span class="script">Sobre nosotros</span>
+      <h2>Flores frescas en el corazón de San Isidro</h2>
+      <p class="lead">Somos una floristería del Mercado Municipal de Pérez Zeledón. Armamos cada ramo a su gusto: elige las flores, los colores y el detalle que lo acompaña, y nosotros nos encargamos de que llegue perfecto.</p>
+      <p class="lead" style="margin-top:1rem">¿No sabe qué regalar? Deje de complicarse: regálele flores.</p>
+      <div class="facts">
+        <div><b>100%</b><small>a la medida</small></div>
+        <div><b>#63</b><small>Mercado Municipal</small></div>
+        <div><b>WhatsApp</b><small>cotizaciones</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="arreglos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="script">Lo que hacemos</span>
+      <h2>Arreglos para cada ocasión</h2>
+      <p class="lead">Estos son algunos de nuestros trabajos. Escríbanos y le cotizamos el suyo.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><img src="img/p01.jpg" alt="Ramo grande de rosas y gerberas en papel fucsia"><div class="body"><h3>Ramos de rosas</h3><p>Rosas rojas, rosadas y combinadas, envueltas con papel y lazo a su gusto.</p></div></article>
+      <article class="card reveal"><img src="img/p08.jpg" alt="Ramo de flores para graduación en papel kraft"><div class="body"><h3>Graduaciones</h3><p>Ramos y bases para celebrar ese logro tan especial, con birrete o tarjeta.</p></div></article>
+      <article class="card reveal"><img src="img/p03.jpg" alt="Ramo navideño de flores mixtas"><div class="body"><h3>Temporada y fechas especiales</h3><p>Navidad, Día de la Madre, San Valentín, cumpleaños y aniversarios.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="extras">
+  <div class="wrap extras-grid">
+    <div class="reveal">
+      <span class="script">Personalice su ramo</span>
+      <h2>Agréguele el detalle perfecto</h2>
+      <p class="lead">Cada ramo se puede acompañar con un complemento. Los precios varían según las flores y los complementos que elija.</p>
+      <div class="chips">
+        <span class="chip">🧸 Peluches</span>
+        <span class="chip">🍫 Chocolates</span>
+        <span class="chip">🎓 Birrete de graduación</span>
+        <span class="chip">💌 Tarjeta con mensaje</span>
+      </div>
+      <a class="btn btn-red" href="https://wa.me/50685789834?text=Hola%2C%20quisiera%20personalizar%20un%20ramo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+        Armar mi ramo
+      </a>
+    </div>
+    <div class="reveal"><img src="img/p06.jpg" alt="Ramo de rosas rosadas para graduación"></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="script">Galería</span>
+      <h2>Hecho con cariño</h2>
+    </div>
+    <div class="gallery reveal">
+      <a class="tall" href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p09.jpg" alt="Ramos de girasoles y rosas"></a>
+      <a href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p04.jpg" alt="Ramo personalizado de lirios y rosas"></a>
+      <a href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p05.jpg" alt="Bases florales en corazón"></a>
+      <a class="tall" href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p12.jpg" alt="Ramos de claveles y lirios"></a>
+      <a href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p11.jpg" alt="Tarjeta: aún estás a tiempo"></a>
+      <a href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><img src="img/p02.jpg" alt="Ramo con tarjeta: te mereces todas las flores del mundo"></a>
+    </div>
+    <div class="center"><a class="btn btn-outline" href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener">Ver más en Instagram</a></div>
+  </div>
+</section>
+
+<section class="visit" id="visitenos">
+  <div class="wrap visit-grid">
+    <div class="box reveal">
+      <h3>Visítenos</h3>
+      <ul>
+        <li><span class="ic">📍</span><div><b>Mercado Municipal, local #63</b><small>San Isidro de El General, Pérez Zeledón</small></div></li>
+        <li><span class="ic">🕘</span><div><b>Horario de atención</b><small>Pedidos y cotizaciones por WhatsApp</small></div></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Mercado+Municipal+P%C3%A9rez+Zeled%C3%B3n+San+Isidro" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn btn-outline" href="https://waze.com/ul?q=Mercado%20Municipal%20San%20Isidro%20de%20El%20General" target="_blank" rel="noopener">Waze</a>
+      </div>
+    </div>
+    <div class="box reveal">
+      <h3>Contacto</h3>
+      <ul>
+        <li><span class="ic">💬</span><div><a href="https://wa.me/50685789834" target="_blank" rel="noopener"><b>8578-9834</b></a><small>WhatsApp · cotizaciones</small></div></li>
+        <li><span class="ic">📞</span><div><a href="tel:+50627710147"><b>2771-0147</b></a><small>Teléfono</small></div></li>
+        <li><span class="ic">📷</span><div><a href="https://www.instagram.com/floristeria_la_milagrosa/" target="_blank" rel="noopener"><b>@floristeria_la_milagrosa</b></a><small>Instagram</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <span class="script">Aún está a tiempo</span>
+    <h2>Haga su pedido hoy</h2>
+    <p>Un detalle para alegrar cualquier día. Cuéntenos la ocasión y le armamos el ramo ideal.</p>
+    <a class="btn btn-red" href="https://wa.me/50685789834?text=Hola%20Florister%C3%ADa%20La%20Milagrosa%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+      Pedir por WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="img/logo.jpg" alt="">Floristería La Milagrosa</div>
+    <p>Mercado Municipal, local #63 · Pérez Zeledón · 8578-9834</p>
+    <p class="demo">Sitio demo · Propuesta de diseño</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/50685789834?text=Hola%20Florister%C3%ADa%20La%20Milagrosa%2C%20quisiera%20cotizar%20un%20arreglo" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.9 13.9 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.8 2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+</a>
+
+<script>
+  const h=document.querySelector('header');
+  const onScroll=()=>h.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
