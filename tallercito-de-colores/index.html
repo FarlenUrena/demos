@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Tallercito de Colores | Kits para pintar y talleres creativos</title>
+<meta name="description" content="Kits de figuras de yeso para pintar y talleres creativos para eventos. Entregas en Pérez Zeledón y envíos a todo Costa Rica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lila:#b9a7f5;
+    --lila-soft:#efe9ff;
+    --lila-deep:#5b47b8;
+    --coral:#ff8c7a;
+    --sol:#ffd35c;
+    --menta:#8fdcc3;
+    --cielo:#8cc9f5;
+    --ink:#2f2a4a;
+    --muted:#6c6787;
+    --paper:#fffaf3;
+    --white:#ffffff;
+    --display:'Fredoka',system-ui,sans-serif;
+    --body:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,90%);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);line-height:1.1;font-weight:700}
+  h2{font-size:clamp(2rem,4.5vw,3rem);margin:.4rem 0 .8rem}
+  .tag{display:inline-block;font-family:var(--display);font-weight:600;font-size:.85rem;padding:.35rem .9rem;border-radius:999px;background:var(--lila-soft);color:var(--lila-deep)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:600;font-size:1rem;padding:.9rem 1.6rem;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-3px) rotate(-1deg)}
+  .btn svg{width:20px;height:20px}
+  .btn-main{background:var(--lila-deep);color:var(--white);box-shadow:0 6px 0 #3d2f85}
+  .btn-main:hover{box-shadow:0 9px 0 #3d2f85}
+  .btn-soft{background:var(--white);color:var(--lila-deep);border:2px solid var(--lila)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.92);backdrop-filter:blur(8px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--lila-deep)}
+  .brand img{width:46px;height:46px;border-radius:14px;object-fit:cover}
+  .menu{display:flex;gap:1.6rem;font-weight:700;font-size:.95rem}
+  .menu a:hover{color:var(--lila-deep)}
+  .nav .btn{padding:.6rem 1.2rem;font-size:.9rem}
+
+  /* HERO */
+  .hero{padding:50px 0 90px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);margin:1rem 0}
+  .hero h1 .c1{color:var(--coral)}.hero h1 .c2{color:var(--lila-deep)}.hero h1 .c3{color:#e0a800}
+  .hero .lead{margin-bottom:1.8rem}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .dots{display:flex;gap:.5rem;margin-top:2rem}
+  .dots span{width:16px;height:16px;border-radius:50%}
+  .hero-art{position:relative;aspect-ratio:1;max-width:480px;margin-inline:auto;width:100%}
+  .blob{position:absolute;inset:6%;border-radius:42% 58% 55% 45%/50% 42% 58% 50%;background:var(--lila-soft);animation:wob 12s ease-in-out infinite}
+  @keyframes wob{50%{border-radius:58% 42% 45% 55%/45% 58% 42% 55%}}
+  .hero-art .main{position:absolute;inset:14%;border-radius:32px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(47,42,74,.45);transform:rotate(-3deg)}
+  .hero-art .main img{width:100%;height:100%;object-fit:cover}
+  .sticker{position:absolute;background:var(--white);border-radius:18px;padding:.7rem 1rem;font-family:var(--display);font-weight:600;box-shadow:0 10px 25px -10px rgba(47,42,74,.35);font-size:.95rem}
+  .sticker.s1{left:0;top:12%;transform:rotate(-6deg)}
+  .sticker.s2{right:0;bottom:12%;transform:rotate(5deg)}
+  .sticker b{color:var(--coral)}
+  .splat{position:absolute;border-radius:50%;opacity:.85}
+
+  /* QUE ES */
+  .how{background:var(--white);border-radius:40px;padding:70px 0;margin:0 auto;width:min(1200px,96%)}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+  .how-item{border-radius:26px;padding:2rem 1.6rem;text-align:center}
+  .how-item:nth-child(1){background:#fff0ec}.how-item:nth-child(2){background:#fff7dc}.how-item:nth-child(3){background:#e7f8f2}
+  .how-item .ico{font-size:2.6rem;line-height:1;margin-bottom:.8rem}
+  .how-item h3{font-size:1.35rem;margin-bottom:.4rem}
+  .how-item p{color:var(--muted)}
+  .center{text-align:center}.center .lead{margin-inline:auto}
+
+  section{padding:90px 0}
+
+  /* KITS */
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.6rem 0 2rem}
+  .filters button{font:inherit;font-family:var(--display);font-weight:600;border:2px solid var(--lila);background:var(--white);color:var(--lila-deep);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer}
+  .filters button.on{background:var(--lila-deep);border-color:var(--lila-deep);color:var(--white)}
+  .kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+  .kit{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(47,42,74,.4);display:flex;flex-direction:column;transition:transform .25s}
+  .kit:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .kit .ph{aspect-ratio:4/5;overflow:hidden;background:var(--lila-soft)}
+  .kit .ph img{width:100%;height:100%;object-fit:cover}
+  .kit .body{padding:1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+  .kit h3{font-size:1.2rem}
+  .kit .cat{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .kit .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.5rem}
+  .kit .price{font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--lila-deep)}
+  .kit .ask{font-family:var(--display);font-weight:600;font-size:.85rem;background:var(--sol);padding:.45rem .9rem;border-radius:999px}
+  .kit.hide{display:none}
+
+  /* INCLUDES */
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .incl-list{display:grid;gap:.9rem;margin-top:1.4rem}
+  .incl-list li{list-style:none;display:flex;gap:.9rem;align-items:center;background:var(--white);border-radius:18px;padding:.9rem 1.1rem;font-weight:700}
+  .incl-list li span{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;flex:none}
+  .incl-photo{border-radius:32px;overflow:hidden;aspect-ratio:4/5;max-width:420px;margin-inline:auto;transform:rotate(2deg);box-shadow:0 24px 50px -24px rgba(47,42,74,.5)}
+  .incl-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* EVENTOS */
+  .events{background:var(--lila-deep);color:var(--white);border-radius:40px;width:min(1200px,96%);margin:0 auto;padding:80px 0;position:relative;overflow:hidden}
+  .events .tag{background:rgba(255,255,255,.15);color:var(--white)}
+  .events .lead{color:rgba(255,255,255,.8)}
+  .ev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.4rem 0}
+  .ev{background:rgba(255,255,255,.1);border-radius:22px;padding:1.4rem;border:1px solid rgba(255,255,255,.15)}
+  .ev .ico{font-size:2rem;margin-bottom:.5rem}
+  .ev h3{font-size:1.15rem;margin-bottom:.3rem}
+  .ev p{font-size:.92rem;color:rgba(255,255,255,.75)}
+  .events .btn-main{background:var(--sol);color:var(--ink);box-shadow:0 6px 0 #c99a1d}
+
+  /* PEDIR */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem;counter-reset:s}
+  .step{background:var(--white);border-radius:24px;padding:1.8rem;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:1.6rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--white);background:var(--coral)}
+  .step:nth-child(2)::before{background:var(--menta);color:var(--ink)}
+  .step:nth-child(3)::before{background:var(--cielo);color:var(--ink)}
+  .step h3{font-size:1.25rem;margin:.6rem 0 .3rem}
+  .step p{color:var(--muted)}
+  .ship{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+  .ship div{background:var(--white);border-radius:999px;padding:.8rem 1.4rem;font-weight:700;display:flex;gap:.5rem;align-items:center}
+
+  /* CTA */
+  .cta{text-align:center;padding:100px 0}
+  .cta img{width:120px;height:120px;border-radius:30px;margin:0 auto 1.4rem;box-shadow:0 14px 30px -14px rgba(47,42,74,.5)}
+  .cta h2{max-width:640px;margin:0 auto .8rem}
+  .cta .lead{margin:0 auto 2rem}
+
+  footer{background:var(--ink);color:#cfcae6;padding:40px 0;font-size:.9rem}
+  .f-in{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+  footer .brand{color:var(--white)}
+  footer a:hover{color:var(--white)}
+  .f-small{opacity:.7;font-size:.8rem;margin-top:1rem}
+
+  .dm{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);color:#fff;font-family:var(--display);font-weight:600;padding:.85rem 1.2rem;border-radius:999px;box-shadow:0 12px 28px -10px rgba(129,52,175,.7)}
+  .dm svg{width:22px;height:22px}
+
+  @media (max-width:900px){
+    .menu{display:none}
+    .hero-grid,.incl{grid-template-columns:1fr}
+    .how-grid,.steps{grid-template-columns:1fr}
+    .ev-grid{grid-template-columns:1fr 1fr}
+    .hero{padding-top:30px}
+  }
+  @media (max-width:560px){
+    section{padding:70px 0}
+    .ev-grid{grid-template-columns:1fr}
+    .nav .btn{display:none}
+    .kits{grid-template-columns:1fr 1fr;gap:.9rem}
+    .kit .body{padding:.8rem .9rem 1rem}
+    .kit h3{font-size:1.02rem}
+    .kit .price{font-size:1.1rem}
+    .kit .ask{display:none}
+    .dm span{display:none}
+    .dm{padding:.85rem}
+    .sticker{font-size:.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){.blob{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="">Tallercito de Colores</a>
+    <nav class="menu">
+      <a href="#kits">Kits</a>
+      <a href="#incluye">Qué incluye</a>
+      <a href="#eventos">Talleres</a>
+      <a href="#pedir">Cómo pedir</a>
+    </nav>
+    <a class="btn btn-main" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Hacer pedido</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">🎨 Talleres creativos · Pérez Zeledón</span>
+        <h1><span class="c1">Pintá,</span> <span class="c2">creá</span> y <span class="c3">llevá</span> tu pieza a casa</h1>
+        <p class="lead">Kits de figuras de yeso listos para pintar y talleres creativos para tus eventos. Una actividad divertida para chicos y grandes.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#kits">Ver los kits</a>
+          <a class="btn btn-soft" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Escribinos</a>
+        </div>
+        <div class="dots" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--sol)"></span><span style="background:var(--menta)"></span><span style="background:var(--cielo)"></span><span style="background:var(--lila)"></span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"></div>
+        <span class="splat" style="width:60px;height:60px;background:var(--sol);right:8%;top:4%"></span>
+        <span class="splat" style="width:38px;height:38px;background:var(--menta);left:10%;bottom:6%"></span>
+        <div class="main"><img src="img/p05.jpg" alt=""></div>
+        <div class="sticker s1">Desde <b>₡2.500</b></div>
+        <div class="sticker s2">🚚 Envíos a todo el país</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="how">
+    <div class="wrap center">
+      <span class="tag">¿Cómo funciona?</span>
+      <h2>Tu propia obra de arte</h2>
+      <p class="lead">Elegís tu kit, pintás las figuras a tu gusto y te quedás con un recuerdo hecho por vos.</p>
+      <div class="how-grid">
+        <div class="how-item"><div class="ico">🧸</div><h3>Elegí tu kit</h3><p>Navidad, dinosaurios, mar, miel y más diseños.</p></div>
+        <div class="how-item"><div class="ico">🖌️</div><h3>Pintá</h3><p>Trae pinturas, pincel y paleta: todo listo para empezar.</p></div>
+        <div class="how-item"><div class="ico">🏠</div><h3>Llevala a casa</h3><p>Decorá, regalá o usá tu pieza terminada.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="kits">
+    <div class="wrap">
+      <span class="tag">Catálogo</span>
+      <h2>Nuestros kits</h2>
+      <p class="lead">Precios por kit. Escribinos para pedidos, cantidades para fiestas o kits personalizados.</p>
+      <div class="filters" role="group" aria-label="Filtrar kits">
+        <button type="button" class="on" data-f="todos">Todos</button>
+        <button type="button" data-f="navidad">Navidad 🎄</button>
+        <button type="button" data-f="todo-el-ano">Todo el año ✨</button>
+      </div>
+      <div class="kits" id="kitGrid">
+        <article class="kit" data-c="navidad"><div class="ph"><img src="img/p05.jpg" alt="Kit Santa" loading="lazy"></div><div class="body"><span class="cat">Navidad</span><h3>Kit Santa</h3><div class="row"><span class="price">₡3.000</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="navidad"><div class="ph"><img src="img/p06.jpg" alt="Kit Jengibre" loading="lazy"></div><div class="body"><span class="cat">Navidad</span><h3>Kit Jengibre</h3><div class="row"><span class="price">₡3.000</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="navidad"><div class="ph"><img src="img/p02.jpg" alt="Kit Arbolito" loading="lazy"></div><div class="body"><span class="cat">Navidad</span><h3>Kit Arbolito</h3><div class="row"><span class="price">₡2.800</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="navidad"><div class="ph"><img src="img/p01.jpg" alt="Kit Esferas Navideñas" loading="lazy"></div><div class="body"><span class="cat">Navidad</span><h3>Kit Esferas Navideñas</h3><div class="row"><span class="price">₡2.700</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="navidad"><div class="ph"><img src="img/p03.jpg" alt="Kit Vaquitas Navideñas" loading="lazy"></div><div class="body"><span class="cat">Navidad</span><h3>Kit Vaquitas Navideñas</h3><div class="row"><span class="price">₡2.500</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="todo-el-ano"><div class="ph"><img src="img/p08.jpg" alt="Kit Dino" loading="lazy"></div><div class="body"><span class="cat">Todo el año</span><h3>Kit Dino</h3><div class="row"><span class="price">₡2.550</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="todo-el-ano"><div class="ph"><img src="img/p10.jpg" alt="Kit Marino" loading="lazy"></div><div class="body"><span class="cat">Todo el año</span><h3>Kit Marino</h3><div class="row"><span class="price">₡2.550</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="todo-el-ano"><div class="ph"><img src="img/p07.jpg" alt="Kit Miel" loading="lazy"></div><div class="body"><span class="cat">Todo el año</span><h3>Kit Miel</h3><div class="row"><span class="price">₡2.550</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+        <article class="kit" data-c="todo-el-ano"><div class="ph"><img src="img/p09.jpg" alt="Kit Joyerito" loading="lazy"></div><div class="body"><span class="cat">Todo el año</span><h3>Kit Joyerito</h3><div class="row"><span class="price">₡2.500</span><a class="ask" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Pedir</a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="incluye" style="padding-top:20px">
+    <div class="wrap incl">
+      <div>
+        <span class="tag">Todo listo para pintar</span>
+        <h2>¿Qué incluye cada kit?</h2>
+        <p class="lead">Abrís la cajita y empezás. No necesitás comprar nada más.</p>
+        <ul class="incl-list">
+          <li><span style="background:#fff0ec">🗿</span>Figuras de yeso</li>
+          <li><span style="background:#fff7dc">🎨</span>Pinturas de colores</li>
+          <li><span style="background:#e7f8f2">🖌️</span>Pincel y paleta para pintura</li>
+          <li><span style="background:#e6f2fd">🎁</span>Cajita de regalo (kits navideños)</li>
+        </ul>
+      </div>
+      <div class="incl-photo"><img src="img/p04.jpg" alt="Yesitos navideños listos para pintar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="events" id="eventos">
+    <div class="wrap">
+      <span class="tag">Talleres para eventos</span>
+      <h2>Llevamos el taller a tu celebración</h2>
+      <p class="lead">Una actividad creativa que entretiene a todos: cada invitado pinta su figura y se la lleva de recuerdo.</p>
+      <div class="ev-grid">
+        <div class="ev"><div class="ico">🎂</div><h3>Cumpleaños</h3><p>La actividad estrella de la fiesta.</p></div>
+        <div class="ev"><div class="ico">🏫</div><h3>Escuelas</h3><p>Arte y creatividad en el aula.</p></div>
+        <div class="ev"><div class="ico">🏢</div><h3>Empresas</h3><p>Actividades de integración y fin de año.</p></div>
+        <div class="ev"><div class="ico">👨‍👩‍👧</div><h3>En familia</h3><p>Una tarde distinta para compartir.</p></div>
+      </div>
+      <a class="btn btn-main" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Cotizar mi taller</a>
+    </div>
+  </div>
+
+  <section id="pedir">
+    <div class="wrap center">
+      <span class="tag">Fácil y rápido</span>
+      <h2>¿Cómo hacer tu pedido?</h2>
+      <div class="steps">
+        <div class="step"><h3>Escribinos</h3><p>Mandanos un mensaje por Instagram con el kit y la cantidad.</p></div>
+        <div class="step"><h3>Confirmamos</h3><p>Te pasamos el total y coordinamos el pago.</p></div>
+        <div class="step"><h3>¡A pintar!</h3><p>Recibí tu kit y empezá a crear.</p></div>
+      </div>
+      <div class="ship">
+        <div>📍 Entregas en Pérez Zeledón</div>
+        <div>🚚 Envíos a todo el país</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <img src="img/logo.jpg" alt="Logo Tallercito de Colores">
+      <h2>¿Listos para llenar el día de color?</h2>
+      <p class="lead">Escribinos y armamos tu pedido o tu taller.</p>
+      <a class="btn btn-main" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener">Escribir por Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-in">
+      <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="">Tallercito de Colores</a>
+      <div><a href="https://www.instagram.com/tallercito_dc/" target="_blank" rel="noopener">@tallercito_dc</a> · Pérez Zeledón, Costa Rica</div>
+    </div>
+    <p class="f-small">© <span id="yr"></span> Tallercito de Colores · Sitio demo · Propuesta de diseño</p>
+  </div>
+</footer>
+
+<a class="dm" href="https://ig.me/m/tallercito_dc" target="_blank" rel="noopener" aria-label="Escribir por Instagram">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  <span>Escribinos</span>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const btns = document.querySelectorAll('.filters button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.kit').forEach(k => k.classList.toggle('hide', f !== 'todos' && k.dataset.c !== f));
+  }));
+</script>
+</body>
+</html>
