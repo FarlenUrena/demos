@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Eureka Estética &amp; Centro Quiropédico | Pérez Zeledón</title>
+<meta name="description" content="Quiropodia, pedicura clínica, tratamiento láser para hongos, faciales y tratamientos corporales en Ciudadela Las Américas, Pérez Zeledón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#17a096;
+    --teal-dk:#0e6f68;
+    --teal-soft:#e3f4f2;
+    --blush:#f7efe9;
+    --sand:#e8dcd2;
+    --taupe:#8a786c;
+    --ink:#1f2a2a;
+    --muted:#5f6b6a;
+    --white:#ffffff;
+    --serif:'DM Serif Display',Georgia,serif;
+    --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,90%);margin-inline:auto}
+  .tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+  .tag::before{content:"";width:26px;height:2px;background:currentColor}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+  h2{font-size:clamp(2.1rem,4.8vw,3.2rem);margin:.6rem 0 1rem}
+  h2 em,h1 em{color:var(--teal);font-style:italic}
+  .lead{color:var(--muted);max-width:580px}
+  section{padding:clamp(4rem,9vw,6.5rem) 0}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:12px;font-weight:600;font-size:.92rem;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal-dk)}
+  .btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand img{height:62px;width:124px;object-fit:cover;mix-blend-mode:multiply}
+  .links{display:flex;gap:1.8rem;font-size:.9rem;font-weight:500;color:var(--muted)}
+  .links a:hover{color:var(--teal)}
+  .nav-cta{padding:.6rem 1.1rem;border-radius:10px;background:var(--teal);color:#fff;font-weight:600;font-size:.85rem}
+  @media(max-width:860px){.links{display:none}}
+
+  .hero{background:linear-gradient(180deg,var(--blush),#fff);padding:clamp(3rem,7vw,5rem) 0 clamp(4rem,8vw,6rem);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-size:clamp(2.8rem,7vw,4.9rem);margin:.8rem 0 1.2rem}
+  .hero p{font-size:1.08rem;color:var(--muted);max-width:500px;margin-bottom:2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+  .trust{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.4rem;font-size:.85rem;color:var(--muted)}
+  .trust b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--ink);font-weight:400;line-height:1}
+  .hero-pic{position:relative}
+  .hero-pic .main{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -35px rgba(14,111,104,.55)}
+  .hero-pic .main img{width:100%;height:100%;object-fit:cover}
+  .float-card{position:absolute;background:#fff;border-radius:16px;padding:.9rem 1.1rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.3);display:flex;align-items:center;gap:.7rem;font-size:.85rem;font-weight:500;animation:fl 5s ease-in-out infinite}
+  .float-card .dot{width:38px;height:38px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;font-size:1.2rem}
+  .fc1{left:-26px;top:18%}
+  .fc2{right:-18px;bottom:14%;animation-delay:-2.5s}
+  @keyframes fl{50%{transform:translateY(-10px)}}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-pic{width:min(380px,92%);margin:1rem auto 0}.fc1{left:-12px}.fc2{right:-10px}}
+
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+  .area{border-radius:28px;padding:clamp(1.8rem,4vw,2.6rem);position:relative;overflow:hidden}
+  .area.quiro{background:var(--teal-soft)}
+  .area.est{background:var(--blush)}
+  .area h3{font-size:2rem;margin-bottom:.4rem}
+  .area > p{color:var(--muted);margin-bottom:1.4rem}
+  .area ul{list-style:none;display:grid;gap:.75rem}
+  .area li{background:#fff;border-radius:14px;padding:.85rem 1rem;display:flex;gap:.8rem;align-items:flex-start}
+  .area li span{font-size:1.2rem;line-height:1.3}
+  .area li b{display:block;font-weight:600;font-size:.95rem}
+  .area li small{color:var(--muted);font-size:.84rem}
+  @media(max-width:860px){.areas{grid-template-columns:1fr}}
+
+  .promos{background:var(--ink);color:#fff}
+  .promos h2{color:#fff}
+  .promos .lead{color:rgba(255,255,255,.7)}
+  .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:2.5rem}
+  .p-grid figure{border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#333}
+  .p-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .p-grid figure:hover img{transform:scale(1.05)}
+  @media(max-width:860px){.p-grid{grid-template-columns:1fr 1fr}}
+
+  .gift{background:linear-gradient(120deg,#7a1f2b,#a8323f);color:#fff;border-radius:28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:center;padding:clamp(1.6rem,4vw,2.6rem)}
+  .gift img{border-radius:18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+  .gift h2{color:#fff}
+  .gift p{opacity:.85;margin-bottom:1.6rem}
+  @media(max-width:760px){.gift{grid-template-columns:1fr}}
+
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .card{border:1px solid #e9e4df;border-radius:24px;padding:2rem}
+  .card h3{font-size:1.7rem;margin-bottom:1rem}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid #f0ebe6}
+  .hours li:last-child{border:0}
+  .hours b{font-weight:600}
+  .small{font-size:.85rem;color:var(--muted);margin-top:.8rem}
+  .map-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+  .map-btns a{padding:.65rem 1.1rem;border-radius:10px;border:1.5px solid var(--teal);color:var(--teal-dk);font-weight:600;font-size:.88rem}
+  .map-btns a:hover{background:var(--teal);color:#fff}
+  @media(max-width:760px){.visit-grid{grid-template-columns:1fr}}
+
+  .contact{background:var(--teal);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact h2 em{color:#d6fffa}
+  .contact .lead{color:rgba(255,255,255,.85);margin:0 auto 2rem}
+  .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.8rem}
+  .phones a{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:.7rem 1.1rem;border-radius:12px;font-weight:500;font-size:.92rem}
+  .phones svg{width:18px;height:18px}
+
+  footer{background:#0b3d39;color:rgba(255,255,255,.6);text-align:center;padding:1.5rem 1rem;font-size:.84rem}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4);animation:pulse 2.6s infinite}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.float-card,.wa-float{animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Eureka Estética &amp; Centro Quiropédico"></a>
+    <div class="links">
+      <a href="#servicios">Servicios</a>
+      <a href="#promos">Promociones</a>
+      <a href="#visitenos">Horario</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="nav-cta" href="https://eurekaestetica.setmore.com" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag rv">Estética &amp; Centro Quiropédico</span>
+      <h1 class="rv">Cuidamos sus pies y su piel, <em>con ciencia y cariño</em></h1>
+      <p class="rv">Quiropodia, pedicura clínica, tratamiento láser para hongos, faciales y tratamientos corporales en Ciudadela Las Américas, Pérez Zeledón.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-wa" href="https://wa.me/50687308946?text=Hola%20Eureka%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a class="btn btn-line" href="https://eurekaestetica.setmore.com" target="_blank" rel="noopener">Reservar en línea</a>
+      </div>
+      <div class="trust rv">
+        <div><b>480+</b>publicaciones</div>
+        <div><b>2</b>áreas: pies y estética</div>
+        <div><b>Láser</b>para hongos</div>
+      </div>
+    </div>
+    <div class="hero-pic rv">
+      <div class="main"><img src="img/p06.jpg" alt="Tratamiento ADN de salmón en Eureka"></div>
+      <div class="float-card fc1"><span class="dot">🦶</span>Quiropodia y<br>pedicura clínica</div>
+      <div class="float-card fc2"><span class="dot">✨</span>Faciales y<br>corporales</div>
+    </div>
+  </div>
+</header>
+
+<section id="servicios">
+  <div class="wrap">
+    <span class="tag rv">Servicios</span>
+    <h2 class="rv">Dos especialidades, <em>un mismo lugar</em></h2>
+    <p class="lead rv">Atención bajo cita previa, con equipos y productos profesionales.</p>
+    <div class="areas">
+      <div class="area quiro rv">
+        <h3>Centro quiropédico</h3>
+        <p>Salud y alivio para sus pies.</p>
+        <ul>
+          <li><span>🦶</span><div><b>Quiropodia</b><small>Más que una cita: alivio real para sus pies.</small></div></li>
+          <li><span>💅</span><div><b>Pedicura clínica</b><small>Limpieza profunda y cuidado especializado.</small></div></li>
+          <li><span>🔦</span><div><b>Tratamiento láser para hongos</b><small>Rápido, seguro y efectivo.</small></div></li>
+          <li><span>🩹</span><div><b>Uña encarnada</b><small>Tratamos la causa desde la raíz y le ayudamos a prevenir.</small></div></li>
+          <li><span>💙</span><div><b>Pie diabético</b><small>Revisión y cuidados preventivos.</small></div></li>
+        </ul>
+      </div>
+      <div class="area est rv">
+        <h3>Estética facial y corporal</h3>
+        <p>Tratamientos para verse y sentirse bien.</p>
+        <ul>
+          <li><span>🐟</span><div><b>ADN de salmón</b><small>Estimula colágeno, hidrata y mejora la elasticidad.</small></div></li>
+          <li><span>👁️</span><div><b>Eye contour peeling</b><small>Disminuye ojeras y líneas de expresión.</small></div></li>
+          <li><span>✨</span><div><b>Microagujas con vitamina C y limpieza facial deluxe</b><small>Piel más luminosa y uniforme.</small></div></li>
+          <li><span>🌊</span><div><b>Ultracavitación y radiofrecuencia corporal</b><small>Paquetes para moldear la figura.</small></div></li>
+          <li><span>🏋️</span><div><b>Gimnasia pasiva</b><small>Tonifica mientras se relaja.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promos" id="promos">
+  <div class="wrap">
+    <span class="tag rv" style="color:#7fe0d7">Promociones y consejos</span>
+    <h2 class="rv">Lo último de nuestro Instagram</h2>
+    <p class="lead rv">Publicamos cada semana promociones y consejos para el cuidado de sus pies y su piel.</p>
+    <div class="p-grid">
+      <figure class="rv"><img src="img/p07.jpg" alt="Promoción Misión Verano" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p11.jpg" alt="Tratamiento láser para hongos" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p12.jpg" alt="Eye contour peeling" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p03.jpg" alt="Quiropodia" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p05.jpg" alt="Cuidados del pie diabético" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p09.jpg" alt="Uña encarnada" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p01.jpg" alt="Uña amarilla" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p06.jpg" alt="ADN de salmón" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="gift rv">
+      <img src="img/p04.jpg" alt="Certificado de regalo Eureka" loading="lazy">
+      <div>
+        <span class="tag" style="color:#ffd7dc">Certificados de regalo</span>
+        <h2>El regalo perfecto es una experiencia</h2>
+        <p>Sorprenda a quien más quiere con un certificado de regalo para cualquiera de nuestros tratamientos.</p>
+        <a class="btn btn-wa" href="https://wa.me/50687308946?text=Hola%20Eureka%2C%20quiero%20un%20certificado%20de%20regalo" target="_blank" rel="noopener">Pedir un certificado</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visitenos" style="padding-top:0">
+  <div class="wrap">
+    <span class="tag rv">Visítenos</span>
+    <h2 class="rv">Horario y <em>ubicación</em></h2>
+    <div class="visit-grid">
+      <div class="card rv">
+        <h3>Horario de quiropodología</h3>
+        <ul class="hours">
+          <li><span>Lunes a viernes</span><b>8:00 a.m. – 12:00 m.d.</b></li>
+          <li><span></span><b>1:00 p.m. – 7:00 p.m.</b></li>
+          <li><span>Sábado y domingo</span><b>Consultar</b></li>
+        </ul>
+        <p class="small">Atención bajo cita previa. Reserve por WhatsApp o en línea.</p>
+      </div>
+      <div class="card rv">
+        <h3>Ubicación</h3>
+        <p class="lead">Ciudadela Las Américas, Pérez Zeledón, San José.</p>
+        <div class="map-btns">
+          <a href="https://goo.gl/GWrRz9" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=Ciudadela%20Las%20Am%C3%A9ricas%20P%C3%A9rez%20Zeled%C3%B3n" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <span class="tag rv" style="color:#d6fffa">Contacto</span>
+    <h2 class="rv">¡Agende <em>su cita!</em></h2>
+    <p class="lead rv">Escríbanos para citas e información. Con gusto le atendemos.</p>
+    <a class="btn btn-wa rv" href="https://wa.me/50687308946?text=Hola%20Eureka%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+      WhatsApp 8730-8946
+    </a>
+    <div class="phones rv">
+      <a href="tel:+50687308946"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>8730-8946</a>
+      <a href="tel:+50684067473"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>8406-7473</a>
+      <a href="tel:+50683188710"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>8318-8710</a>
+      <a href="https://www.instagram.com/eurekaestetica/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@eurekaestetica</a>
+    </div>
+  </div>
+</section>
+
+<footer>Eureka Estética &amp; Centro Quiropédico · Sitio demo · Propuesta de diseño</footer>
+
+<a class="wa-float" href="https://wa.me/50687308946?text=Hola%20Eureka%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+</a>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
