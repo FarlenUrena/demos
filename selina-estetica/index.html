@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Selina Estética &amp; Spa | Pérez Zeledón centro</title>
+<meta name="description" content="Depilación TriLáser, faciales y tensados, paquetes reductivos, diseño de cejas con henna y Spa Party en Pérez Zeledón centro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#7b3a98;
+    --plum-dk:#4e1f66;
+    --lilac:#c9a6dc;
+    --lilac-soft:#f3eaf8;
+    --pink:#f2a7c3;
+    --pink-soft:#fde9f1;
+    --gold:#d1a35b;
+    --white:#fffcfe;
+    --ink:#2b1836;
+    --muted:#6f5d7a;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --script:'Great Vibes',cursive;
+    --sans:'Montserrat',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,90%);margin-inline:auto}
+  .script{font-family:var(--script);color:var(--gold);font-size:2.1rem;line-height:1}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05}
+  h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:.2rem 0 1rem;color:var(--plum-dk)}
+  .lead{color:var(--muted);max-width:560px}
+  section{padding:clamp(4rem,9vw,7rem) 0}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;border-radius:999px;font-weight:600;font-size:.88rem;letter-spacing:.06em;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:#25d366;color:#fff;box-shadow:0 12px 26px -12px rgba(37,211,102,.8)}
+  .btn-soft{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+
+  nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+  nav.solid{background:rgba(78,31,102,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.15)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;color:#fff}
+  .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.3rem;font-weight:700}
+  .brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold)}
+  .links{display:flex;gap:1.8rem;font-size:.85rem;font-weight:500;letter-spacing:.04em}
+  .links a{opacity:.85}.links a:hover{opacity:1;color:var(--pink)}
+  @media(max-width:760px){.links{display:none}}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;
+    background:radial-gradient(circle at 15% 20%,rgba(242,167,195,.45),transparent 45%),radial-gradient(circle at 90% 80%,rgba(209,163,91,.3),transparent 45%),linear-gradient(140deg,var(--plum-dk) 0%,var(--plum) 60%,#a259c4 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:7rem 0 4rem}
+  .hero .script{color:var(--pink);font-size:2.4rem}
+  .hero h1{font-size:clamp(3.2rem,9vw,6.2rem);font-weight:600;margin:.2rem 0 1rem}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+  .hero p{max-width:480px;opacity:.9;margin-bottom:2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:1rem}
+  .hero-art{position:relative;justify-self:center;width:min(380px,100%)}
+  .arch{border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:3/4.4;border:6px solid rgba(255,255,255,.85);box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .hero-art .seal{position:absolute;left:-36px;bottom:40px;width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+  .hero-art .pill{position:absolute;right:-18px;top:46px;background:#fff;color:var(--plum-dk);padding:.7rem 1.1rem;border-radius:16px;font-size:.8rem;font-weight:600;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);animation:float 5s ease-in-out -2.5s infinite}
+  .pill b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--plum)}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .sparkle{position:absolute;color:var(--gold);opacity:.6;font-size:1.4rem;animation:tw 3s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15;transform:scale(.7)}}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:6rem}.hero-art{width:min(300px,78%);margin-top:1rem}.hero-art .seal{left:-24px;width:96px;height:96px}.hero-art .pill{right:-14px}}
+
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .about-pics{position:relative}
+  .about-pics img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px -30px rgba(78,31,102,.6)}
+  .about-pics .mini{position:absolute;right:-20px;bottom:-30px;width:42%;aspect-ratio:9/14;border:5px solid #fff}
+  .stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem}
+  .stats div{font-size:.82rem;color:var(--muted)}
+  .stats b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--plum);line-height:1}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}.about-pics .mini{right:0}}
+
+  .services{background:var(--lilac-soft)}
+  .s-head{text-align:center;margin-bottom:3rem}
+  .s-head .lead{margin-inline:auto}
+  .s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .s-card{background:#fff;border-radius:26px;padding:2rem 1.6rem;text-align:center;box-shadow:0 20px 40px -30px rgba(78,31,102,.5);transition:transform .3s}
+  .s-card:hover{transform:translateY(-6px)}
+  .s-card .ic{width:96px;height:96px;margin:0 auto 1.1rem;border-radius:50%;overflow:hidden;border:3px solid var(--lilac);background:var(--pink-soft);display:grid;place-items:center;font-size:2.4rem}
+  .s-card .ic img{width:100%;height:100%;object-fit:cover}
+  .s-card h3{font-size:1.6rem;color:var(--plum-dk);margin-bottom:.4rem}
+  .s-card p{font-size:.9rem;color:var(--muted)}
+  @media(max-width:860px){.s-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.s-grid{grid-template-columns:1fr}}
+
+  .party{background:linear-gradient(120deg,var(--pink-soft),#fff 60%);overflow:hidden}
+  .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .party img{border-radius:28px;width:100%;box-shadow:0 30px 60px -30px rgba(242,100,150,.6)}
+  .party ul{list-style:none;margin:1.2rem 0 2rem;display:grid;gap:.6rem}
+  .party li{display:flex;gap:.7rem;align-items:center;color:var(--muted)}
+  .party li::before{content:"🎀";font-size:1.1rem}
+  @media(max-width:860px){.party-grid{grid-template-columns:1fr}}
+
+  .g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .g-grid figure{border-radius:20px;overflow:hidden;aspect-ratio:9/14}
+  .g-grid figure.sq{aspect-ratio:auto}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .g-grid figure:hover img{transform:scale(1.05)}
+  @media(max-width:760px){.g-grid{grid-template-columns:1fr 1fr}.g-grid figure:last-child{grid-column:span 2;aspect-ratio:1!important}}
+
+  .visit{background:var(--plum-dk);color:#fff}
+  .visit h2{color:#fff}
+  .visit .lead{color:rgba(255,255,255,.75)}
+  .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+  .v-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:2rem}
+  .v-card h3{font-size:1.7rem;color:var(--gold);margin-bottom:.6rem}
+  .v-card p{color:rgba(255,255,255,.8)}
+  .v-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+  .v-btns a{padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-weight:600;font-size:.85rem;transition:background .2s,color .2s}
+  .v-btns a:hover{background:var(--gold);color:var(--plum-dk)}
+  @media(max-width:760px){.v-grid{grid-template-columns:1fr}}
+
+  .contact{text-align:center;background:var(--white)}
+  .contact .lead{margin:0 auto 2rem}
+  .c-list{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+  .c-list a{display:flex;align-items:center;gap:.6rem;background:var(--lilac-soft);color:var(--plum-dk);padding:.8rem 1.3rem;border-radius:16px;font-weight:600;font-size:.92rem}
+  .c-list svg{width:20px;height:20px}
+
+  footer{background:#2f1240;color:rgba(255,255,255,.6);text-align:center;padding:1.6rem 1rem;font-size:.82rem}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4);animation:pulse 2.6s infinite}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.seal,.pill,.sparkle,.wa-float{animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Logo Selina Estética &amp; Spa">Selina</a>
+    <div class="links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#spaparty">Spa Party</a>
+      <a href="#visitenos">Visítenos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <span class="sparkle" style="top:18%;left:48%">✦</span>
+  <span class="sparkle" style="top:70%;left:6%;animation-delay:-1s">✦</span>
+  <span class="sparkle" style="top:30%;right:6%;animation-delay:-2s">✦</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="script rv">Bienvenida a</span>
+      <h1 class="rv">Selina <em>Estética&nbsp;&amp;&nbsp;Spa</em></h1>
+      <p class="rv">Depilación TriLáser, faciales, paquetes reductivos y diseño de cejas en Pérez Zeledón centro. Un espacio pensado para que se sienta y se vea increíble.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-wa" href="https://wa.me/50686999925?text=Hola%20Selina%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a class="btn btn-soft" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-art rv">
+      <div class="arch"><img src="img/p01.jpg" alt="Equipo de depilación TriLáser en Selina Estética"></div>
+      <div class="seal"><img src="img/logo.jpg" alt="Selina Estética &amp; Spa"></div>
+      <div class="pill"><b>TriLáser</b>Depilación</div>
+    </div>
+  </div>
+</header>
+
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-pics rv">
+      <img src="img/p11.jpg" alt="Diseño de cejas en Selina Estética" loading="lazy" style="aspect-ratio:4/5;object-position:top">
+      <img class="mini" src="img/logo.jpg" alt="Logo Selina Estética &amp; Spa" loading="lazy" style="aspect-ratio:1;width:38%">
+    </div>
+    <div class="rv">
+      <span class="script">Sobre nosotros</span>
+      <h2>Belleza con tecnología y cariño</h2>
+      <p class="lead">En Selina Estética &amp; Spa combinamos equipos modernos como el TriLáser con una atención cercana y personalizada. Estamos en Pérez Zeledón centro, listas para consentirla con faciales, tratamientos corporales, cejas perfectas y celebraciones inolvidables.</p>
+      <div class="stats">
+        <div><b>2.800+</b>seguidoras en Instagram</div>
+        <div><b>160+</b>publicaciones</div>
+        <div><b>PZ</b>centro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="script">Servicios</span>
+      <h2>Tratamientos para usted</h2>
+      <p class="lead">Escríbanos y le ayudamos a elegir el tratamiento ideal.</p>
+    </div>
+    <div class="s-grid">
+      <div class="s-card rv"><div class="ic"><img src="img/h4.jpg" alt="" loading="lazy"></div><h3>Depilación TriLáser</h3><p>Tecnología de tres longitudes de onda para una depilación más cómoda y efectiva.</p></div>
+      <div class="s-card rv"><div class="ic"><img src="img/h3.jpg" alt="" loading="lazy"></div><h3>Faciales y tensados</h3><p>Limpiezas faciales profundas, hidratación y tratamientos tensores.</p></div>
+      <div class="s-card rv"><div class="ic"><img src="img/h6.jpg" alt="" loading="lazy"></div><h3>Paquetes reductivos</h3><p>Aparatología corporal para moldear y reducir medidas.</p></div>
+      <div class="s-card rv"><div class="ic"><img src="img/h5.jpg" alt="" loading="lazy"></div><h3>Cejas con henna</h3><p>Diseño de cejas a la medida de su rostro, con henna para un acabado natural.</p></div>
+      <div class="s-card rv"><div class="ic">🎀</div><h3>Spa Party</h3><p>Fiestas de spa para cumpleaños y celebraciones especiales.</p></div>
+      <div class="s-card rv"><div class="ic">💜</div><h3>Limpieza facial</h3><p>Piel limpia, fresca y luminosa en una sola sesión.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="party" id="spaparty">
+  <div class="wrap party-grid">
+    <div class="rv">
+      <span class="script">Spa Party</span>
+      <h2>Celebre a lo grande</h2>
+      <p class="lead">Organizamos fiestas de spa llenas de color, con decoración, batas y un rato de consentimiento para la cumpleañera y sus invitadas.</p>
+      <ul>
+        <li>Decoración con globos y mesa de bocadillos</li>
+        <li>Batas y accesorios para cada invitada</li>
+        <li>Mini tratamientos y mucha diversión</li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/50686999925?text=Hola%20Selina%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Spa%20Party" target="_blank" rel="noopener">Cotizar mi Spa Party</a>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:1rem;font-style:italic">Detalle de los paquetes de ejemplo; consulte opciones y precios.</p>
+    </div>
+    <div class="rv"><img src="img/p03.jpg" alt="Montaje de Spa Party con globos y batas" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="script">Galería</span>
+      <h2>Nuestro espacio</h2>
+    </div>
+    <div class="g-grid">
+      <figure class="rv"><img src="img/p01.jpg" alt="Equipo TriLáser" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p11.jpg" alt="Diseño de cejas" loading="lazy"></figure>
+      <figure class="rv" style="aspect-ratio:auto"><img src="img/p03.jpg" alt="Decoración Spa Party" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visitenos">
+  <div class="wrap">
+    <span class="script rv">Visítenos</span>
+    <h2 class="rv">Horario y ubicación</h2>
+    <div class="v-grid">
+      <div class="v-card rv">
+        <h3>Ubicación</h3>
+        <p>Pérez Zeledón centro, San Isidro de El General.</p>
+        <div class="v-btns">
+          <a href="https://www.google.com/maps/search/?api=1&query=Selina+Est%C3%A9tica+P%C3%A9rez+Zeled%C3%B3n" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=Selina%20Est%C3%A9tica%20P%C3%A9rez%20Zeled%C3%B3n" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+      <div class="v-card rv">
+        <h3>Horario</h3>
+        <p>Atendemos con cita previa. Escríbanos por WhatsApp para ver los espacios disponibles.</p>
+        <div class="v-btns"><a href="https://wa.me/50686999925?text=Hola%20Selina%2C%20%C2%BFqu%C3%A9%20espacios%20tienen%20disponibles%3F" target="_blank" rel="noopener">Ver disponibilidad</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <span class="script rv">Contacto</span>
+    <h2 class="rv">Agende su cita</h2>
+    <p class="lead rv">Con gusto le asesoramos. Escríbanos y reserve su espacio.</p>
+    <a class="btn btn-wa rv" href="https://wa.me/50686999925?text=Hola%20Selina%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+      WhatsApp 8699-9925
+    </a>
+    <div class="c-list rv">
+      <a href="tel:+50686999925"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>8699-9925</a>
+      <a href="https://www.instagram.com/selinaesteticacr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@selinaesteticacr</a>
+    </div>
+  </div>
+</section>
+
+<footer>Selina Estética &amp; Spa · Sitio demo · Propuesta de diseño</footer>
+
+<a class="wa-float" href="https://wa.me/50686999925?text=Hola%20Selina%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+</a>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
