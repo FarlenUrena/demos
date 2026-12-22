@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Galería · Festilicious | Eventos y celebraciones en CDMX</title>
+<meta name="description" content="Decoración con globos, mesas de dulces y barras de snacks para cumpleaños, baby showers y eventos en CDMX.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="aviso">Propuesta de diseño · las ilustraciones se reemplazan por fotos de sus eventos</div>
+<header class="cab"><div class="w cabi">
+<a class="logo" href="index.html">Festilicious<small>eventos &amp; celebraciones</small></a>
+<input id="m" type="checkbox" hidden><label for="m" class="hb" aria-label="Menú"><span></span></label>
+<nav class="menu"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="paquetes.html">Paquetes</a><a href="galeria.html" aria-current=page>Galería</a><a href="nosotros.html">Nosotros</a><a class="btn chico" href="cotizar.html">Cotizar evento</a></nav>
+</div></header>
+<main>
+
+<section class="banda"><div class="w"><div class="tit ce"><p class="etq">Galería</p><h2>Nuestros eventos</h2><p class="lead">Una muestra de decoraciones, mesas y barras que hemos montado en la CDMX.</p></div>
+<div class="bots ce filtros"><a class="btn borde chico" href="#g-globos">Globos</a><a class="btn borde chico" href="#g-dulces">Mesas de dulces</a><a class="btn borde chico" href="#g-snacks">Snacks</a></div></div></section>
+<section class="s" id="g-globos"><div class="w"><div class="tit ce"><p class="etq">Galería</p><h2>Decoración con globos</h2></div><div class="gal"><img src=img/globos-1.svg alt="" loading=lazy><img src=img/globos-2.svg alt="" loading=lazy><img src=img/globos-3.svg alt="" loading=lazy><img src=img/globos-4.svg alt="" loading=lazy><img src=img/globos-5.svg alt="" loading=lazy><img src=img/globos-6.svg alt="" loading=lazy></div></div></section>
+<div class="tono"><section class="s" id="g-dulces"><div class="w"><div class="tit ce"><p class="etq">Galería</p><h2>Mesas de dulces</h2></div><div class="gal"><img src=img/dulces-1.svg alt="" loading=lazy><img src=img/dulces-2.svg alt="" loading=lazy><img src=img/dulces-3.svg alt="" loading=lazy><img src=img/dulces-4.svg alt="" loading=lazy><img src=img/dulces-5.svg alt="" loading=lazy><img src=img/dulces-6.svg alt="" loading=lazy></div></div></section></div>
+<section class="s" id="g-snacks"><div class="w"><div class="tit ce"><p class="etq">Galería</p><h2>Barras de snacks</h2></div><div class="gal"><img src=img/snacks-1.svg alt="" loading=lazy><img src=img/snacks-2.svg alt="" loading=lazy><img src=img/snacks-3.svg alt="" loading=lazy><img src=img/snacks-4.svg alt="" loading=lazy><img src=img/snacks-5.svg alt="" loading=lazy><img src=img/snacks-6.svg alt="" loading=lazy></div></div></section>
+<section class="cta"><div class="w ce"><p class="etq">Cotización sin compromiso</p><h2>¿Tienes una fecha en mente?</h2><p class="lead">Cuéntanos de tu evento y te enviamos una propuesta personalizada en menos de 24 horas.</p><div class="bots ce"><a class="btn" href="cotizar.html">Solicitar cotización</a><a class="btn borde" href="paquetes.html">Ver paquetes</a></div></div></section>
+
+</main>
+<footer class="pie"><div class="w pcols">
+<div><p class="logo">Festilicious<small>eventos &amp; celebraciones</small></p><p class="suave">Decoración con globos, mesas de dulces y barras de snacks para celebraciones en la Ciudad de México.</p></div>
+<div><h4>Sitio</h4><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="paquetes.html">Paquetes</a><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a href="cotizar.html">Cotizar</a></div>
+<div><h4>Contacto</h4><p>CDMX y área metropolitana</p><p>WhatsApp · Instagram · Facebook</p><a class="btn chico claro" href="cotizar.html">Solicitar cotización</a></div>
+</div><p class="w nota">© Festilicious · Sitio de muestra hecho por Farlen Ureña</p></footer>
+<script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('m').checked=false}));</script>
+</body>
+</html>

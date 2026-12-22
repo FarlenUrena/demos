@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Cotizar · Festilicious | Eventos y celebraciones en CDMX</title>
+<meta name="description" content="Decoración con globos, mesas de dulces y barras de snacks para cumpleaños, baby showers y eventos en CDMX.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="aviso">Propuesta de diseño · las ilustraciones se reemplazan por fotos de sus eventos</div>
+<header class="cab"><div class="w cabi">
+<a class="logo" href="index.html">Festilicious<small>eventos &amp; celebraciones</small></a>
+<input id="m" type="checkbox" hidden><label for="m" class="hb" aria-label="Menú"><span></span></label>
+<nav class="menu"><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="paquetes.html">Paquetes</a><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a class="btn chico" href="cotizar.html">Cotizar evento</a></nav>
+</div></header>
+<main>
+
+<section class="banda"><div class="w"><div class="tit ce"><p class="etq">Cotización</p><h2>Cuéntanos de tu evento</h2><p class="lead">Llena el formulario y te enviamos una propuesta personalizada en menos de 24 horas.</p></div></div></section>
+<section class="s"><div class="w form-dos">
+<form class="form" id="f">
+<div class="duo"><label>Nombre<input required name="nombre" autocomplete="name"></label><label>WhatsApp<input required name="tel" type="tel" autocomplete="tel"></label></div>
+<div class="duo"><label>Fecha del evento<input required name="fecha" type="date"></label><label>Alcaldía o municipio<input name="zona"></label></div>
+<div class="duo"><label>Tipo de evento<select name="tipo"><option>Cumpleaños</option><option>Baby shower</option><option>Revelación de género</option><option>Bautizo / comunión</option><option>Evento empresarial</option><option>Otro</option></select></label>
+<label>Número de invitados<input name="inv" type="number" min="1"></label></div>
+<fieldset><legend>Servicios que te interesan</legend>
+<label class="chk"><input type="checkbox" name="s" value="Globos"> Decoración con globos</label>
+<label class="chk"><input type="checkbox" name="s" value="Mesa de dulces"> Mesa de dulces</label>
+<label class="chk"><input type="checkbox" name="s" value="Fresas con crema"> Fresas con crema</label>
+<label class="chk"><input type="checkbox" name="s" value="Tostiesquites"> Tostiesquites</label></fieldset>
+<label>Cuéntanos tu idea (colores, tema, espacio)<textarea name="msg" rows="4"></textarea></label>
+<button class="btn" type="submit">Enviar solicitud</button>
+<p class="ok" id="ok" hidden>¡Gracias! Recibimos tu solicitud y te escribiremos por WhatsApp muy pronto. <em>(Demo: en el sitio real llega a su correo.)</em></p>
+</form>
+<aside class="lado"><h3>¿Prefieres escribirnos?</h3><p class="suave">También puedes contactarnos directo por WhatsApp o redes sociales.</p>
+<p><b>Horario de atención</b><br>Lunes a sábado, 9:00 a 19:00</p><p><b>Zona de servicio</b><br>CDMX y área metropolitana</p>
+<a class="btn borde" href="#">Escribir por WhatsApp</a></aside>
+</div></section>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;e.target.querySelector('button').disabled=true;});</script>
+
+</main>
+<footer class="pie"><div class="w pcols">
+<div><p class="logo">Festilicious<small>eventos &amp; celebraciones</small></p><p class="suave">Decoración con globos, mesas de dulces y barras de snacks para celebraciones en la Ciudad de México.</p></div>
+<div><h4>Sitio</h4><a href="index.html">Inicio</a><a href="servicios.html">Servicios</a><a href="paquetes.html">Paquetes</a><a href="galeria.html">Galería</a><a href="nosotros.html">Nosotros</a><a href="cotizar.html">Cotizar</a></div>
+<div><h4>Contacto</h4><p>CDMX y área metropolitana</p><p>WhatsApp · Instagram · Facebook</p><a class="btn chico claro" href="cotizar.html">Solicitar cotización</a></div>
+</div><p class="w nota">© Festilicious · Sitio de muestra hecho por Farlen Ureña</p></footer>
+<script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('m').checked=false}));</script>
+</body>
+</html>
