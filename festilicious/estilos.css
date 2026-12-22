@@ -38,6 +38,7 @@ p+p{margin-top:1em}
 .cab{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 .cabi{display:flex;align-items:center;justify-content:space-between;height:78px}
 .logo{font-size:1.9rem;display:flex;flex-direction:column;line-height:1}
+.logo.con-img{flex-direction:row;align-items:center;gap:12px}.logo.con-img span{display:flex;flex-direction:column}.logo.con-img img{width:54px;height:54px;border-radius:14px;object-fit:cover}
 .logo small{font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin-top:4px}
 .menu{display:flex;align-items:center;gap:30px;font-size:.95rem}
 .menu a:not(.btn){position:relative;padding:4px 0}
