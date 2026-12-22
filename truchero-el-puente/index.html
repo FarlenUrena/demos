@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Truchero el Puente | Restaurante y pesca de trucha en Buena Vista de Rivas</title>
+<meta name="description" content="Restaurante familiar con experiencia de pesca de trucha en Buena Vista de Rivas, Pérez Zeledón. Sábados y domingos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1f3d2b;
+    --forest-2:#2c5a3e;
+    --moss:#7fa36b;
+    --river:#3f8fa6;
+    --river-soft:#d7ecef;
+    --trout:#e0743c;
+    --cream:#faf6ec;
+    --white:#fffdf8;
+    --ink:#1b241e;
+    --muted:#5d6a60;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Nunito Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,90%);margin-inline:auto}
+  .eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--trout);font-weight:700}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08}
+  h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:.5rem 0 1rem;color:var(--forest)}
+  .lead{color:var(--muted);max-width:580px;font-size:1.05rem}
+  section{padding:clamp(4rem,9vw,7rem) 0}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:#25d366;color:#fff;box-shadow:0 10px 24px -10px rgba(37,211,102,.7)}
+  .btn-line{border:2px solid rgba(255,255,255,.75);color:#fff}
+  .btn-line:hover{background:rgba(255,255,255,.12)}
+
+  /* Nav */
+  nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+  nav.solid{background:rgba(31,61,43,.95);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:.7rem;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.15rem}
+  .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+  .links{display:flex;gap:1.8rem;color:#fff;font-weight:600;font-size:.92rem}
+  .links a{opacity:.85}
+  .links a:hover{opacity:1}
+  @media(max-width:760px){.links{display:none}}
+
+  /* Hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:0 0 clamp(3rem,8vw,6rem);overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url(img/p01.jpg) center/cover no-repeat;transform:scale(1.08);animation:drift 18s ease-in-out infinite alternate}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,28,.4) 0%,rgba(20,40,28,.35) 30%,rgba(16,34,24,.92) 100%)}
+  @media(max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(20,40,28,.45) 0%,rgba(16,34,24,.7) 35%,rgba(16,34,24,.94) 100%)}}
+  @keyframes drift{to{transform:scale(1.16) translateX(-2%)}}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .eyebrow{color:#ffd2b3}
+  .hero h1{font-size:clamp(2.8rem,9vw,6rem);margin:.6rem 0 1rem;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;font-weight:500;color:#ffcfae}
+  .hero p{max-width:540px;font-size:clamp(1.05rem,2.2vw,1.2rem);opacity:.92;margin-bottom:2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:.45rem .95rem;border-radius:999px;font-size:.85rem;font-weight:600}
+
+  /* Wave divider */
+  .wave{display:block;width:100%;height:60px;margin-top:-1px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .about-img{position:relative}
+  .about-img img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(31,61,43,.6)}
+  .about-img .badge{position:absolute;right:-14px;bottom:28px;background:var(--trout);color:#fff;padding:1rem 1.2rem;border-radius:18px;font-family:var(--serif);font-size:1.1rem;line-height:1.2;box-shadow:0 14px 30px -12px rgba(224,116,60,.8);max-width:190px}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+  .feat{background:var(--white);border-radius:18px;padding:1.2rem 1rem;border:1px solid #ece4d2}
+  .feat .ico{font-size:1.6rem}
+  .feat h3{font-size:1.05rem;margin:.4rem 0 .2rem;color:var(--forest)}
+  .feat p{font-size:.88rem;color:var(--muted);line-height:1.45}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}.about-img{order:2}.about-img .badge{right:12px}}
+  @media(max-width:560px){.feats{grid-template-columns:1fr}}
+
+  /* Experience */
+  .exp{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+  .exp h2{color:#fff}
+  .exp .lead{color:rgba(255,255,255,.78)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:s}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.6rem 1.4rem;position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--trout);display:block;line-height:1;margin-bottom:.8rem}
+  .step h3{font-size:1.25rem;margin-bottom:.4rem}
+  .step p{color:rgba(255,255,255,.75);font-size:.95rem}
+  .fish{position:absolute;right:-40px;top:30px;width:260px;opacity:.07}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* Menu */
+  .menu-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .menu-img img{border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .dishes{list-style:none;margin-top:1.5rem;display:grid;gap:.9rem}
+  .dish{display:flex;gap:1rem;align-items:flex-start;background:var(--white);padding:1rem 1.2rem;border-radius:16px;border:1px solid #ece4d2}
+  .dish .n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--river-soft);display:grid;place-items:center;font-size:1.3rem}
+  .dish h3{font-size:1.1rem;color:var(--forest)}
+  .dish p{font-size:.9rem;color:var(--muted)}
+  .note{font-size:.82rem;color:var(--muted);margin-top:1rem;font-style:italic}
+  @media(max-width:860px){.menu-grid{grid-template-columns:1fr}}
+
+  /* Gallery */
+  .gallery{background:var(--white)}
+  .g-head{text-align:center;margin-bottom:2.5rem}
+  .g-head .lead{margin-inline:auto}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+  .g-grid figure{overflow:hidden;border-radius:16px;position:relative}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .g-grid figure:hover img{transform:scale(1.06)}
+  .g-grid .w2{grid-column:span 2}
+  .g-grid .h2{grid-row:span 2}
+  @media(max-width:760px){.g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
+
+  /* Hours & location */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .card{background:var(--white);border-radius:22px;padding:clamp(1.6rem,4vw,2.4rem);border:1px solid #ece4d2}
+  .card h3{font-size:1.5rem;color:var(--forest);margin-bottom:1rem}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed #ddd3bd}
+  .hours li:last-child{border:0}
+  .hours b{color:var(--forest)}
+  .tag{display:inline-block;background:var(--river-soft);color:var(--river);font-weight:700;font-size:.75rem;padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem}
+  .map-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+  .map-btns a{padding:.7rem 1.2rem;border-radius:999px;font-weight:700;font-size:.9rem;border:2px solid var(--forest);color:var(--forest);transition:background .2s,color .2s}
+  .map-btns a:hover{background:var(--forest);color:#fff}
+  @media(max-width:760px){.visit-grid{grid-template-columns:1fr}}
+
+  /* Contact */
+  .contact{background:linear-gradient(135deg,var(--river) 0%,var(--forest-2) 100%);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact .lead{color:rgba(255,255,255,.85);margin:0 auto 2rem}
+  .c-list{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+  .c-list a{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.8rem 1.3rem;border-radius:14px;font-weight:600}
+  .c-list svg{width:20px;height:20px}
+
+  footer{background:#14281c;color:rgba(255,255,255,.6);text-align:center;padding:1.6rem 1rem;font-size:.85rem}
+
+  /* Floating WA */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4);animation:pulse 2.6s infinite}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-bg,.wa-float{animation:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Truchero el Puente">Truchero el Puente</a>
+    <div class="links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#experiencia">Pesca</a>
+      <a href="#platillos">Platillos</a>
+      <a href="#visitenos">Visítenos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-bg" role="img" aria-label="Vista aérea de Truchero el Puente"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">Buena Vista de Rivas · Pérez Zeledón</span>
+    <h1 class="rv">Truchero<br><em>el Puente</em></h1>
+    <p class="rv">Restaurante familiar donde usted mismo pesca su trucha y nosotros se la preparamos. Naturaleza, aire de montaña y buena comida.</p>
+    <div class="hero-ctas rv">
+      <a class="btn btn-wa" href="https://wa.me/50672408930?text=Hola%2C%20quisiera%20informaci%C3%B3n%20para%20visitar%20Truchero%20el%20Puente" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+        Escríbanos por WhatsApp
+      </a>
+      <a class="btn btn-line" href="#visitenos">Cómo llegar</a>
+    </div>
+    <div class="chips rv">
+      <span class="chip">🎣 Pesca de trucha</span>
+      <span class="chip">🍽️ Restaurante familiar</span>
+      <span class="chip">🌿 Sábados y domingos</span>
+    </div>
+  </div>
+</header>
+
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-img rv">
+      <img src="img/p08.jpg" alt="Jardines junto al estanque de Truchero el Puente" loading="lazy">
+      <div class="badge">Un paseo para toda la familia</div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Sobre nosotros</span>
+      <h2>Pesque, coma y disfrute del campo</h2>
+      <p class="lead">Somos un restaurante familiar ubicado en Buena Vista de Rivas, Pérez Zeledón. Le ofrecemos la experiencia de pescar su propia trucha en nuestros estanques, rodeados de jardines y montaña, y disfrutarla recién preparada.</p>
+      <div class="feats">
+        <div class="feat"><div class="ico">🎣</div><h3>Pesca</h3><p>Estanques de trucha para grandes y chicos.</p></div>
+        <div class="feat"><div class="ico">🐟</div><h3>Trucha fresca</h3><p>Del estanque a la mesa, el mismo día.</p></div>
+        <div class="feat"><div class="ico">🌳</div><h3>Naturaleza</h3><p>Jardines, aire puro y un ambiente tranquilo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experiencia">
+  <svg class="fish" viewBox="0 0 200 100" fill="#fff"><path d="M10 50c30-35 90-40 130-10l40-25-12 35 12 35-40-25C100 90 40 85 10 50zm125-5a5 5 0 1 0 0 .1z"/></svg>
+  <div class="wrap">
+    <span class="eyebrow rv">La experiencia</span>
+    <h2 class="rv">Así se vive un día en el truchero</h2>
+    <p class="lead rv">Venga en familia o con amigos y pase un rato distinto, al aire libre.</p>
+    <div class="steps">
+      <div class="step rv"><h3>Llegue y relájese</h3><p>Disfrute los jardines y el estanque en Buena Vista de Rivas.</p></div>
+      <div class="step rv"><h3>Pesque su trucha</h3><p>Le damos lo necesario para que usted mismo saque su pescado.</p></div>
+      <div class="step rv"><h3>A la mesa</h3><p>La preparamos en nuestra cocina para que la disfrute en el momento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="platillos">
+  <div class="wrap menu-grid">
+    <div class="menu-img rv"><img src="img/p11.jpg" alt="Platillos de Truchero el Puente" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow">Platillos</span>
+      <h2>Sabor de casa</h2>
+      <p class="lead">Algunos de los platillos que se ven en nuestras publicaciones:</p>
+      <ul class="dishes">
+        <li class="dish"><span class="n">🐟</span><div><h3>Trucha frita</h3><p>Con patacones y ensalada fresca.</p></div></li>
+        <li class="dish"><span class="n">🥩</span><div><h3>Patacón con carne mechada</h3><p>Con pico de gallo.</p></div></li>
+        <li class="dish"><span class="n">🍚</span><div><h3>Arroz de la casa</h3><p>Acompañado de ensalada.</p></div></li>
+        <li class="dish"><span class="n">🍟</span><div><h3>Dedos de pollo con papas</h3><p>Ideal para los más pequeños.</p></div></li>
+      </ul>
+      <p class="note">Descripciones de ejemplo. Pregunte por el menú completo y precios por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="g-head rv">
+      <span class="eyebrow">Galería</span>
+      <h2>Conozca el lugar</h2>
+    </div>
+    <div class="g-grid">
+      <figure class="w2 h2 rv"><img src="img/p01.jpg" alt="Vista aérea del truchero y sus estanques" loading="lazy"></figure>
+      <figure class="h2 rv"><img src="img/p08.jpg" alt="Flores junto al estanque" loading="lazy"></figure>
+      <figure class="rv"><img src="img/logo.jpg" alt="Rancho junto al estanque" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p11.jpg" alt="Platillos del restaurante" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="visitenos">
+  <div class="wrap">
+    <span class="eyebrow rv">Visítenos</span>
+    <h2 class="rv">Horario y ubicación</h2>
+    <div class="visit-grid">
+      <div class="card rv">
+        <h3>Horario</h3>
+        <span class="tag">Fines de semana</span>
+        <ul class="hours">
+          <li><span>Sábados</span><b>11:00 a.m. – 6:00 p.m.</b></li>
+          <li><span>Domingos</span><b>11:00 a.m. – 6:00 p.m.</b></li>
+          <li><span>Temporada de verano</span><b>hasta las 7:00 p.m.</b></li>
+          <li><span>Feriados y fechas especiales</span><b>Consulte por WhatsApp</b></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3>Ubicación</h3>
+        <p class="lead">Buena Vista de Rivas, Pérez Zeledón, San José, Costa Rica.</p>
+        <div class="map-btns">
+          <a href="https://www.google.com/maps/search/?api=1&query=Truchero+el+Puente+Buena+Vista+Rivas+P%C3%A9rez+Zeled%C3%B3n" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=Truchero%20el%20Puente%20Buena%20Vista%20Rivas" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <span class="eyebrow rv" style="color:#ffd2b3">Contacto</span>
+    <h2 class="rv">¿Le gustaría venir a pescar?</h2>
+    <p class="lead rv">Escríbanos para consultas, grupos o celebraciones. Con gusto le atendemos.</p>
+    <a class="btn btn-wa rv" href="https://wa.me/50672408930?text=Hola%2C%20quisiera%20informaci%C3%B3n%20para%20visitar%20Truchero%20el%20Puente" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+      WhatsApp 7240-8930
+    </a>
+    <div class="c-list rv">
+      <a href="tel:+50672408930"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>7240-8930</a>
+      <a href="https://www.instagram.com/truchero_el_puente/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@truchero_el_puente</a>
+    </div>
+  </div>
+</section>
+
+<footer>Truchero el Puente · Sitio demo · Propuesta de diseño</footer>
+
+<a class="wa-float" href="https://wa.me/50672408930?text=Hola%2C%20quisiera%20informaci%C3%B3n%20para%20visitar%20Truchero%20el%20Puente" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+</a>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
