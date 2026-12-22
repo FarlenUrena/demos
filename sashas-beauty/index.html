@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sasha's Beauty · Cejas, pestañas y estética avanzada en Pérez Zeledón</title>
+<meta name="description" content="Sasha's Beauty by Valeria Chacón Solís: microblading, microshading, powder brows, lifting de pestañas, relleno labial y estética avanzada en Pérez Zeledón y Buenos Aires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#151013;
+  --ink-2:#231b1f;
+  --blush:#f7e6ec;
+  --blush-2:#fbf3f5;
+  --rose:#d27f98;
+  --rose-d:#b5607b;
+  --gold:#c9a25e;
+  --gold-l:#e6cd97;
+  --text:#3a2f34;
+  --muted:#7b6b72;
+  --wa:#25d366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;font-weight:300;color:var(--text);background:var(--blush-2);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;color:var(--ink)}
+.script{font-family:'Pinyon Script',cursive;color:var(--rose);font-weight:400}
+.eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(21,16,19,.92);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mono{display:flex;align-items:center;gap:.7rem;color:#fff}
+.mono b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;letter-spacing:-.06em;color:var(--gold-l);border:1px solid rgba(230,205,151,.5);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.mono span{font-family:'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem}
+.nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.85rem;letter-spacing:.08em;color:#f3e6ea}
+.nav ul a:hover{color:var(--gold-l)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:500;font-size:.92rem;letter-spacing:.04em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-line{border:1px solid var(--gold-l);color:var(--gold-l)}
+.btn-line:hover{background:rgba(230,205,151,.12)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* hero */
+.hero{min-height:100svh;background:radial-gradient(120% 80% at 80% 20%,#3a2530 0%,var(--ink) 60%);color:#f6eaee;display:flex;align-items:center;padding:100px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(210,127,152,.28),transparent 70%);left:-160px;bottom:-200px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
+.hero h1{color:#fff;font-size:clamp(2.8rem,6.5vw,5.2rem);font-weight:400;margin:.6rem 0 .3rem}
+.hero h1 em{font-style:italic;color:var(--gold-l)}
+.hero .script{font-size:clamp(1.6rem,3.4vw,2.4rem);color:#eaa7bb}
+.hero p.lead{max-width:34rem;color:#dccbd1;margin:1.2rem 0 2rem;font-size:1.05rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-photo{position:relative;justify-self:center;width:min(420px,100%)}
+.hero-photo .frame{border-radius:220px 220px 24px 24px;overflow:hidden;border:1px solid rgba(230,205,151,.45);padding:10px;background:rgba(255,255,255,.03)}
+.hero-photo img{border-radius:210px 210px 16px 16px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;width:100%}
+.badge{position:absolute;left:-22px;bottom:36px;background:var(--blush);color:var(--ink);padding:.9rem 1.1rem;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:.8rem;line-height:1.35;max-width:210px}
+.badge strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--rose-d)}
+
+/* sections */
+section{padding:clamp(4rem,9vw,6.5rem) 0}
+.head{text-align:center;max-width:640px;margin:0 auto 3rem}
+.head h2{font-size:clamp(2.2rem,4.6vw,3.3rem);margin:.5rem 0 .8rem}
+.head p{color:var(--muted)}
+
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about-img .mini{position:absolute;right:-18px;bottom:-24px;width:44%;border:6px solid var(--blush-2);border-radius:18px;aspect-ratio:1;object-fit:cover}
+.about h2{font-size:clamp(2.1rem,4.2vw,3rem);margin:.5rem 0 1rem}
+.about p{margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chips span{background:#fff;border:1px solid #efd7df;padding:.45rem .95rem;border-radius:999px;font-size:.85rem;color:var(--rose-d)}
+
+.services{background:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:#fff;border-radius:20px;padding:1.8rem 1.6rem;border:1px solid #f0dbe2;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(181,96,123,.14)}
+.card .ic{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold-l);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:1rem}
+.card h3{font-size:1.5rem;margin-bottom:.4rem}
+.card p{font-size:.95rem;color:var(--muted)}
+.more{margin-top:2.4rem;background:var(--ink);color:#eadde2;border-radius:22px;padding:1.8rem;display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:center}
+.more h3{color:var(--gold-l);font-size:1.5rem}
+.more ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:.92rem}
+.more li::before{content:"✦ ";color:var(--rose)}
+
+.promo{background:var(--ink);color:#eadde2}
+.promo .head h2{color:#fff}
+.promo .head p{color:#bfaab2}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pgrid img{border-radius:16px;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(230,205,151,.25)}
+
+.gallery .g{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:.9rem}
+.g figure{overflow:hidden;border-radius:16px;position:relative}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g figure:hover img{transform:scale(1.05)}
+.g .tall{grid-row:span 2}
+.g .wide{grid-column:span 2}
+
+.visit{background:var(--blush)}
+.sedes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.sede{background:#fff;border-radius:22px;padding:2rem;border:1px solid #f0dbe2}
+.sede h3{font-size:1.8rem;margin-bottom:.3rem}
+.sede p{color:var(--muted);margin-bottom:1.2rem}
+.sede .links{display:flex;gap:.6rem;flex-wrap:wrap}
+.sede .links a{font-size:.85rem;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--rose);color:var(--rose-d);font-weight:500}
+.sede .links a:hover{background:var(--rose);color:#fff}
+.hours{text-align:center;margin-top:1.8rem;color:var(--muted)}
+.hours b{color:var(--ink);font-weight:500}
+
+.contact{background:radial-gradient(100% 120% at 50% 0%,#3a2530,var(--ink));color:#eadde2;text-align:center}
+.contact h2{color:#fff;font-size:clamp(2.3rem,5vw,3.6rem);margin:.6rem 0 1rem}
+.contact p{max-width:520px;margin:0 auto 2rem;color:#cdb9c0}
+.contact .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:.9rem}
+.contact .info{margin-top:2.4rem;display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 2rem;font-size:.92rem;color:#cdb9c0}
+.contact .info a:hover{color:var(--gold-l)}
+
+footer{background:#0e0a0c;color:#8f7d85;text-align:center;padding:1.6rem 1rem;font-size:.8rem;letter-spacing:.06em}
+
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+.float-wa svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero .ctas{justify-content:center}
+  .hero-photo{width:min(340px,86%)}
+  .badge{left:-14px}
+  .grid,.pgrid{grid-template-columns:repeat(2,1fr)}
+  .g{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:180px!important}
+  .more{grid-template-columns:1fr}
+  .about-img{max-width:440px;margin-inline:auto}
+}
+@media (max-width:600px){
+  .grid,.sedes{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr;max-width:380px;margin-inline:auto}
+  .mono span{font-size:.8rem;letter-spacing:.14em}
+  .nav .btn{display:none}
+  .about-img .mini{right:-6px}
+  .g .wide{grid-column:span 2}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.float-wa{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="mono"><b>SB</b><span>Sasha's Beauty</span></a>
+    <ul>
+      <li><a href="#nosotros">Nosotras</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#visitanos">Sedes</a></li>
+    </ul>
+    <a class="btn btn-line" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" style="padding:.6rem 1.2rem;font-size:.82rem">Agendar cita</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Estética avanzada y micropigmentación</span>
+      <h1>Sasha's <em>Beauty</em></h1>
+      <div class="script">Lashes &amp; Brows</div>
+      <p class="lead">Cejas que no parecen tatuadas, sino naturalmente perfectas. Microblading, microshading y tratamientos de estética con Valeria Chacón Solís, Master en PMU, en Pérez Zeledón y Buenos Aires.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8m8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.1-1.2-6.1-3.5-8.4"/></svg>
+          Reservá por WhatsApp
+        </a>
+        <a class="btn btn-line" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="frame"><img src="img/valeria.jpg" alt="Valeria Chacón Solís, de Sasha's Beauty"></div>
+      <div class="badge"><strong>Galardón Maestra Global</strong>Valeria Chacón Solís · Master en PMU</div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="about-img reveal">
+      <img src="img/p08.jpg" alt="Valeria con una clienta en Sasha's Beauty">
+      <img class="mini" src="img/p01.jpg" alt="Cejas con microblading">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre nosotras</span>
+      <h2>Tu mejor aliada para lucir tu mejor versión</h2>
+      <p>En Sasha's Beauty somos especialistas en diseño de cejas con <strong>microblading y microshading</strong>, y traemos lo más novedoso del mundo de la estética a Pérez Zeledón.</p>
+      <p>Cada trabajo lo realiza personalmente Valeria Chacón Solís, Master en micropigmentación (PMU), con un diseño personalizado según tu rostro para que el resultado se vea natural, elegante y dure.</p>
+      <div class="chips">
+        <span>Diseño personalizado</span><span>Resultados naturales</span><span>Larga duración</span><span>Visagismo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2>Cejas, pestañas, labios y piel</h2>
+      <p>Tratamientos pensados para que te despiertes lista, sin perder tiempo maquillándote cada mañana.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="ic">I</div><h3>Microblading</h3><p>Pelo a pelo, para cejas definidas que se ven totalmente naturales.</p></article>
+      <article class="card reveal"><div class="ic">II</div><h3>Microshading y Powder Brows</h3><p>Efecto sombreado y suave, ideal si te gusta la ceja un poco más marcada.</p></article>
+      <article class="card reveal"><div class="ic">III</div><h3>Laminado de cejas</h3><p>Cejas peinadas y con volumen; incluye tinte y diseño según tu rostro.</p></article>
+      <article class="card reveal"><div class="ic">IV</div><h3>Lifting de pestañas</h3><p>Lifting coreano y pestañas Soft Hawaiian para una mirada abierta sin extensiones.</p></article>
+      <article class="card reveal"><div class="ic">V</div><h3>Labios</h3><p>Relleno labial y micropigmentación para dar color y forma a tus labios.</p></article>
+      <article class="card reveal"><div class="ic">VI</div><h3>Faciales y piel</h3><p>Limpieza facial, microneedling, fototerapia, peeling, microdermoabrasión y plasma pen (fibroblast).</p></article>
+    </div>
+    <div class="more reveal">
+      <h3>Y además…</h3>
+      <ul>
+        <li>Depilación láser Diodo Soprano Titanium</li>
+        <li>Láser removal de tatuajes y pigmentos</li>
+        <li>Eliminación de verrugas</li>
+        <li>Tensado de piel y párpados sin cirugía</li>
+        <li>Masajes moldeadores</li>
+        <li>Moldeado y tensado corporal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="promo">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Promociones</span>
+      <h2>Lo más reciente</h2>
+      <p>Paquetes especiales que hemos publicado en nuestras redes. Escribinos para saber cuáles están vigentes.</p>
+    </div>
+    <div class="pgrid">
+      <img class="reveal" src="img/p03.jpg" alt="Promoción Powder Brows">
+      <img class="reveal" src="img/p06.jpg" alt="Paquete para graduación: limpieza facial y lifting coreano" style="object-position:50% 45%">
+      <img class="reveal" src="img/p07.jpg" alt="Servicios en la sede de Buenos Aires">
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Galería</span>
+      <h2>Nuestro trabajo</h2>
+      <p>Resultados reales de nuestras clientas.</p>
+    </div>
+    <div class="g">
+      <figure class="tall reveal"><img src="img/p09.jpg" alt="Antes y después de cejas"></figure>
+      <figure class="wide reveal"><img src="img/f01.jpg" alt="Micropigmentación de labios" style="object-position:50% 40%"></figure>
+      <figure class="tall reveal"><img src="img/p01.jpg" alt="Cejas con microblading"></figure>
+      <figure class="reveal"><img src="img/p12.jpg" alt="Laminado de cejas y lifting de pestañas" style="object-position:50% 75%"></figure>
+      <figure class="reveal"><img src="img/p04.jpg" alt="Diseño de cejas"></figure>
+      <figure class="wide reveal"><img src="img/p10.jpg" alt="Cejas y pestañas terminadas"></figure>
+      <figure class="wide reveal"><img src="img/p08.jpg" alt="Valeria con una clienta" style="object-position:50% 30%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visitanos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Visitanos</span>
+      <h2>Dos sedes para atenderte</h2>
+    </div>
+    <div class="sedes">
+      <div class="sede reveal">
+        <span class="eyebrow">Sede principal</span>
+        <h3>Pérez Zeledón</h3>
+        <p>San Isidro de El General, 100 m sur del MOPT</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=MOPT+San+Isidro+de+El+General+P%C3%A9rez+Zeled%C3%B3n" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=MOPT%20San%20Isidro%20de%20El%20General&navigate=yes" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+      <div class="sede reveal">
+        <span class="eyebrow">Sede</span>
+        <h3>Buenos Aires</h3>
+        <p>250 m norte y 50 m este del Cadesur</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Cadesur+Buenos+Aires+Puntarenas" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=Cadesur%20Buenos%20Aires%20Puntarenas&navigate=yes" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+    </div>
+    <p class="hours reveal"><b>Citas por WhatsApp</b> · reservá con anticipación</p>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap reveal">
+    <span class="eyebrow">Reservá tu espacio</span>
+    <h2>¿Lista para lucir espectacular?</h2>
+    <p>Escribinos y te ayudamos a escoger el tratamiento ideal para vos.</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8m8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.1-1.2-6.1-3.5-8.4"/></svg>
+        6150-3980
+      </a>
+      <a class="btn btn-line" href="https://www.instagram.com/sasha_beauty_estetica/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61556980354719" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="info">
+      <a href="tel:+50661503980">Tel. 6150-3980</a>
+      <a href="https://www.instagram.com/sasha_beauty_estetica/" target="_blank" rel="noopener">@sasha_beauty_estetica</a>
+      <span>Pérez Zeledón · Buenos Aires</span>
+    </div>
+  </div>
+</section>
+
+<footer>Sitio demo · Propuesta de diseño</footer>
+
+<a class="float-wa" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8m8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.1-1.2-6.1-3.5-8.4"/></svg>
+</a>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

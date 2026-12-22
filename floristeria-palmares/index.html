@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Floristería Palmares · Pérez Zeledón</title>
+<meta name="description" content="Floristería Palmares en Pérez Zeledón: flores y más, para toda ocasión. Ramos, arreglos, decoración de bodas y detalles. Pedidos por WhatsApp.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#c8185a; --rosa-osc:#8e0f40; --naranja:#f07a2b; --verde:#2f7d3a; --verde-osc:#1d4f25;
+    --menta:#7fd3cf; --crema:#fff7f2; --tinta:#2b1a22; --gris:#6d5a63;
+    --radio:22px; --sombra:0 18px 40px -18px rgba(142,15,64,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.6;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+  .eyebrow{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:#25d366;color:#fff;box-shadow:0 12px 26px -10px rgba(37,211,102,.7)}
+  .btn-wa:hover{transform:translateY(-2px);background:#1fbe5b}
+  .btn-line{border:2px solid currentColor}
+  .btn-line:hover{transform:translateY(-2px)}
+
+  /* NAV */
+  #nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+  #nav.solid{background:rgba(255,247,242,.94);backdrop-filter:blur(10px);box-shadow:0 6px 20px -14px rgba(0,0,0,.4)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:.65rem;font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--rosa-osc)}
+  .brand img{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+  #menu{display:flex;gap:1.6rem;font-weight:700;font-size:.95rem}
+  #menu a:hover{color:var(--rosa)}
+  #burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+  #burger span{display:block;height:2px;width:24px;background:var(--tinta);margin:5px auto;border-radius:2px}
+
+  /* HERO */
+  .hero{position:relative;padding:120px 0 70px;background:
+      radial-gradient(circle at 85% 15%,rgba(240,122,43,.18),transparent 45%),
+      radial-gradient(circle at 10% 80%,rgba(200,24,90,.14),transparent 50%),var(--crema)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem);color:var(--rosa-osc);margin:.6rem 0 1rem}
+  .hero h1 em{font-style:italic;color:var(--naranja)}
+  .hero p.lead{font-size:1.15rem;color:var(--gris);max-width:34ch;margin-bottom:1.8rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero-ctas .btn-line{color:var(--rosa-osc)}
+  .hero-pics{position:relative;height:520px}
+  .hero-pics img{position:absolute;object-fit:cover;border-radius:var(--radio);box-shadow:var(--sombra);border:6px solid #fff}
+  .hp1{width:62%;height:88%;right:0;top:0;transform:rotate(2deg)}
+  .hp2{width:48%;height:58%;left:0;bottom:0;transform:rotate(-4deg)}
+  .petal{position:absolute;left:8%;top:6%;background:#fff;padding:.7rem 1rem;border-radius:16px;box-shadow:var(--sombra);font-weight:800;font-size:.9rem;color:var(--rosa-osc);display:flex;gap:.5rem;align-items:center;z-index:2}
+  .petal b{font-size:1.4rem}
+
+  /* SECCIONES */
+  section{padding:90px 0}
+  .head{text-align:center;max-width:620px;margin:0 auto 3rem}
+  .head h2{font-size:clamp(1.9rem,3.8vw,2.8rem);color:var(--rosa-osc);margin:.4rem 0 .7rem}
+  .head p{color:var(--gris)}
+
+  .about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+  .about-pic{position:relative}
+  .about-pic img{border-radius:var(--radio);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:var(--sombra)}
+  .about-pic .tag{position:absolute;right:-14px;bottom:28px;background:var(--verde);color:#fff;padding:.9rem 1.2rem;border-radius:16px;font-weight:800;box-shadow:var(--sombra)}
+  .about h2{font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--rosa-osc);margin:.4rem 0 1rem}
+  .about blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:1.35rem;color:var(--naranja);border-left:4px solid var(--menta);padding-left:1rem;margin:1.3rem 0}
+  .about p{color:var(--gris);margin-bottom:1rem}
+  .stats{display:flex;gap:2rem;margin-top:1.6rem;flex-wrap:wrap}
+  .stats div{font-weight:700;color:var(--gris);font-size:.9rem}
+  .stats b{display:block;font-family:'Fraunces',serif;font-size:2rem;color:var(--rosa)}
+
+  .servicios{background:linear-gradient(180deg,var(--crema),#ffeef3)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:0 10px 30px -20px rgba(0,0,0,.4);transition:transform .25s}
+  .card:hover{transform:translateY(-6px)}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card .in{padding:1.3rem 1.4rem 1.5rem}
+  .card h3{font-size:1.3rem;color:var(--rosa-osc);margin-bottom:.4rem}
+  .card p{color:var(--gris);font-size:.95rem;margin-bottom:.9rem}
+  .card a{font-weight:800;color:var(--verde)}
+  .card a:hover{color:var(--rosa)}
+
+  .ocasiones{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:2.6rem}
+  .ocasiones span{background:#fff;border:1.5px solid #f4c6d6;padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--rosa-osc)}
+
+  .galeria{background:#fff}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;grid-auto-flow:dense}
+  .gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;transition:transform .3s,filter .3s}
+  .gal img:hover{transform:scale(1.02);filter:saturate(1.15)}
+  .gal .t{grid-row:span 2}
+  .gal-cta{text-align:center;margin-top:2rem}
+  .gal-cta a{color:var(--rosa);font-weight:800}
+
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:p}
+  .paso{background:#fff;border-radius:var(--radio);padding:1.8rem 1.5rem;position:relative;box-shadow:0 10px 30px -22px rgba(0,0,0,.4)}
+  .paso::before{counter-increment:p;content:counter(p);position:absolute;top:-18px;left:1.5rem;width:40px;height:40px;border-radius:50%;background:var(--naranja);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+  .paso h3{font-size:1.2rem;color:var(--rosa-osc);margin:.6rem 0 .3rem}
+  .paso p{color:var(--gris);font-size:.95rem}
+
+  .visita{background:var(--verde-osc);color:#eaf5ea}
+  .visita .head h2{color:#fff}
+  .visita .head p,.visita .eyebrow{color:var(--menta)}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .info{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radio);padding:1.7rem}
+  .info h3{color:#fff;font-size:1.25rem;margin-bottom:.6rem}
+  .info p{color:#cfe3cf;margin-bottom:.9rem}
+  .info a.l{display:inline-block;font-weight:800;color:var(--menta);margin-right:1rem}
+  .info a.l:hover{color:#fff}
+
+  .cta-final{text-align:center;background:linear-gradient(135deg,var(--rosa),var(--rosa-osc));color:#fff}
+  .cta-final h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
+  .cta-final p{opacity:.9;margin-bottom:1.8rem}
+
+  footer{background:var(--tinta);color:#bfaeb6;padding:2rem 0;text-align:center;font-size:.88rem}
+  footer a{color:#fff;font-weight:700}
+
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);animation:pulse 2.4s infinite}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .hero{padding-top:105px}
+    .hero-pics{height:420px;max-width:460px;margin:0 auto;width:100%}
+    .cards,.pasos,.info-grid{grid-template-columns:1fr 1fr}
+    .gal{grid-template-columns:repeat(3,1fr)}
+    .about-pic{max-width:420px;margin:0 auto}
+  }
+  @media (max-width:720px){
+    #burger{display:block}
+    #menu{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--crema);box-shadow:0 14px 24px -16px rgba(0,0,0,.4);max-height:0;overflow:hidden;transition:max-height .35s}
+    #menu.open{max-height:340px}
+    #menu a{padding:1rem 6%;border-top:1px solid #f1dfe5}
+    section{padding:70px 0}
+    .cards,.pasos,.info-grid{grid-template-columns:1fr}
+    .pasos{gap:2rem}
+    .gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+    .hero-pics{height:360px}
+    .about-pic .tag{right:10px}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fab{animation:none}}
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Logo Floristería Palmares">Floristería Palmares</a>
+    <nav id="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#arreglos">Arreglos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#visitenos">Contacto</a>
+    </nav>
+    <button id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">🌹 Floristería en Pérez Zeledón</span>
+      <h1>Un detalle para cada <em>sentimiento</em></h1>
+      <p class="lead">Flores y más, para toda ocasión. Ramos, arreglos y decoración hechos con cariño, listos para sorprender a quien más quiere.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Hacer mi pedido</a>
+        <a class="btn btn-line" href="#arreglos">Ver arreglos</a>
+      </div>
+    </div>
+    <div class="hero-pics reveal">
+      <div class="petal"><b>💐</b>Para toda ocasión</div>
+      <img class="hp1" src="img/p04.jpg" alt="Ramo de girasoles, gerberas y flores de colores">
+      <img class="hp2" src="img/p12.jpg" alt="Preparando un ramo de rosas rojas en la floristería">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-pic reveal">
+      <img src="img/p02.jpg" alt="Equipo de Floristería Palmares en su local">
+      <div class="tag">Hecho a mano en PZ 🌿</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre nosotras</span>
+      <h2>Flores frescas, atención con cariño</h2>
+      <p>En Floristería Palmares preparamos cada ramo y cada arreglo pensando en la persona que lo va a recibir. Desde un detalle sencillo hasta la decoración de una boda, nos encanta ser parte de sus momentos especiales.</p>
+      <blockquote>"Un detalle para cada sentimiento"</blockquote>
+      <p>Nuestro equipo está en el local todos los días armando pedidos, así que puede escribirnos y le ayudamos a escoger el arreglo ideal.</p>
+      <div class="stats">
+        <div><b>1.350+</b>publicaciones con nuestros trabajos</div>
+        <div><b>2.800+</b>personas nos siguen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="arreglos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Lo que hacemos</span>
+      <h2>Arreglos para cada momento</h2>
+      <p>Algunas ideas de lo que preparamos. Cuéntenos la ocasión y su presupuesto, y lo armamos a su gusto.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/p10.jpg" alt="Ramo de rosas rojas, blancas y rosadas">
+        <div class="in"><h3>Ramos de rosas</h3><p>Rosas rojas, blancas o combinadas, envueltas con detalle. El clásico que nunca falla.</p><a data-wa data-msg="Hola, quisiera cotizar un ramo de rosas." href="#">Cotizar por WhatsApp →</a></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/p08.jpg" alt="Arreglo con rosas, lirios y globo de corazón">
+        <div class="in"><h3>Arreglos especiales</h3><p>Lirios, rosas, globos y más para cumpleaños, aniversarios o simplemente porque sí.</p><a data-wa data-msg="Hola, quisiera cotizar un arreglo especial." href="#">Cotizar por WhatsApp →</a></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/p07.jpg" alt="Claveles de colores">
+        <div class="in"><h3>Flores de temporada</h3><p>Claveles, girasoles, gerberas y flores de colores para alegrar cualquier espacio.</p><a data-wa data-msg="Hola, ¿qué flores tienen disponibles hoy?" href="#">Preguntar disponibilidad →</a></div>
+      </article>
+    </div>
+    <div class="ocasiones reveal">
+      <span>Cumpleaños</span><span>Aniversarios</span><span>Bodas y decoración</span><span>Graduaciones</span><span>Día de la Madre</span><span>San Valentín</span><span>Condolencias</span><span>Detalles sorpresa</span>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Galería</span>
+      <h2>Así se ven nuestros detalles</h2>
+      <p>Una muestra de los trabajos y del día a día en la floristería.</p>
+    </div>
+    <div class="gal reveal">
+      <img class="t" src="img/p04.jpg" alt="Ramo de flores de colores">
+      <img class="t" src="img/p10.jpg" alt="Ramo de rosas">
+      <img src="img/p07.jpg" alt="Claveles amarillos y rojos">
+      <img src="img/h2.jpg" alt="Preparando pedidos en la floristería">
+      <img src="img/p01.jpg" alt="Interior del local de Floristería Palmares">
+      <img class="t" src="img/p08.jpg" alt="Arreglo con lirios y rosas rojas">
+      <img src="img/p03.jpg" alt="Parte del equipo de la floristería">
+      <img src="img/p12.jpg" alt="Ramo de rosas rojas">
+      <img src="img/p02.jpg" alt="Equipo de la floristería en Navidad">
+    </div>
+    <div class="gal-cta"><a href="https://www.instagram.com/floristeriapalmarespz/" target="_blank" rel="noopener">Vea más en nuestro Instagram @floristeriapalmarespz →</a></div>
+  </div>
+</section>
+
+<section class="servicios" id="pedidos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Fácil y rápido</span>
+      <h2>¿Cómo hacer su pedido?</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso reveal"><h3>Escríbanos</h3><p>Mándenos un WhatsApp con la ocasión, la fecha y su presupuesto.</p></div>
+      <div class="paso reveal"><h3>Escoja su arreglo</h3><p>Le enviamos opciones y fotos para que elija el que más le guste.</p></div>
+      <div class="paso reveal"><h3>Lo preparamos</h3><p>Armamos su detalle con flores frescas y le coordinamos la entrega o el retiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visita" id="visitenos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Visítenos o escríbanos</h2>
+      <p>Estamos en Pérez Zeledón. Pedidos y consultas por WhatsApp.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info reveal">
+        <h3>📍 Ubicación</h3>
+        <p>Pérez Zeledón, San José.</p>
+        <a class="l" href="https://www.google.com/maps/search/?api=1&query=Florister%C3%ADa+Palmares+P%C3%A9rez+Zeled%C3%B3n" target="_blank" rel="noopener">Google Maps</a>
+        <a class="l" href="https://waze.com/ul?q=Floristeria%20Palmares%20Perez%20Zeledon" target="_blank" rel="noopener">Waze</a>
+      </div>
+      <div class="info reveal">
+        <h3>🕒 Horario</h3>
+        <p>Pedidos por WhatsApp. Escríbanos y le confirmamos disponibilidad y entrega.</p>
+        <a class="l" data-wa href="#">Consultar horario</a>
+      </div>
+      <div class="info reveal">
+        <h3>💬 Contacto</h3>
+        <p>WhatsApp: <a href="#" data-wa>8316-4485</a><br>Teléfono: <a href="tel:+50627720816">2772-0816</a></p>
+        <a class="l" href="https://www.instagram.com/floristeriapalmarespz/" target="_blank" rel="noopener">Instagram</a>
+        <a class="l" href="tel:+50627720816">Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap reveal">
+    <h2>¿A quién quiere sorprender hoy?</h2>
+    <p>Escríbanos y le ayudamos a escoger el detalle perfecto.</p>
+    <a class="btn btn-wa" data-wa href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Pedir por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Floristería Palmares · Pérez Zeledón · <a href="https://www.instagram.com/floristeriapalmarespz/" target="_blank" rel="noopener">@floristeriapalmarespz</a><br>Sitio demo · Propuesta de diseño</div>
+</footer>
+
+<a class="fab" data-wa href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+  const WHATSAPP = '50683164485';
+  const DEFAULT_MSG = 'Hola, quisiera hacer un pedido en Floristería Palmares.';
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    const msg = a.dataset.msg || DEFAULT_MSG;
+    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
