@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>DRC Clinique Center | Dra. Karla Carballo · Sabana Oeste</title>
+<meta name="description" content="Clínica de especialidades médicas y estéticas de la Dra. Karla Carballo. Armonización facial, relleno labial, lipo de papada y acompañamiento en tu recuperación. Sabana Oeste, San José.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#231d1a;
+    --mocha:#3a302b;
+    --taupe:#8b7e74;
+    --stone:#ece7e2;
+    --linen:#f7f4f0;
+    --bronze:#a8825a;
+    --bronze-l:#cfae86;
+    --white:#fffdfa;
+    --muted:#6e645d;
+    --serif:'Cormorant',Georgia,serif;
+    --sans:'Outfit',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--espresso);background:var(--linen);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,90%);margin-inline:auto}
+  .tag{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze);font-weight:500;display:inline-flex;align-items:center;gap:.8rem}
+  .tag::before{content:"";width:28px;height:1px;background:currentColor}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+  h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.7rem 0 1.1rem}
+  h2 em{font-style:italic;color:var(--bronze)}
+  .lead{color:var(--muted);max-width:560px;font-size:1.02rem}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.9rem;border-radius:2px;font-weight:400;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s,background .25s,color .25s,border-color .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-bronze{background:var(--bronze);color:var(--white)}
+  .btn-bronze:hover{background:#94704b}
+  .btn-ghost{border:1px solid rgba(255,253,250,.4);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--bronze-l);color:var(--bronze-l)}
+  .btn-dark{background:var(--espresso);color:var(--white)}
+  .btn-dark:hover{background:var(--mocha)}
+
+  /* NAV */
+  header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+  header.nav.solid{background:rgba(35,29,26,.92);backdrop-filter:blur(10px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:.8rem;color:var(--white)}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff}
+  .brand b{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:.08em;display:block;line-height:1}
+  .brand small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze-l)}
+  .menu{display:flex;gap:2rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,253,250,.8)}
+  .menu a:hover{color:var(--bronze-l)}
+  @media(max-width:860px){.menu{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;min-height:100svh;background:var(--espresso);color:var(--white);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:130px 0 80px 5vw;position:relative;z-index:2}
+  .hero h1{font-size:clamp(3rem,7.2vw,6.2rem);margin:1.2rem 0 1rem;letter-spacing:-.01em}
+  .hero h1 i{color:var(--bronze-l);font-weight:400}
+  .hero p{color:rgba(255,253,250,.72);max-width:470px;font-size:1.05rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+  .hero-meta{display:flex;gap:2.4rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(255,253,250,.12);max-width:470px}
+  .hero-meta b{font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--bronze-l);display:block;line-height:1}
+  .hero-meta span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,250,.55)}
+  .hero-img{position:relative}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 30%;transform:scale(1.75);transform-origin:0 25%}
+  .hero-img{overflow:hidden}
+  .hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--espresso) 0%,rgba(35,29,26,0) 35%);z-index:1}
+  .hero-mono{position:absolute;right:4%;bottom:6%;z-index:2;font-family:var(--serif);font-size:clamp(5rem,12vw,10rem);color:rgba(255,253,250,.14);letter-spacing:.05em;line-height:1}
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .hero-img{height:58vh;order:-1}
+    .hero-img::before{background:linear-gradient(0deg,var(--espresso) 0%,rgba(35,29,26,0) 45%)}
+    .hero-text{padding:0 6% 70px;margin-top:-90px}
+    .hero-meta{gap:1.6rem}
+    .hero-mono{display:none}
+  }
+
+  /* MARQUEE */
+  .strip{background:var(--bronze);color:var(--white);overflow:hidden;padding:1rem 0}
+  .strip-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:slide 32s linear infinite;font-family:var(--serif);font-size:1.35rem;font-style:italic}
+  .strip-track span::after{content:"✦";margin-left:3rem;font-style:normal;font-size:.8rem;opacity:.7}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:110px 0}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+  .about-pic{position:relative}
+  .about-pic img{aspect-ratio:4/5;object-fit:cover;width:100%}
+  .about-pic::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--bronze);z-index:-1}
+  .about-pic .about-logo{aspect-ratio:1;position:absolute;left:-28px;bottom:-28px;width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:0 14px 40px rgba(35,29,26,.18);object-fit:cover}
+  .about ul{list-style:none;margin-top:2rem;display:grid;gap:1rem}
+  .about li{display:flex;gap:1rem;align-items:flex-start}
+  .about li i{flex:none;width:34px;height:34px;border:1px solid var(--bronze);border-radius:50%;display:grid;place-items:center;color:var(--bronze);font-style:normal;font-family:var(--serif);font-size:1.05rem}
+  .about li b{font-weight:500;display:block}
+  .about li span{color:var(--muted);font-size:.94rem}
+  @media(max-width:860px){.about{grid-template-columns:1fr;gap:3.5rem}.about-pic{max-width:420px;margin-inline:auto 22px}.about-pic .about-logo{left:-10px;width:96px;height:96px}}
+
+  /* SERVICES */
+  .services{background:var(--stone)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(139,126,116,.3);border:1px solid rgba(139,126,116,.3)}
+  .svc{background:var(--linen);padding:2.4rem 2rem;transition:background .3s,color .3s;position:relative}
+  .svc:hover{background:var(--espresso);color:var(--white)}
+  .svc:hover p{color:rgba(255,253,250,.65)}
+  .svc .n{font-family:var(--serif);font-style:italic;color:var(--bronze);font-size:1.1rem}
+  .svc h3{font-size:1.8rem;margin:.8rem 0 .7rem}
+  .svc p{color:var(--muted);font-size:.94rem;transition:color .3s}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.grid{grid-template-columns:1fr}}
+
+  /* RESULTS */
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .ba img{aspect-ratio:4/5;object-fit:cover;width:100%}
+  .ba figure:nth-child(2){margin-top:3rem}
+  .ba figcaption{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+  @media(max-width:860px){.results{grid-template-columns:1fr;gap:3rem}}
+
+  /* CARE (dark) */
+  .care{background:var(--espresso);color:var(--white);position:relative;overflow:hidden}
+  .care .lead{color:rgba(255,253,250,.7)}
+  .care-in{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+  .care-pic img{aspect-ratio:4/5;object-fit:cover;width:100%;max-width:440px;margin-left:auto}
+  .steps{margin-top:2.2rem;display:grid;gap:1.4rem;counter-reset:s}
+  .step{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:2rem;color:var(--bronze-l);line-height:1}
+  .step b{font-weight:500;display:block}
+  .step span{color:rgba(255,253,250,.6);font-size:.94rem}
+  @media(max-width:860px){.care-in{grid-template-columns:1fr}.care-pic img{margin:0 auto}}
+
+  /* GALLERY */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+  .gal a{overflow:hidden;display:block;aspect-ratio:4/5}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .gal a:hover img{transform:scale(1.06)}
+  @media(max-width:760px){.gal{grid-template-columns:1fr 1fr}}
+
+  /* VISIT */
+  .visit{background:var(--stone)}
+  .visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .vcard{background:var(--linen);padding:2.2rem;border-top:2px solid var(--bronze)}
+  .vcard h3{font-size:1.6rem;margin-bottom:.6rem}
+  .vcard p{color:var(--muted);font-size:.95rem}
+  .vcard .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+  .vcard .links a{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--bronze);color:var(--espresso);padding-bottom:2px}
+  @media(max-width:860px){.visit-grid{grid-template-columns:1fr}}
+
+  /* CTA */
+  .cta{background:linear-gradient(rgba(35,29,26,.78),rgba(35,29,26,.88)),url(img/portada.jpg) center/cover;color:var(--white);text-align:center}
+  .cta h2{max-width:760px;margin-inline:auto}
+  .cta p{color:rgba(255,253,250,.72);max-width:520px;margin:0 auto 2.2rem}
+
+  footer{background:#1a1513;color:rgba(255,253,250,.55);padding:2.4rem 0;font-size:.82rem}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+  .foot a:hover{color:var(--bronze-l)}
+
+  /* FLOAT */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:transform .25s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.strip-track{animation:none}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Logo DRC Clinique Center"><span><b>DRC</b><small>Clinique Center</small></span></a>
+    <nav class="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Tratamientos</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio" style="padding:0">
+  <div class="hero-text">
+    <span class="tag">Dra. Karla Carballo · Sabana Oeste</span>
+    <h1>Tu belleza,<br><i>en armonía.</i></h1>
+    <p>Clínica de especialidades médicas y estéticas con servicios de alta calidad y máxima definición. Resultados naturales y acompañamiento en cada paso.</p>
+    <div class="hero-cta">
+      <a class="btn btn-bronze" href="https://wa.me/50672334635?text=Hola%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n%20en%20DRC" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+        Agendá tu valoración
+      </a>
+      <a class="btn btn-ghost" href="#servicios">Ver tratamientos</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>36 mil</b><span>seguidores</span></div>
+      <div><b>Facial</b><span>y corporal</span></div>
+      <div><b>Sabana</b><span>San José</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="img/p02.jpg" alt="Rostro con contorno definido">
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Relleno labial</span><span>Lipo de papada</span><span>Marcaje mandibular</span><span>Bichectomía</span><span>Armonización facial</span><span>Seguimiento postoperatorio</span>
+    <span>Relleno labial</span><span>Lipo de papada</span><span>Marcaje mandibular</span><span>Bichectomía</span><span>Armonización facial</span><span>Seguimiento postoperatorio</span>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="about-pic reveal">
+      <img src="img/p01.jpg" alt="Relleno labial, antes y después">
+      <img class="about-logo" src="img/logo.jpg" alt="">
+    </div>
+    <div class="reveal">
+      <span class="tag">Sobre nosotros</span>
+      <h2>Medicina estética con <em>criterio médico</em></h2>
+      <p class="lead">En DRC Clinique Center, la Dra. Karla Carballo y su equipo creen que la belleza más impactante es la que irradia armonía. Cada tratamiento se planea para resaltar tus rasgos, sin perder tu naturalidad.</p>
+      <ul>
+        <li><i>✦</i><div><b>Valoración personalizada</b><span>Antes de cualquier procedimiento revisamos tu caso y tus expectativas.</span></div></li>
+        <li><i>✦</i><div><b>Resultados naturales</b><span>Volumen, contorno y definición que armonizan con tu rostro.</span></div></li>
+        <li><i>✦</i><div><b>Te acompañamos en la recuperación</b><span>Seguimiento con cariño y profesionalismo después de tu procedimiento.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="tag">Tratamientos</span>
+        <h2>Lo que hacemos <em>por vos</em></h2>
+      </div>
+      <p class="lead">Procedimientos faciales y corporales. Escribinos para saber cuál es el indicado para vos.</p>
+    </div>
+    <div class="grid">
+      <article class="svc reveal"><span class="n">01</span><h3>Relleno labial</h3><p>Labios hidratados, definidos y con volumen natural que armoniza tu sonrisa.</p></article>
+      <article class="svc reveal"><span class="n">02</span><h3>Lipo de papada</h3><p>Eliminá la grasa bajo el mentón y lográ un perfil más definido y elegante.</p></article>
+      <article class="svc reveal"><span class="n">03</span><h3>Marcaje mandibular</h3><p>Contorno de mandíbula más marcado para un rostro estilizado.</p></article>
+      <article class="svc reveal"><span class="n">04</span><h3>Bichectomía</h3><p>Afina las mejillas y resalta los pómulos de forma permanente.</p></article>
+      <article class="svc reveal"><span class="n">05</span><h3>Armonización facial</h3><p>Un plan integral para equilibrar proporciones y realzar tu belleza natural.</p></article>
+      <article class="svc reveal"><span class="n">06</span><h3>Moldeo corporal</h3><p>Procedimientos para moldear tu figura, con acompañamiento en toda la recuperación.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap results">
+    <div class="reveal">
+      <span class="tag">Resultados</span>
+      <h2>Antes <em>&amp;</em> después</h2>
+      <p class="lead">Aumentamos el volumen y definimos el contorno para una apariencia fresca y atractiva, siempre respetando tus facciones.</p>
+      <p class="lead" style="margin-top:1rem">Preguntá por el <b style="font-weight:500;color:var(--espresso)">Perfilado Facial</b>: lipo de papada, marcaje mandibular y bichectomía en un solo plan, con masajes postoperatorios incluidos.</p>
+      <a class="btn btn-dark" style="margin-top:2rem" href="https://wa.me/50672334635?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20Perfilado%20Facial" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+    <div class="ba reveal">
+      <figure><img src="img/p03.jpg" alt="Antes y después de relleno labial"><figcaption>Relleno labial</figcaption></figure>
+      <figure><img src="img/p04.jpg" alt="Promoción de perfilado facial"><figcaption>Perfilado facial</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap care-in">
+    <div class="reveal">
+      <span class="tag">Tu recuperación importa</span>
+      <h2>No solo moldeamos tu figura, <em>te acompañamos</em></h2>
+      <p class="lead">Después del procedimiento seguimos con vos: revaloraciones y seguimiento en la clínica hasta ver el resultado final.</p>
+      <div class="steps">
+        <div class="step"><div><b>Valoración</b><span>Conversamos sobre lo que buscás y te recomendamos el tratamiento adecuado.</span></div></div>
+        <div class="step"><div><b>Procedimiento</b><span>Realizado en clínica, con equipo especializado.</span></div></div>
+        <div class="step"><div><b>Seguimiento</b><span>Revaloraciones y cuidados postoperatorios para una recuperación tranquila.</span></div></div>
+      </div>
+    </div>
+    <div class="care-pic reveal"><img src="img/p06.jpg" alt="Paciente en su cita de seguimiento"></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="tag">Galería</span><h2>Momentos <em>DRC</em></h2></div>
+      <a class="btn btn-dark" href="https://www.facebook.com/drakarlacarballo" target="_blank" rel="noopener">Ver más en Facebook</a>
+    </div>
+    <div class="gal reveal">
+      <a href="img/p02.jpg" target="_blank"><img src="img/p02.jpg" alt="Lipo de papada" loading="lazy"></a>
+      <a href="img/p05.jpg" target="_blank"><img src="img/p05.jpg" alt="Paciente en revaloración" loading="lazy"></a>
+      <a href="img/p01.jpg" target="_blank"><img src="img/p01.jpg" alt="Relleno labial" loading="lazy"></a>
+      <a href="img/p07.jpg" target="_blank"><img src="img/p07.jpg" alt="Paciente en seguimiento" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visitanos">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="tag">Visítanos</span>
+      <h2>Te esperamos en <em>Sabana Oeste</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="vcard reveal">
+        <h3>Ubicación</h3>
+        <p>Oficentro Hilton Sabana, Sabana Oeste, San José.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Oficentro+Hilton+Sabana+San+Jos%C3%A9" target="_blank" rel="noopener">Google Maps</a>
+          <a href="https://waze.com/ul?q=Oficentro%20Hilton%20Sabana" target="_blank" rel="noopener">Waze</a>
+        </div>
+      </div>
+      <div class="vcard reveal">
+        <h3>Horario</h3>
+        <p>Citas con previa reserva. Escribinos por WhatsApp para coordinar el día y la hora de tu valoración.</p>
+      </div>
+      <div class="vcard reveal">
+        <h3>Contacto</h3>
+        <p>WhatsApp: +506 7233 4635<br>Teléfono: +506 6152 4278</p>
+        <div class="links">
+          <a href="https://wa.me/50672334635" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="tel:+50661524278">Llamar</a>
+          <a href="https://www.facebook.com/drakarlacarballo" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/drc_dra.karlacarballo/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <span class="tag" style="color:var(--bronze-l)">Agendá hoy</span>
+    <h2>Reservá tu espacio en <em style="color:var(--bronze-l)">DRC</em></h2>
+    <p>Contanos qué te gustaría mejorar y te ayudamos a encontrar el tratamiento ideal.</p>
+    <a class="btn btn-bronze" href="https://wa.me/50672334635?text=Hola%2C%20quisiera%20reservar%20una%20cita%20en%20DRC" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© DRC Clinique Center · Dra. Karla Carballo</span>
+    <span>Sitio demo · Propuesta de diseño</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/50672334635?text=Hola%2C%20quisiera%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
