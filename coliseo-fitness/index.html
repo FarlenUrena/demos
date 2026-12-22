@@ -106,6 +106,9 @@
   .g-grid figure{overflow:hidden;aspect-ratio:3/4}
   .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:grayscale(.4)}
   .g-grid figure:hover img{transform:scale(1.06);filter:none}
+  .g-grid figure.feat-pic{grid-row:span 2;aspect-ratio:auto;position:relative}
+  .g-grid figure.feat-pic img{filter:none;object-position:center 35%}
+  .g-grid figure.feat-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
   @media(max-width:760px){.g-grid{grid-template-columns:1fr 1fr}}
 
   .loc{background:var(--coal)}
@@ -183,7 +186,7 @@
       </div>
     </div>
     <div class="why-pics rv">
-      <img src="img/p14.jpg" alt="Entrenando glúteos y piernas en Coliseo Fitness" loading="lazy">
+      <img src="img/p16.jpg" alt="Entrenamiento con barra en Coliseo Fitness" loading="lazy">
       <img src="img/p09.jpg" alt="Entrenamiento de piernas en Coliseo Fitness" loading="lazy">
     </div>
   </div>
@@ -221,10 +224,13 @@
     <span class="tag rv">Galería</span>
     <h2 class="rv">Así se <span>entrena</span></h2>
     <div class="g-grid">
+      <figure class="rv feat-pic"><img src="img/p14.jpg" alt="Entrenando glúteos y piernas en Coliseo Fitness" loading="lazy"><figcaption>Eres tu mejor proyecto</figcaption></figure>
       <figure class="rv"><img src="img/p03.jpg" alt="Entrenamiento con cajón" loading="lazy"></figure>
       <figure class="rv"><img src="img/p12.jpg" alt="Equipo de Coliseo Fitness" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p17.jpg" alt="Afiche de clase funcional" loading="lazy"></figure>
       <figure class="rv"><img src="img/p15.jpg" alt="Entrenando en máquina" loading="lazy"></figure>
       <figure class="rv"><img src="img/p11.jpg" alt="Zona de máquinas" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p13.jpg" alt="Clase de step" loading="lazy" style="object-position:center 30%"></figure>
     </div>
   </div>
 </section>
