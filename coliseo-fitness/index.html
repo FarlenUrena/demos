@@ -102,14 +102,14 @@
   .hours-img img{width:100%;max-width:420px;margin-inline:auto}
   @media(max-width:760px){.hours-grid{grid-template-columns:1fr}}
 
-  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2.4rem}
-  .g-grid figure{overflow:hidden;aspect-ratio:3/4}
-  .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:grayscale(.4)}
+  .g-grid{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:2.4rem}
+  .g-side{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+  .g-grid figure{overflow:hidden;position:relative;margin:0}
+  .g-side figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:grayscale(.4)}
   .g-grid figure:hover img{transform:scale(1.06);filter:none}
-  .g-grid figure.feat-pic{grid-row:span 2;aspect-ratio:auto;position:relative}
-  .g-grid figure.feat-pic img{filter:none;object-position:center 35%}
+  .g-grid figure.feat-pic img{display:block;width:100%;height:auto;filter:none}
   .g-grid figure.feat-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
-  @media(max-width:760px){.g-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.g-grid{grid-template-columns:1fr}.g-side figure{aspect-ratio:3/4}.g-side{grid-template-rows:auto}}
 
   .loc{background:var(--coal)}
   .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
@@ -199,7 +199,7 @@
     <p class="lead rv">Para entrenar acompañado y con más energía.</p>
     <div class="c-grid">
       <div class="c-card rv"><img src="img/p04.jpg" alt="Clase de GAP" loading="lazy"><div class="in"><h3>GAP</h3><span class="when">Martes y jueves · 6 p.m.</span><p>Glúteos, abdomen y piernas: fuerza, tono y bienestar.</p></div></div>
-      <div class="c-card step rv"><img src="img/p13.jpg" alt="Clase de Step Tabata" loading="lazy" style="object-position:center 30%"><span class="big">STEP</span><div class="in"><h3>Step Tabata</h3><span class="when">Miércoles · 6 p.m.</span><p>Intervalos de alta intensidad con step para quemar y sudar.</p></div></div>
+      <div class="c-card step rv"><img src="img/p03.jpg" alt="Clase de Step Tabata" loading="lazy" style="object-position:center 40%"><span class="big">STEP</span><div class="in"><h3>Step Tabata</h3><span class="when">Miércoles · 6 p.m.</span><p>Intervalos de alta intensidad con step para quemar y sudar.</p></div></div>
     </div>
   </div>
 </section>
@@ -225,12 +225,12 @@
     <h2 class="rv">Así se <span>entrena</span></h2>
     <div class="g-grid">
       <figure class="rv feat-pic"><img src="img/p14.jpg" alt="Entrenando glúteos y piernas en Coliseo Fitness" loading="lazy"><figcaption>Eres tu mejor proyecto</figcaption></figure>
-      <figure class="rv"><img src="img/p03.jpg" alt="Entrenamiento con cajón" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p12.jpg" alt="Equipo de Coliseo Fitness" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p17.jpg" alt="Afiche de clase funcional" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p15.jpg" alt="Entrenando en máquina" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p11.jpg" alt="Zona de máquinas" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p13.jpg" alt="Clase de step" loading="lazy" style="object-position:center 30%"></figure>
+      <div class="g-side">
+        <figure class="rv"><img src="img/p12.jpg" alt="Equipo de Coliseo Fitness" loading="lazy" style="object-position:center 20%"></figure>
+        <figure class="rv"><img src="img/p17.jpg" alt="Afiche de clase funcional" loading="lazy" style="object-position:center top"></figure>
+        <figure class="rv"><img src="img/p11.jpg" alt="Zona de máquinas" loading="lazy"></figure>
+        <figure class="rv"><img src="img/p09.jpg" alt="Entrenamiento de piernas" loading="lazy" style="object-position:center 40%"></figure>
+      </div>
     </div>
   </div>
 </section>
