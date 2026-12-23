@@ -461,10 +461,10 @@ function openP(p,card){
   const from=card.querySelector('.ph');
   requestAnimationFrame(()=>flip(from,dImg,p.imgs[0]));
 }
-function closeP(){
+function closeP(noFlip){
   if(!ov.classList.contains('open'))return;
   const to=srcCard&&srcCard.querySelector('.ph');
-  if(to&&!reduce){flip(dImg,to,dImg.src,true)}
+  if(to&&!reduce&&noFlip!==true){flip(dImg,to,dImg.src,true)}
   ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
 }
 ov.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeP()});
@@ -502,11 +502,25 @@ function renderBag(){
   $('#total').textContent=fmt(bag.reduce((s,b)=>s+b.price,0));
 }
 $('#addBtn').onclick=()=>{
-  bag.push({name:curP.name,price:curP.price,size,color,img:dImg.src});
-  // la foto vuela hacia la bolsa
-  if(!reduce){const a=dImg.getBoundingClientRect(),b=$('#bagBtn').getBoundingClientRect();const f=document.createElement('img');f.className='flyer';f.src=dImg.src;Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.append(f);
-    f.animate([{transform:'none',opacity:1,filter:'blur(0)'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(.06)`,opacity:.3,filter:'blur(6px)'}],{duration:800,easing:'cubic-bezier(.55,0,.25,1)'}).finished.then(()=>f.remove());}
-  renderBag();toast(curP.name+' agregado a tu bolsa');setTimeout(closeP,250);
+  const item={name:curP.name,price:curP.price,size,color,img:dImg.src},nm=curP.name;
+  const done=()=>{bag.push(item);renderBag();toast(nm+' agregado a tu bolsa')};
+  if(reduce){done();closeP(true);return}
+  // la misma foto sale del panel y entra en la bolsa (sin copias)
+  const a=dImg.getBoundingClientRect(),bb=$('#bagBtn'),b=bb.getBoundingClientRect();
+  const f=document.createElement('img');f.className='flyer';f.src=dImg.src;
+  Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+  document.body.append(f);dImg.style.visibility='hidden';
+  const s=24,ex=b.left+b.width/2-s/2,ey=b.top+b.height/2-s/2;
+  const mw=a.width*.32,mh=a.height*.32,mx=a.left+(ex-a.left)*.55,my=Math.min(a.top,ey)+(ey-a.top)*.15-40;
+  closeP(true);
+  f.animate([
+    {left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:'4px',opacity:1,offset:0},
+    {left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px',borderRadius:'14px',opacity:1,offset:.55},
+    {left:ex+'px',top:ey+'px',width:s+'px',height:s+'px',borderRadius:'50%',opacity:0,offset:1}
+  ],{duration:820,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished.then(()=>{
+    f.remove();dImg.style.visibility='';done();
+    bb.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+  });
 };
 $('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;bag.splice(+b.dataset.i,1);renderBag()};
 const drawer=$('#drawer');
