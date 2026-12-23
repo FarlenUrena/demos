@@ -174,13 +174,14 @@ section{padding:clamp(80px,12vw,140px) 0}
 @media (max-width:760px){.values{grid-template-columns:1fr}}
 
 /* ---------- Lookbook (crossfade gallery) ---------- */
-.look{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.look{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(170px,19vw,250px);gap:12px}
 .look figure{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--sand)}
 .look figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s}
 .look figure:hover img{transform:scale(1.07)}
 .look .t{grid-row:span 2}
 .look .w{grid-column:span 2}
-@media (max-width:760px){.look{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
+@media (max-width:760px){.look{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,44vw,220px)}}
+.look figure img{object-position:center 30%}
 .lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(23,19,16,.4);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .lb.open{opacity:1;visibility:visible}
 .lb img{max-width:90vw;max-height:84vh;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.4);transition:opacity .45s,filter .45s}
@@ -342,11 +343,11 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
     </div>
     <div class="look rv" id="look">
       <figure class="t"><img src="img/p03.jpg" alt="Look MELADE en escaleras" loading="lazy"></figure>
-      <figure class="w"><img src="img/p01.jpg" alt="Conjunto negro MELADE en estudio" loading="lazy"></figure>
-      <figure class="t"><img src="img/p04.jpg" alt="Look MELADE con bolso café" loading="lazy"></figure>
       <figure><img src="img/p07.jpg" alt="Top MELADE con café" loading="lazy"></figure>
+      <figure><img src="img/p01.jpg" alt="Conjunto negro MELADE en estudio" loading="lazy"></figure>
+      <figure class="t"><img src="img/p04.jpg" alt="Look MELADE con bolso café" loading="lazy"></figure>
       <figure><img src="img/p08.jpg" alt="Conjunto MELADE en sillón" loading="lazy"></figure>
-      <figure class="w"><img src="img/p10.jpg" alt="Conjunto Noir en movimiento" loading="lazy"></figure>
+      <figure><img src="img/p10.jpg" alt="Conjunto Noir en movimiento" loading="lazy"></figure>
     </div>
   </div>
 </section>
