@@ -245,6 +245,9 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
 .fab:hover{transform:scale(1.08)}
 .fab svg{width:28px;height:28px}
 
+.slide img{object-position:center 12%;transform-origin:50% 8%}
+@media (min-width:900px){.slide img{object-position:center 12%}}
+@media (max-width:899px){.hero::after{background:linear-gradient(180deg,rgba(23,19,16,.45) 0%,rgba(23,19,16,.28) 22%,rgba(40,26,18,.62) 48%,rgba(59,37,25,.9) 78%,rgba(59,37,25,.95) 100%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;filter:none;transform:none}}
 </style>
 </head>
@@ -269,10 +272,10 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
 </header>
 
 <section class="hero" id="inicio" style="padding:0">
-  <div class="slide on"><img src="img/p02.jpg" alt="Conjunto MELADE color marfil con chaqueta café"></div>
-  <div class="slide"><img src="img/p12.jpg" alt="Conjunto Noir de MELADE"></div>
-  <div class="slide"><img src="img/p06.jpg" alt="Pantalón amplio MELADE color arena"></div>
-  <div class="slide"><img src="img/p09.jpg" alt="Conjunto MELADE claro"></div>
+  <div class="slide on"><img src="img/c04.jpg" alt="Conjuntos Noir y Élan de MELADE"></div>
+  <div class="slide"><img src="img/c21.jpg" alt="Conjunto Élan marfil"></div>
+  <div class="slide"><img src="img/c17.jpg" alt="Conjunto Aura color arena"></div>
+  <div class="slide"><img src="img/c10.jpg" alt="Conjunto Noir negro"></div>
   <div class="wrap hero-inner">
     <span class="eyebrow">Activewear · Costa Rica · Bloom Collection</span>
     <h1>Made to move.<br><em>Designed to bloom.</em></h1>
@@ -433,11 +436,11 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
 
 <script>
 const P=[
- {id:'petal',name:'Conjunto Petal',price:39990,tone:'claro',imgs:['img/p07.jpg','img/p08.jpg','img/p09.jpg'],colors:[['Rosa','#ecc5c6'],['Café','#4a2c20'],['Negro','#141212']],desc:'Chaqueta con cierre, top cruzado y pantalón acampanado. Suave, femenino y listo para moverse con vos.',tag:'Favorito'},
- {id:'noir',name:'Conjunto Noir',price:25990,tone:'oscuro',imgs:['img/p12.jpg','img/p10.jpg','img/p01.jpg'],colors:[['Negro','#141212'],['Café','#4a2c20']],desc:'El clásico que combina con todo: chaqueta entallada, top y pantalón acampanado en negro profundo.',tag:'Esencial'},
- {id:'aura',name:'Conjunto Aura',price:35990,tone:'claro',imgs:['img/p02.jpg','img/p03.jpg'],colors:[],desc:'Tonos marfil para el día a día: top de tiras y pantalón de tiro alto que estiliza la figura.'},
- {id:'luna',name:'Conjunto Luna',price:34990,tone:'claro',imgs:['img/p04.jpg','img/p05.jpg'],colors:[],desc:'Manga larga ajustada y pantalón amplio. Cómodo para entrenar y elegante para salir.'},
- {id:'elan',name:'Conjunto Élan',price:35990,tone:'claro',imgs:['img/p06.jpg','img/p11.jpg'],colors:[],desc:'Pantalón amplio color arena con cordón y top manga larga. Relajado, con estilo.',tag:'Nuevo'}
+ {id:'petal',name:'Conjunto Petal',price:39990,tone:'claro',imgs:['img/petal-conjunto.jpg','img/c01.jpg','img/c06.jpg','img/c07.jpg','img/c08.jpg'],colors:[['Rosa','#ecc5c6'],['Café','#4a2c20'],['Negro','#141212']],desc:'Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.',tag:'Favorito'},
+ {id:'noir',name:'Conjunto Noir',price:25990,tone:'oscuro',imgs:['img/c10.jpg','img/c12.jpg','img/c11.jpg','img/c05.jpg','img/p10.jpg'],colors:[['Negro','#141212'],['Café','#4a2c20']],desc:'Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.',tag:'Esencial'},
+ {id:'aura',name:'Conjunto Aura',price:35990,tone:'claro',imgs:['img/c17.jpg','img/c14.jpg','img/c16.jpg','img/c15.jpg','img/c13.jpg','img/p06.jpg'],colors:[],desc:'Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.'},
+ {id:'luna',name:'Conjunto Luna',price:34990,tone:'claro',imgs:['img/c20.jpg','img/c19.jpg','img/c18.jpg','img/p02.jpg','img/p09.jpg'],colors:[],desc:'Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.'},
+ {id:'elan',name:'Conjunto Élan',price:35990,tone:'claro',imgs:['img/c21.jpg','img/c22.jpg','img/c23.jpg','img/c25.jpg','img/c26.jpg','img/c24.jpg'],colors:[],desc:'Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.',tag:'Nuevo'}
 ];
 const fmt=n=>'₡'+n.toLocaleString('es-CR').replace(/,/g,'.').replace(/\s/g,'.');
 const $=s=>document.querySelector(s);
