@@ -8,14 +8,9 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
-  /* Fotos e información extra de cada servicio (en WordPress sale de cada servicio) */
-  const EXTRA = {
-    'Arco orgánico': { fotos: ['img/evento-fb8.jpg', 'img/evento-fb3.jpg', 'img/evento-p10.jpg', 'img/evento-fb1.jpg'], incluye: ['Globos en la paleta de tu evento', 'Letrero con el nombre del festejado', 'Montaje y retiro'] },
-    'Globo personalizado': { fotos: ['img/evento-fb6.jpg', 'img/evento-fb4.jpg', 'img/evento-p07.jpg'], incluye: ['Nombre, número o personaje', 'Colores a tu gusto', 'Listo para la foto'] },
-    'Mesa de dulces': { fotos: ['img/mesa-dulces.jpg', 'img/evento-p06.jpg'], incluye: ['Dulces, postres y bocadillos', 'Decoración de la mesa', 'Montaje y retiro'] },
-    'Mesa temática': { fotos: ['img/evento-p06.jpg', 'img/evento-fb4.jpg', 'img/evento-fb6.jpg'], incluye: ['Con el personaje favorito', 'Mesa, fondo y globos combinados', 'Montaje y retiro'] },
-    'Barra FestiSnacks': { fotos: ['img/barra-snacks.jpg'], incluye: ['Fresas con crema, esquites y más', 'Barra decorada', 'Atención durante el evento'] }
-  };
+  /* Fotos y "qué incluye" de cada servicio (los pone WordPress en la página) */
+  let EXTRA = {};
+  try { EXTRA = JSON.parse((document.getElementById('fs-servicios') || {}).textContent || '{}'); } catch (e) {}
 
   /* ---------- Barra de vidrio ---------- */
   const cab = $('.cab');
@@ -70,13 +65,13 @@
   function openService(card) {
     const name = ($('h3', card) || {}).textContent || '';
     const img = $('img', card), x = EXTRA[name] || {};
-    const fotos = [img.getAttribute('src'), ...(x.fotos || [])].filter((s, i, a) => s && a.indexOf(s) === i);
+    const fotos = [img.src, ...(x.fotos || [])].filter((s, i, a) => s && a.indexOf(s) === i);
     $('#fxT', ov).textContent = name;
     $('.fx-sub', ov).textContent = ($('.suave', card) || {}).textContent || '';
     $('.desde', ov).textContent = ($('.desde', card) || {}).textContent || '';
     const ul = $('.checks', ov); ul.textContent = ''; (x.incluye || []).forEach(t => ul.append(el('li', null, t)));
     const bots = $('.bots', ov); bots.textContent = '';
-    const cot = el('a', 'btn', 'Cotizar este servicio'); cot.href = ($('a.btn', card) || {}).href || 'cotizar.html'; bots.append(cot);
+    const cot = el('a', 'btn', 'Cotizar este servicio'); cot.href = ($('a.btn', card) || {}).href || '#'; bots.append(cot);
     const wa = el('a', 'btn borde', 'Escribir por WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent('Hola Festilicious, quiero cotizar: ' + name); wa.target = '_blank'; wa.rel = 'noopener'; bots.append(wa);
     oImg.src = fotos[0]; oImg.alt = name;
     const th = $('.fx-thumbs', ov); th.textContent = '';
@@ -129,7 +124,7 @@
     const on = v => tip.classList.toggle('on', v);
     ['mouseenter', 'focus'].forEach(ev => sp.addEventListener(ev, () => on(true)));
     ['mouseleave', 'blur'].forEach(ev => sp.addEventListener(ev, () => on(false)));
-    sp.addEventListener('click', () => { on(false); card ? openService(card) : (location.href = 'servicios.html'); });
+    sp.addEventListener('click', () => { on(false); card && openService(card); });
   });
   $$('.arma-lista li[data-s]').forEach(li2 => li2.addEventListener('click', () => { const sp = $('.arma .spot[data-s="' + li2.dataset.s + '"]'); sp && sp.click(); }));
 
