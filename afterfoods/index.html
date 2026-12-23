@@ -70,7 +70,8 @@
   .boxes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
   .box{background:var(--panel);padding:1.3rem;border-top:3px solid var(--yellow)}
   .box:nth-child(2n){border-color:var(--red)}
-  .box .i{font-size:1.6rem}
+  .box .i{display:block;color:var(--yellow);line-height:0}
+  .box .i svg{width:30px;height:30px}
   .box b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;letter-spacing:.03em;margin:.3rem 0 .1rem}
   .box small{color:var(--muted)}
   .about-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05)}
@@ -82,7 +83,14 @@
   .m{background:var(--panel);padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:transform .25s}
   .m:hover{transform:translateY(-5px)}
   .m .n{position:absolute;right:12px;top:4px;font-family:var(--display);font-size:4.5rem;color:#262626;line-height:1}
-  .m .e{font-size:2.2rem}
+  .m .e{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--yellow);color:var(--yellow);position:relative}
+  .m .e svg{width:28px;height:28px}
+  .m-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2.4rem}
+  .m-pics figure{position:relative;overflow:hidden;aspect-ratio:3/4;border:2px solid #222}
+  .m-pics img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .m-pics figure:hover img{transform:scale(1.06)}
+  .m-pics figcaption{position:absolute;inset:auto 0 0 0;padding:2rem .9rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:var(--display);font-size:1.35rem;letter-spacing:.03em}
+  @media(max-width:700px){.m-pics{grid-template-columns:1fr 1fr}}
   .m h3{font-size:2rem;margin:.6rem 0 .3rem;position:relative}
   .m p{color:var(--muted);font-size:.95rem;position:relative}
   .note{color:var(--muted);font-size:.85rem;margin-top:1.6rem;font-style:italic}
@@ -109,7 +117,7 @@
   .g-grid figure{overflow:hidden;aspect-ratio:3/4;border:2px solid #222}
   .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
   .g-grid figure:hover img{transform:scale(1.06)}
-  @media(max-width:600px){.g-grid{grid-template-columns:1fr 1fr}.g-grid figure:first-child{grid-column:span 2;aspect-ratio:4/3}}
+  @media(max-width:600px){.g-grid{grid-template-columns:1fr 1fr}}
 
   .cta{background:var(--red);text-align:center}
   .cta h2 span{color:var(--black)}
@@ -160,7 +168,7 @@
     </div>
     <div class="hero-pic rv">
       <div class="frame"><img src="img/p05.jpg" alt="Bebida fría en After"></div>
-      <span class="badge">¡Salud! 🍻</span>
+      <span class="badge">¡Salud!</span>
     </div>
   </div>
 </header>
@@ -174,10 +182,10 @@
       <h2>Comida, bebida y <span>buena vibra</span></h2>
       <p class="lead">After es el punto de encuentro en el centro de San Isidro para comer rico, compartir con amigos y disfrutar de noches con DJ y promociones especiales.</p>
       <div class="boxes">
-        <div class="box"><span class="i">🍔</span><b>Comida diferente</b><small>Platos para compartir y antojos.</small></div>
-        <div class="box"><span class="i">🍻</span><b>Bar</b><small>Bebidas frías y cócteles.</small></div>
-        <div class="box"><span class="i">🎧</span><b>Eventos</b><small>Noches con DJ y celebraciones.</small></div>
-        <div class="box"><span class="i">🚗</span><b>Parqueo</b><small>Al costado del Dollars Mall.</small></div>
+        <div class="box"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17.5h16a2 2 0 0 1-2 2.5H6a2 2 0 0 1-2-2.5z"/></svg></span><b>Comida diferente</b><small>Platos para compartir y antojos.</small></div>
+        <div class="box"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h10v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 7a2.5 2.5 0 0 1 3-3.5 3 3 0 0 1 5 0A2.5 2.5 0 0 1 16 7"/><path d="M9.5 11v6M12.5 11v6"/></svg></span><b>Bar</b><small>Bebidas frías y cócteles.</small></div>
+        <div class="box"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="17" y="14" width="4.5" height="6.5" rx="1.5"/></svg></span><b>Eventos</b><small>Noches con DJ y celebraciones.</small></div>
+        <div class="box"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/><path d="M6 18.5V20M18 18.5V20"/></svg></span><b>Parqueo</b><small>Al costado del Dollars Mall.</small></div>
       </div>
     </div>
     <div class="about-pic rv"><img src="img/p11.jpg" alt="Platillo en After Bar &amp; Restaurante" loading="lazy"></div>
@@ -189,13 +197,19 @@
     <span class="label rv">Menú</span>
     <h2 class="rv">¿Qué se le <span>antoja?</span></h2>
     <p class="lead rv">Algunas de las opciones que va a encontrar. Pida el menú completo por WhatsApp.</p>
+    <div class="m-pics">
+      <figure class="rv"><img src="img/p11.jpg" alt="Plato fresco en After" loading="lazy" style="object-position:60% 80%"><figcaption>Platos para compartir</figcaption></figure>
+      <figure class="rv"><img src="img/p09.jpg" alt="Promoción balde de cerveza" loading="lazy"><figcaption>Balde de cerveza</figcaption></figure>
+      <figure class="rv"><img src="img/p08.jpg" alt="Cóctel en After" loading="lazy" style="object-position:30% 60%"><figcaption>Cócteles</figcaption></figure>
+      <figure class="rv"><img src="img/p05.jpg" alt="Bebida fría en After" loading="lazy"><figcaption>Bebidas frías</figcaption></figure>
+    </div>
     <div class="menu-grid">
-      <div class="m rv"><span class="n">01</span><span class="e">🍔</span><h3>Hamburguesas</h3><p>Jugosas, con papas fritas.</p></div>
-      <div class="m rv"><span class="n">02</span><span class="e">🍟</span><h3>Bocas y papas</h3><p>Para compartir en la mesa.</p></div>
-      <div class="m rv"><span class="n">03</span><span class="e">🥗</span><h3>Platos fuertes</h3><p>Opciones frescas y diferentes.</p></div>
-      <div class="m rv"><span class="n">04</span><span class="e">🍺</span><h3>Cervezas</h3><p>Bien frías, también por balde.</p></div>
-      <div class="m rv"><span class="n">05</span><span class="e">🍹</span><h3>Cócteles</h3><p>Clásicos y de la casa.</p></div>
-      <div class="m rv"><span class="n">06</span><span class="e">☕</span><h3>Bebidas sin alcohol</h3><p>Refrescos, café y más.</p></div>
+      <div class="m rv"><span class="n">01</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17.5h16a2 2 0 0 1-2 2.5H6a2 2 0 0 1-2-2.5z"/></svg></span><h3>Hamburguesas</h3><p>Jugosas, con papas fritas.</p></div>
+      <div class="m rv"><span class="n">02</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12l-1.6 10.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z"/><path d="M8 10V4M11 10V3M14 10V4M16.5 10V5.5"/></svg></span><h3>Bocas y papas</h3><p>Para compartir en la mesa.</p></div>
+      <div class="m rv"><span class="n">03</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><circle cx="12" cy="13" r="4"/><path d="M3 3v5a1.5 1.5 0 0 0 3 0V3M4.5 8v13M20.5 3c-1.5 1-2 3-2 5s1 2 2 2v11"/></svg></span><h3>Platos fuertes</h3><p>Opciones frescas y diferentes.</p></div>
+      <div class="m rv"><span class="n">04</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h10v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 7a2.5 2.5 0 0 1 3-3.5 3 3 0 0 1 5 0A2.5 2.5 0 0 1 16 7"/><path d="M9.5 11v6M12.5 11v6"/></svg></span><h3>Cervezas</h3><p>Bien frías, también por balde.</p></div>
+      <div class="m rv"><span class="n">05</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/><path d="M15 4l3-2"/></svg></span><h3>Cócteles</h3><p>Clásicos y de la casa.</p></div>
+      <div class="m rv"><span class="n">06</span><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-1.3 13a1 1 0 0 1-1 .9H9.3a1 1 0 0 1-1-.9z"/><path d="M13 7l1.5-5H17"/><path d="M7.5 12h9"/></svg></span><h3>Bebidas sin alcohol</h3><p>Refrescos, café y más.</p></div>
     </div>
     <p class="note rv">Categorías de ejemplo; el menú real se agrega con el cliente.</p>
   </div>
@@ -231,7 +245,10 @@
     <div class="g-grid">
       <figure class="rv"><img src="img/p11.jpg" alt="Comida en After" loading="lazy"></figure>
       <figure class="rv"><img src="img/p05.jpg" alt="Bebida en After" loading="lazy"></figure>
-      <figure class="rv"><img src="img/p06.jpg" alt="Ubicación de After" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p02.jpg" alt="El equipo detrás de la barra" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p07.jpg" alt="Noche con DJ en After" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p08.jpg" alt="Noche de amigos en After" loading="lazy"></figure>
+      <figure class="rv"><img src="img/p09.jpg" alt="Balde de cerveza" loading="lazy"></figure>
     </div>
   </div>
 </section>
