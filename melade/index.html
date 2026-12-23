@@ -343,6 +343,25 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
 .look figure img{object-position:center 30%}
 @media (max-width:760px){.look{grid-auto-rows:clamp(150px,44vw,220px)}}
 
+/* ---------- Videos (reels) ---------- */
+.slide.is-video{opacity:1}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero.has-video .dots{display:none}
+.card .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease);pointer-events:none}
+.card.playing .ph video{opacity:1}
+.card.has-vid:hover .ph img.alt{opacity:0}
+.card.has-vid:hover .ph img.main{opacity:1;transform:scale(1.03)}
+.card .vbadge{position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(245,240,233,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cocoa);transition:opacity .4s}
+.card.playing .vbadge{opacity:0}
+.vbadge svg,.thumbs .vt svg{width:12px;height:12px}
+#dVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1}
+.imgbox.show-vid #dVid{display:block}
+.imgbox.show-vid{cursor:default}
+.imgbox.show-vid .lens{display:none}
+.thumbs{z-index:3}
+.thumbs .vt{position:relative}
+.thumbs .vt span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,19,16,.28);color:#fff}
+
 /* ---------- Solo en el demo: finalizar compra de muestra ---------- */
 .co{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px;visibility:hidden}
 .co.open{visibility:visible}
@@ -383,7 +402,8 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
   </div>
 </header>
 <section class="hero" id="inicio" style="padding:0">
-      <div class="slide on"><img src="img/c04.jpg" alt="Conjuntos Noir y Élan de MELADE"></div>
+      <div class="slide is-video"><video class="hero-vid" muted loop playsinline preload="none" data-src="reels/elan-inicio.mp4" poster="reels/elan-inicio.jpg" aria-hidden="true"></video></div>
+        <div class="slide on"><img src="img/c04.jpg" alt="Conjuntos Noir y Élan de MELADE"></div>
       <div class="slide"><img src="img/c21.jpg" alt="Conjunto Élan marfil"></div>
       <div class="slide"><img src="img/c17.jpg" alt="Conjunto Aura color arena"></div>
       <div class="slide"><img src="img/c10.jpg" alt="Conjunto Noir negro"></div>
@@ -441,11 +461,11 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
       <button type="button" data-f="oscuro">Tonos oscuros</button>
     </div>
     <div class="grid" id="grid">
-              <article class="card rv" data-i="0" data-cols="bloom" data-tone="claro" id="p-petal" tabindex="0">
+              <article class="card rv has-vid" data-i="0" data-cols="bloom" data-tone="claro" id="p-petal" tabindex="0">
           <div class="ph">
             <span class="tag">Favorito</span>            <img class="main" src="img/petal-conjunto.jpg" alt="Conjunto Petal" loading="lazy">
             <img class="alt" src="img/c01.jpg" alt="" loading="lazy">
-            <span class="quick">Ver de cerca</span>
+            <video class="vid" muted loop playsinline preload="none" data-src="reels/petal.mp4" aria-hidden="true"></video>            <span class="quick">Ver de cerca</span>
           </div>
           <div class="meta"><h3>Conjunto Petal</h3><span class="price">₡39.990</span></div>
           <div class="sw"><i style="background:#ecc5c6" title="Rosa"></i><i style="background:#141212" title="Negro"></i><i style="background:#4a2c20" title="Café"></i></div>
@@ -454,25 +474,25 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
           <div class="ph">
             <span class="tag">Esencial</span>            <img class="main" src="img/c10.jpg" alt="Conjunto Noir" loading="lazy">
             <img class="alt" src="img/c12.jpg" alt="" loading="lazy">
-            <span class="quick">Ver de cerca</span>
+                        <span class="quick">Ver de cerca</span>
           </div>
           <div class="meta"><h3>Conjunto Noir</h3><span class="price">₡25.990</span></div>
           <div class="sw"><i style="background:#141212" title="Negro"></i><i style="background:#4a2c20" title="Café"></i></div>
         </article>
-              <article class="card rv" data-i="2" data-cols="bloom" data-tone="claro" id="p-aura" tabindex="0">
+              <article class="card rv has-vid" data-i="2" data-cols="bloom" data-tone="claro" id="p-aura" tabindex="0">
           <div class="ph">
                         <img class="main" src="img/c17.jpg" alt="Conjunto Aura" loading="lazy">
             <img class="alt" src="img/c14.jpg" alt="" loading="lazy">
-            <span class="quick">Ver de cerca</span>
+            <video class="vid" muted loop playsinline preload="none" data-src="reels/aura.mp4" aria-hidden="true"></video>            <span class="quick">Ver de cerca</span>
           </div>
           <div class="meta"><h3>Conjunto Aura</h3><span class="price">₡35.990</span></div>
           <div class="sw"></div>
         </article>
-              <article class="card rv" data-i="3" data-cols="bloom" data-tone="claro" id="p-luna" tabindex="0">
+              <article class="card rv has-vid" data-i="3" data-cols="bloom" data-tone="claro" id="p-luna" tabindex="0">
           <div class="ph">
                         <img class="main" src="img/c20.jpg" alt="Conjunto Luna" loading="lazy">
             <img class="alt" src="img/c19.jpg" alt="" loading="lazy">
-            <span class="quick">Ver de cerca</span>
+            <video class="vid" muted loop playsinline preload="none" data-src="reels/luna.mp4" aria-hidden="true"></video>            <span class="quick">Ver de cerca</span>
           </div>
           <div class="meta"><h3>Conjunto Luna</h3><span class="price">₡34.990</span></div>
           <div class="sw"></div>
@@ -481,7 +501,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
           <div class="ph">
             <span class="tag">Nuevo</span>            <img class="main" src="img/c21.jpg" alt="Conjunto Élan" loading="lazy">
             <img class="alt" src="img/c22.jpg" alt="" loading="lazy">
-            <span class="quick">Ver de cerca</span>
+                        <span class="quick">Ver de cerca</span>
           </div>
           <div class="meta"><h3>Conjunto Élan</h3><span class="price">₡35.990</span></div>
           <div class="sw"></div>
@@ -557,7 +577,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
   <div class="ov-bg" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <button class="close" type="button" data-close aria-label="Cerrar">×</button>
-    <div class="imgbox" id="imgbox"><img id="dImg" alt=""><div class="lens" id="lens"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="imgbox" id="imgbox"><img id="dImg" alt=""><video id="dVid" muted loop playsinline preload="none" aria-label="Video del conjunto"></video><div class="lens" id="lens"></div><div class="thumbs" id="thumbs"></div></div>
     <div class="info">
       <span class="eyebrow" id="dCol"></span>
       <h3 id="dTitle"></h3>
@@ -575,7 +595,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
 <div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" type="button" aria-label="Cerrar">×</button><button class="p" type="button" aria-label="Anterior">‹</button><button class="n" type="button" aria-label="Siguiente">›</button></div>
 
 <script id="melade-cols" type="application/json">[{"slug":"bloom","name":"Bloom","label":"Bloom Collection","title":"Diseños que se *mueven* con vos","desc":"Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa."}]</script>
-<script id="melade-products" type="application/json">[{"id":39,"slug":"petal","name":"Conjunto Petal","price":39990,"imgs":["img/petal-conjunto.jpg","img/c01.jpg","img/c06.jpg","img/c07.jpg","img/c08.jpg"],"colors":[{"slug":"rosa","name":"Rosa","hex":"#ecc5c6"},{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.","tag":"Favorito","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":49,"slug":"noir","name":"Conjunto Noir","price":25990,"imgs":["img/c10.jpg","img/c12.jpg","img/c11.jpg","img/c05.jpg","img/p10.jpg"],"colors":[{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.","tag":"Esencial","tone":"oscuro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":56,"slug":"aura","name":"Conjunto Aura","price":35990,"imgs":["img/c17.jpg","img/c14.jpg","img/c16.jpg","img/c15.jpg","img/c13.jpg","img/p06.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":61,"slug":"luna","name":"Conjunto Luna","price":34990,"imgs":["img/c20.jpg","img/c19.jpg","img/c18.jpg","img/p02.jpg","img/p09.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":66,"slug":"elan","name":"Conjunto Élan","price":35990,"imgs":["img/c21.jpg","img/c22.jpg","img/c23.jpg","img/c25.jpg","img/c26.jpg","img/c24.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.","tag":"Nuevo","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"}]</script>
+<script id="melade-products" type="application/json">[{"id":39,"slug":"petal","name":"Conjunto Petal","price":39990,"imgs":["img/petal-conjunto.jpg","img/c01.jpg","img/c06.jpg","img/c07.jpg","img/c08.jpg"],"colors":[{"slug":"rosa","name":"Rosa","hex":"#ecc5c6"},{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.","tag":"Favorito","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/petal.mp4","poster":"reels/petal.jpg"},{"id":49,"slug":"noir","name":"Conjunto Noir","price":25990,"imgs":["img/c10.jpg","img/c12.jpg","img/c11.jpg","img/c05.jpg","img/p10.jpg"],"colors":[{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.","tag":"Esencial","tone":"oscuro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"","poster":""},{"id":56,"slug":"aura","name":"Conjunto Aura","price":35990,"imgs":["img/c17.jpg","img/c14.jpg","img/c16.jpg","img/c15.jpg","img/c13.jpg","img/p06.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/aura.mp4","poster":"reels/aura.jpg"},{"id":61,"slug":"luna","name":"Conjunto Luna","price":34990,"imgs":["img/c20.jpg","img/c19.jpg","img/c18.jpg","img/p02.jpg","img/p09.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/luna.mp4","poster":"reels/luna.jpg"},{"id":66,"slug":"elan","name":"Conjunto Élan","price":35990,"imgs":["img/c21.jpg","img/c22.jpg","img/c23.jpg","img/c25.jpg","img/c26.jpg","img/c24.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.","tag":"Nuevo","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"","poster":""}]</script>
 <footer>
   <div class="wrap"><b>MELADE<span class="tld">.co</span></b><span>Activewear · Costa Rica</span><span>Sitio demo · Propuesta de diseño</span></div>
 </footer>
@@ -826,8 +846,21 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
   if (!dataEl) return;
   const P = JSON.parse(dataEl.textContent || '[]');
 
-  /* Hero con fundido */
-  const slides = $$('.slide'), dots = $('#dots'); let cur = 0, timer;
+  /* Videos: solo si la persona no pidió reducir movimiento ni ahorro de datos */
+  const videoOK = !reduce && !(navigator.connection && navigator.connection.saveData);
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+  /* Hero: video de fondo (si hay) o fotos con fundido */
+  const hv = $('.hero-vid');
+  if (hv && videoOK) {
+    $$('.slide:not(.is-video)').forEach(sl => sl.classList.remove('on'));
+    $('.hero').classList.add('has-video');
+    hv.src = hv.dataset.src; hv.load();
+    const p = hv.play(); if (p && p.catch) p.catch(() => {});
+  } else if (hv) {
+    hv.closest('.slide').remove();
+  }
+  const slides = hv && videoOK ? [] : $$('.slide'), dots = $('#dots'); let cur = 0, timer;
   slides.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => go(i); dots.append(b); });
   function go(i) {
     slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
@@ -927,7 +960,10 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     $('#dCol').textContent = p.label || 'MELADE';
     dImg.src = p.imgs[0]; dImg.alt = p.name; setLens(p.imgs[0]);
     const th = $('#thumbs'); th.textContent = '';
-    if (p.imgs.length > 1) p.imgs.forEach((s, i) => { const b = el('button', i ? '' : 'on'); b.type = 'button'; b.dataset.s = s; b.setAttribute('aria-label', 'Foto ' + (i + 1)); const im = el('img'); im.src = s; im.alt = ''; b.append(im); th.append(b); });
+    hideVid();
+    const withVid = p.video && videoOK;
+    if (withVid) { const b = el('button', 'vt'); b.type = 'button'; b.dataset.v = p.video; b.dataset.poster = p.poster || ''; b.setAttribute('aria-label', 'Ver el video'); const im = el('img'); im.src = p.poster || p.imgs[0]; im.alt = ''; const ic = el('span'); ic.innerHTML = PLAY; b.append(im, ic); th.append(b); }
+    if (p.imgs.length > 1 || withVid) p.imgs.forEach((s, i) => { const b = el('button', i ? '' : 'on'); b.type = 'button'; b.dataset.s = s; b.setAttribute('aria-label', 'Foto ' + (i + 1)); const im = el('img'); im.src = s; im.alt = ''; b.append(im); th.append(b); });
     $('#dColorsWrap').style.display = p.colors.length ? '' : 'none';
     $('#dColorName').textContent = p.colors[0] ? '· ' + p.colors[0].name : '';
     optButtons($('#dColors'), p.colors, o => { color = o.slug; $('#dColorName').textContent = '· ' + o.name; }, true);
@@ -939,8 +975,17 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     if (!noFlip) requestAnimationFrame(() => flip(card.querySelector('.ph') || card, dImg, p.imgs[0]));
     setTimeout(() => ov.querySelector('.close').focus({ preventScroll: true }), 50);
   }
+  const dVid = $('#dVid');
+  function hideVid() { if (!dVid) return; dVid.pause(); imgbox.classList.remove('show-vid'); }
+  function showVid(src, poster) {
+    if (!dVid) return;
+    if (dVid.dataset.src !== src) { dVid.dataset.src = src; dVid.src = src; if (poster) dVid.poster = poster; }
+    imgbox.classList.add('show-vid'); imgbox.classList.remove('zoom');
+    const pr = dVid.play(); if (pr && pr.catch) pr.catch(() => {});
+  }
   function closeP(noFlip) {
     if (!ov.classList.contains('open')) return;
+    hideVid();
     const to = srcCard && (srcCard.querySelector('.ph') || srcCard);
     if (to && !reduce && noFlip !== true) flip(dImg, to, dImg.src, true);
     ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = '';
@@ -953,9 +998,27 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openP(p, c); } };
   });
   ov.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeP(); });
+
+  /* Tarjetas con video: se reproduce al pasar el mouse; en celular, al aparecer en pantalla */
+  const cardVids = $$('.card.has-vid');
+  if (videoOK) {
+    const start = c => { const v = c.querySelector('video.vid'); if (!v) return; if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => c.classList.add('playing')); } const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    const stop = c => { const v = c.querySelector('video.vid'); if (!v) return; v.pause(); c.classList.remove('playing'); };
+    cardVids.forEach(c => { const b = el('span', 'vbadge'); b.innerHTML = PLAY; b.setAttribute('aria-hidden', 'true'); c.querySelector('.ph').append(b); });
+    if (matchMedia('(hover: hover)').matches) {
+      cardVids.forEach(c => { c.addEventListener('mouseenter', () => start(c)); c.addEventListener('mouseleave', () => stop(c)); });
+    } else {
+      const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.intersectionRatio > .6 ? start(e.target) : stop(e.target)), { threshold: [0, .6, 1] });
+      cardVids.forEach(c => vo.observe(c));
+    }
+  } else {
+    cardVids.forEach(c => { const v = c.querySelector('video.vid'); v && v.remove(); c.classList.remove('has-vid'); });
+  }
   $('#thumbs').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
     $$('#thumbs button').forEach(x => x.classList.toggle('on', x === b));
+    if (b.dataset.v) { showVid(b.dataset.v, b.dataset.poster); return; }
+    hideVid();
     if (reduce) { dImg.src = b.dataset.s; setLens(b.dataset.s); return; }
     dImg.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 220 }).finished.then(() => {
       dImg.src = b.dataset.s; setLens(b.dataset.s);
@@ -974,7 +1037,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     lens.style.backgroundSize = (w * Z) + 'px ' + (h * Z) + 'px';
     lens.style.backgroundPosition = (-(x + ox) * Z + 85) + 'px ' + (-(y + oy) * Z + 85) + 'px';
   }
-  imgbox.addEventListener('pointermove', e => { if (e.target.closest('.thumbs')) return imgbox.classList.remove('zoom'); imgbox.classList.add('zoom'); moveLens(e.clientX, e.clientY); });
+  imgbox.addEventListener('pointermove', e => { if (imgbox.classList.contains('show-vid')) return; if (e.target.closest('.thumbs')) return imgbox.classList.remove('zoom'); imgbox.classList.add('zoom'); moveLens(e.clientX, e.clientY); });
   imgbox.addEventListener('pointerleave', () => imgbox.classList.remove('zoom'));
   imgbox.addEventListener('touchmove', e => { const t = e.touches[0]; imgbox.classList.add('zoom'); moveLens(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
   imgbox.addEventListener('touchend', () => setTimeout(() => imgbox.classList.remove('zoom'), 600));
