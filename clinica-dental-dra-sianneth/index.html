@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Clínica Dental Infantil Dra. Sianneth Chaves | Odontopediatría en Pérez Zeledón</title>
+<meta name="description" content="Atención odontológica para niños y adolescentes en Pérez Zeledón. Odontopediatría y ortopedia maxilar con la Dra. Sianneth Chaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#22aeb4; --teal-d:#0e6f75; --teal-l:#e3f6f6;
+    --sun:#ffc83d; --grape:#8a5cc8; --coral:#ff7b5c; --lime:#7cc85a;
+    --ink:#1d3a40; --muted:#5b7479; --white:#fff; --bg:#fbfdfd;
+    --head:'Baloo 2',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,90%);margin-inline:auto}
+  h1,h2,h3{font-family:var(--head);line-height:1.08;font-weight:800}
+  h2{font-size:clamp(2rem,4.6vw,3rem);margin:.4rem 0 .9rem}
+  .tag{display:inline-block;font-family:var(--head);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d);background:var(--teal-l);padding:.3rem .9rem;border-radius:999px}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:580px}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-family:var(--head);font-weight:700;font-size:1.05rem;transition:transform .2s, box-shadow .2s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-wa{background:var(--teal-d);color:#fff;box-shadow:0 8px 0 #0a4f53}
+  .btn-wa:hover{box-shadow:0 11px 0 #0a4f53}
+  .btn-soft{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+  section{padding:90px 0;position:relative}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, box-shadow .3s}
+  .nav.solid{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 2px 18px rgba(14,111,117,.08)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.65rem}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .brand b{font-family:var(--head);font-weight:800;font-size:1.05rem;line-height:1;display:block}
+  .brand small{font-size:.78rem;color:var(--teal-d);font-weight:700}
+  .menu{display:flex;gap:1.8rem;font-weight:700;font-size:.95rem}
+  .menu a:hover{color:var(--teal-d)}
+  .nav .btn{padding:.6rem 1.2rem;font-size:.95rem;box-shadow:0 5px 0 #0a4f53}
+  .burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+  .burger span{display:block;height:3px;border-radius:3px;background:var(--ink);margin:6px 8px}
+
+  /* HERO */
+  .hero{padding:130px 0 80px;background:linear-gradient(180deg,var(--teal-l) 0%,#fff 100%);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:1rem 0 1.1rem}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero h1 span{color:var(--grape)}
+  .hero .lead{margin-bottom:2rem}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .chips span{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border-radius:999px;padding:.4rem .9rem;font-weight:700;font-size:.88rem;box-shadow:0 3px 10px rgba(14,111,117,.1)}
+  .chips i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .hero-pic{position:relative;justify-self:center;width:min(440px,100%)}
+  .hero-pic .frame{border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;overflow:hidden;aspect-ratio:4/5;border:8px solid #fff;box-shadow:0 24px 50px rgba(14,111,117,.22)}
+  .hero-pic .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+  .blob{position:absolute;border-radius:50%;z-index:-1}
+  .b1{width:140px;height:140px;background:var(--sun);top:-20px;right:-20px}
+  .b2{width:90px;height:90px;background:var(--grape);bottom:30px;left:-30px;opacity:.85}
+  .b3{width:50px;height:50px;background:var(--coral);top:40%;right:-34px}
+  .badge{position:absolute;left:-10px;bottom:-14px;background:#fff;border-radius:22px;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 12px 30px rgba(0,0,0,.12);font-weight:700;font-size:.92rem;line-height:1.25}
+  .badge img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+  .badge small{display:block;color:var(--muted);font-weight:600}
+
+  /* WAVES */
+  .wave{display:block;width:100%;height:60px}
+
+  /* SOBRE */
+  .sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
+  .sobre-pic{position:relative}
+  .sobre-pic img{border-radius:32px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+  .sobre-pic .sticker{position:absolute;right:-18px;top:28px;background:var(--sun);color:var(--ink);font-family:var(--head);font-weight:800;padding:.7rem 1.1rem;border-radius:18px;transform:rotate(6deg);box-shadow:0 8px 18px rgba(0,0,0,.12);line-height:1.1;text-align:center}
+  .sobre p{color:var(--muted);margin-bottom:1rem}
+  .pills{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+  .pill{background:var(--teal-l);border-radius:20px;padding:1rem 1.1rem;display:flex;gap:.8rem;align-items:flex-start}
+  .pill svg{width:30px;height:30px;flex:none;color:var(--teal-d)}
+  .pill b{font-family:var(--head);font-size:1.05rem;display:block;line-height:1.2}
+  .pill span{font-size:.9rem;color:var(--muted)}
+
+  /* SERVICIOS */
+  .servicios{background:var(--teal);color:#fff}
+  .servicios .tag{background:rgba(255,255,255,.2);color:#fff}
+  .servicios .lead{color:rgba(255,255,255,.88)}
+  .serv-head{text-align:center;margin-bottom:3rem}
+  .serv-head .lead{margin-inline:auto}
+  .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:#fff;color:var(--ink);border-radius:28px;padding:1.8rem 1.6rem;transition:transform .25s}
+  .card:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .ico{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;margin-bottom:1rem}
+  .ico svg{width:32px;height:32px;color:#fff}
+  .card h3{font-size:1.35rem;margin-bottom:.4rem}
+  .card p{color:var(--muted);font-size:.96rem}
+  .c1 .ico{background:var(--grape)} .c2 .ico{background:var(--coral)} .c3 .ico{background:var(--lime)}
+  .c4 .ico{background:var(--sun)} .c5 .ico{background:var(--teal-d)} .c6 .ico{background:var(--grape)}
+  .note{text-align:center;margin-top:2rem;font-size:.85rem;color:rgba(255,255,255,.8)}
+
+  /* PRIMERA VISITA */
+  .visita{background:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;counter-reset:s}
+  .step{position:relative;padding:2rem 1.5rem 1.5rem;border-radius:26px;border:3px dashed #cfeeee;text-align:center}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;background:var(--sun);font-family:var(--head);font-weight:800;font-size:1.4rem;display:grid;place-items:center;box-shadow:0 5px 0 #e0a915}
+  .step h3{font-size:1.25rem;margin:.4rem 0}
+  .step p{color:var(--muted);font-size:.95rem}
+  .visita-head{text-align:center}
+  .visita-head .lead{margin-inline:auto}
+
+  /* GALERIA */
+  .galeria{background:linear-gradient(180deg,#fff 0%,var(--teal-l) 100%)}
+  .gal-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;grid-auto-flow:dense}
+  .gal figure{border-radius:22px;overflow:hidden;position:relative;background:#dfeeee}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gal figure:hover img{transform:scale(1.06)}
+  .gal .tall{grid-row:span 2}
+  .gal .wide{grid-column:span 2}
+
+  /* CONTACTO */
+  .contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+  .box{background:#fff;border-radius:30px;padding:2.2rem;box-shadow:0 14px 40px rgba(14,111,117,.1)}
+  .row{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:2px dashed #e4f3f3}
+  .row:last-of-type{border:0}
+  .row .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none}
+  .row .ic svg{width:24px;height:24px;color:#fff}
+  .row b{font-family:var(--head);font-size:1.1rem;display:block;line-height:1.2}
+  .row span,.row a.l{color:var(--muted)}
+  .row a.l:hover{color:var(--teal-d)}
+  .maps{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  .maps a{font-weight:700;font-size:.92rem;padding:.6rem 1.1rem;border-radius:999px;background:var(--teal-l);color:var(--teal-d)}
+  .cta{background:var(--grape);color:#fff;border-radius:30px;padding:2.4rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .cta h2{color:#fff}
+  .cta p{color:rgba(255,255,255,.9);margin-bottom:1.6rem;max-width:420px}
+  .cta .btn-wa{background:var(--sun);color:var(--ink);box-shadow:0 8px 0 #d39f12;align-self:flex-start}
+  .cta::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);right:-60px;bottom:-70px}
+
+  footer{background:var(--teal-d);color:rgba(255,255,255,.85);padding:2.2rem 0;font-size:.9rem}
+  .f-in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+
+  .wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:60;transition:transform .2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:32px;height:32px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .menu{position:fixed;top:74px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:.5rem 5%;box-shadow:0 10px 20px rgba(0,0,0,.08);display:none}
+    .menu.open{display:flex}
+    .menu a{padding:.9rem 0;border-bottom:1px solid #eef6f6}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero-grid,.sobre-grid,.contacto-grid{grid-template-columns:1fr}
+    .hero{padding-top:110px}
+    .hero-pic{order:-1;width:min(340px,86%)}
+    .serv-grid,.steps{grid-template-columns:1fr 1fr}
+    .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .sobre-pic{max-width:420px}
+  }
+  @media (max-width:560px){
+    section{padding:70px 0}
+    .serv-grid,.steps,.pills{grid-template-columns:1fr}
+    .steps{gap:2.4rem}
+    .gal .wide{grid-column:span 2}
+    .sobre-pic .sticker{right:8px}
+    .badge{left:0}
+    .box,.cta{padding:1.6rem}
+    .brand b{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="brand">
+      <img src="img/logo.jpg" alt="Logo Dra. Sianneth Chaves">
+      <span><b>Dra. Sianneth Chaves</b><small>Clínica Dental Infantil</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#sobre">La doctora</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#visita">Primera cita</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#" class="btn btn-wa" data-wa>Agendar cita</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="tag">Odontopediatría · Pérez Zeledón</span>
+      <h1>Pequeñas <em>sonrisas</em>, grandes <span>cuidados</span></h1>
+      <p class="lead">Atención odontológica para niños y adolescentes, en un espacio lleno de color donde ir al dentista se vuelve una experiencia tranquila y divertida.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-wa" data-wa>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>
+          Agendá su cita
+        </a>
+        <a href="#servicios" class="btn btn-soft">Ver servicios</a>
+      </div>
+      <div class="chips">
+        <span><i style="background:var(--grape)"></i>Odontopediatra</span>
+        <span><i style="background:var(--coral)"></i>Ortopedista maxilar</span>
+        <span><i style="background:var(--sun)"></i>Niños y adolescentes</span>
+      </div>
+    </div>
+    <div class="hero-pic reveal">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="frame"><img src="img/p08.jpg" alt="Dra. Sianneth Chaves en la clínica"></div>
+      <div class="badge"><img src="img/logo.jpg" alt=""><span>Dra. Sianneth Chaves<small>¡Te esperamos!</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="sobre-pic reveal">
+      <img src="img/p01.jpg" alt="Dra. Sianneth Chaves" style="object-position:50% 15%;aspect-ratio:1/1">
+      <div class="sticker">¡Hola,<br>mucho gusto!</div>
+    </div>
+    <div class="reveal">
+      <span class="tag">Conocé a la doctora</span>
+      <h2>Una clínica pensada solo para los más pequeños</h2>
+      <p>La Dra. Sianneth Chaves es odontopediatra y ortopedista maxilar. Su trabajo se centra en la salud dental de niños y adolescentes, con paciencia, cariño y explicaciones a la medida de cada edad.</p>
+      <p>La salud dental de tus hijos merece atención profesional, confianza y cuidado en cada sonrisa. Por eso la clínica está diseñada para que se sientan como en casa: colores, juegos y un equipo que los recibe con una sonrisa.</p>
+      <div class="pills">
+        <div class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.2 0-4 1.8-4 4.4 0 2.3.9 3.6 1.5 5.6.6 2.2.8 8 2.9 8 1.6 0 1.6-4.6 2.6-6 .5-.7 1.5-.7 2 0 1 1.4 1 6 2.6 6 2.1 0 2.3-5.8 2.9-8 .6-2 1.5-3.3 1.5-5.6C21 4.8 19.2 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg>
+          <div><b>Odontopediatría</b><span>Especialista en dientes de niños</span></div>
+        </div>
+        <div class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c2.5 2 5.2 3 8 3s5.5-1 8-3"/><path d="M4 15c2.5-2 5.2-3 8-3s5.5 1 8 3"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="16" cy="11" r="1"/></svg>
+          <div><b>Ortopedia maxilar</b><span>Guía del crecimiento de la boca</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <div class="wrap">
+    <div class="serv-head reveal">
+      <span class="tag">Servicios</span>
+      <h2>Cuidamos cada etapa de su sonrisa</h2>
+      <p class="lead">Desde el primer dientito hasta la adolescencia.</p>
+    </div>
+    <div class="serv-grid">
+      <article class="card c1 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.2 0-4 1.8-4 4.4 0 2.3.9 3.6 1.5 5.6.6 2.2.8 8 2.9 8 1.6 0 1.6-4.6 2.6-6 .5-.7 1.5-.7 2 0 1 1.4 1 6 2.6 6 2.1 0 2.3-5.8 2.9-8 .6-2 1.5-3.3 1.5-5.6C21 4.8 19.2 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></div>
+        <h3>Consulta y valoración</h3>
+        <p>Revisión completa de dientes y encías, con un plan claro para la familia.</p>
+      </article>
+      <article class="card c2 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div>
+        <h3>Limpieza y prevención</h3>
+        <p>Limpiezas, flúor y sellantes para proteger los dientes de las caries.</p>
+      </article>
+      <article class="card c3 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></div>
+        <h3>Tratamientos sin miedo</h3>
+        <p>Restauraciones y tratamientos con paciencia y un trato amable.</p>
+      </article>
+      <article class="card c4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c2.5 2 5.2 3 8 3s5.5-1 8-3"/><path d="M4 15c2.5-2 5.2-3 8-3s5.5 1 8 3"/></svg></div>
+        <h3>Ortopedia maxilar</h3>
+        <p>Corrección temprana del crecimiento de los maxilares y la mordida.</p>
+      </article>
+      <article class="card c5 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>
+        <h3>Atención a adolescentes</h3>
+        <p>Seguimiento de su salud bucal en una etapa de muchos cambios.</p>
+      </article>
+      <article class="card c6 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8-5 8 5v11"/><path d="M9 19v-6h6v6"/></svg></div>
+        <h3>Consejos para papás</h3>
+        <p>Guía sobre cepillado, alimentación y hábitos para sonrisas sanas.</p>
+      </article>
+    </div>
+    <p class="note">Lista de servicios de ejemplo; se ajusta con la clínica.</p>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <div class="wrap">
+    <div class="visita-head reveal">
+      <span class="tag">Primera cita</span>
+      <h2>Así de fácil es venir</h2>
+      <p class="lead">Una primera visita tranquila para que su hijo o hija conozca la clínica sin miedo.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Escribinos</h3><p>Mandanos un WhatsApp al 6225-8131 y buscamos el mejor horario.</p></div>
+      <div class="step reveal"><h3>Conocé la clínica</h3><p>Los recibimos en un espacio lleno de color, juegos y mucha paciencia.</p></div>
+      <div class="step reveal"><h3>Sonrisa sana</h3><p>Valoramos, explicamos todo a la familia y armamos un plan a su medida.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="gal-head reveal">
+      <div><span class="tag">Galería</span><h2>Nuestra clínica</h2></div>
+      <a href="https://www.instagram.com/clinicadental_drasianneth/" target="_blank" rel="noopener" class="btn btn-soft">Ver más en Instagram</a>
+    </div>
+    <div class="gal">
+      <figure class="tall reveal"><img src="img/p02.jpg" alt="Sala de espera de la clínica" loading="lazy"></figure>
+      <figure class="wide reveal"><img src="img/p06.jpg" alt="Equipo de la clínica" loading="lazy" style="object-position:50% 35%"></figure>
+      <figure class="tall reveal"><img src="img/p10.jpg" alt="Paciente feliz con globos" loading="lazy"></figure>
+      <figure class="reveal"><img src="img/p12.jpg" alt="La doctora con un paciente" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="reveal"><img src="img/p04.jpg" alt="La clínica decorada" loading="lazy"></figure>
+      <figure class="wide reveal"><img src="img/p11.jpg" alt="Atención en el consultorio" loading="lazy" style="object-position:50% 48%"></figure>
+      <figure class="wide reveal"><img src="img/p05.jpg" alt="Equipo de la clínica" loading="lazy" style="object-position:50% 40%"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap contacto-grid">
+    <div class="box reveal">
+      <span class="tag">Contacto</span>
+      <h2>¡Vení a conocernos!</h2>
+      <div class="row">
+        <div class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><b>Ubicación</b><span>Costado norte de Gasolinera Fersol, Pérez Zeledón</span></div>
+      </div>
+      <div class="row">
+        <div class="ic" style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+        <div><b>WhatsApp</b><a class="l" href="#" data-wa>6225-8131</a></div>
+      </div>
+      <div class="row">
+        <div class="ic" style="background:var(--sun)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>Horario</b><span>Citas por WhatsApp</span></div>
+      </div>
+      <div class="row">
+        <div class="ic" style="background:var(--grape)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+        <div><b>Instagram</b><a class="l" href="https://www.instagram.com/clinicadental_drasianneth/" target="_blank" rel="noopener">@clinicadental_drasianneth</a></div>
+      </div>
+      <div class="maps">
+        <a href="https://www.google.com/maps/search/?api=1&query=Gasolinera%20Fersol%20P%C3%A9rez%20Zeled%C3%B3n%20Costa%20Rica" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a href="https://waze.com/ul?q=Gasolinera%20Fersol%20P%C3%A9rez%20Zeled%C3%B3n&navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+      </div>
+    </div>
+    <div class="cta reveal">
+      <h2>Agendá la cita de su peque</h2>
+      <p>Escribinos por WhatsApp y te ayudamos a encontrar el mejor día y hora. ¡Respondemos con gusto!</p>
+      <a href="#" class="btn btn-wa" data-wa>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-in">
+    <span>© <span id="yr"></span> Clínica Dental Infantil Dra. Sianneth Chaves · Pérez Zeledón</span>
+    <span>Sitio demo · Propuesta de diseño</span>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-wa aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg>
+</a>
+
+<script>
+  const WHATSAPP = '50662258131';
+  const DEFAULT_MSG = 'Hola, quisiera agendar una cita para mi hijo/a en la Clínica Dental Infantil.';
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg || DEFAULT_MSG)}`;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
