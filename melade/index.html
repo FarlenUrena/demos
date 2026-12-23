@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>MELADE.co · Activewear para mujeres · Bloom Collection</title>
-<meta name="description" content="MELADE.co: ropa deportiva para mujeres en Costa Rica. Bloom Collection. Made to move, designed to bloom.">
+<title>MELADE.co &#8211; Made to move. Designed to bloom.</title>
+<meta name="description" content="MELADE.co: ropa deportiva para mujeres en Costa Rica. Made to move, designed to bloom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -174,14 +174,13 @@ section{padding:clamp(80px,12vw,140px) 0}
 @media (max-width:760px){.values{grid-template-columns:1fr}}
 
 /* ---------- Lookbook (crossfade gallery) ---------- */
-.look{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(170px,19vw,250px);gap:12px}
+.look{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
 .look figure{position:relative;overflow:hidden;border-radius:4px;cursor:zoom-in;background:var(--sand)}
 .look figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s}
 .look figure:hover img{transform:scale(1.07)}
 .look .t{grid-row:span 2}
 .look .w{grid-column:span 2}
-@media (max-width:760px){.look{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,44vw,220px)}}
-.look figure img{object-position:center 30%}
+@media (max-width:760px){.look{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
 .lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(23,19,16,.4);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .lb.open{opacity:1;visibility:visible}
 .lb img{max-width:90vw;max-height:84vh;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.4);transition:opacity .45s,filter .45s}
@@ -216,26 +215,6 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
 .item img{width:64px;height:84px;object-fit:cover;border-radius:3px}
 .item small{color:var(--muted)}
 .item button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:.8rem;text-decoration:underline}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pay .opt-label{grid-column:1/-1;margin:0}
-.pay button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.35);cursor:pointer;font:inherit;font-size:.9rem;color:var(--cocoa);text-align:left;transition:all .35s var(--ease)}
-.pay button svg{width:22px;height:22px}
-.pay button small{font-size:.7rem;color:var(--muted)}
-.pay button.on{border-color:var(--cocoa);background:#fff;box-shadow:0 0 0 1px var(--cocoa)}
-.checkout{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px;visibility:hidden}
-.checkout.open{visibility:visible}
-.checkout.open .ov-bg{opacity:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.co-box{position:relative;width:min(420px,100%);max-height:92vh;overflow:auto;background:var(--ivory);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 40px 90px rgba(23,19,16,.35);opacity:0;transform:translateY(20px) scale(.97);filter:blur(8px);transition:all .5s var(--ease)}
-.checkout.open .co-box{opacity:1;transform:none;filter:none}
-.co-box h3{font-size:1.9rem}
-.co-card{aspect-ratio:1.586;border-radius:14px;padding:20px;color:var(--ivory);background:linear-gradient(135deg,var(--cocoa) 0%,var(--cocoa2) 55%,#8a5f4a 100%);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(59,37,25,.35);position:relative;overflow:hidden}
-.co-card::after{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(236,211,205,.35),transparent 45%);animation:shine 6s linear infinite}
-@keyframes shine{to{transform:rotate(360deg)}}
-.co-card b{font-family:var(--serif);font-weight:400;font-size:1.3rem;letter-spacing:.3em}
-.co-card .num{font-size:1.05rem;letter-spacing:.18em;opacity:.85}
-.co-card .chip{width:38px;height:28px;border-radius:6px;background:linear-gradient(135deg,#e8cfa0,#b8925a)}
-.co-sum{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
-.co-demo{font-size:.8rem;color:var(--muted);background:var(--sand);border-radius:10px;padding:12px 14px}
 .total{display:flex;justify-content:space-between;font-size:1.1rem;border-top:1px solid var(--cocoa);padding-top:14px}
 .empty{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:28px;z-index:99;transform:translate(-50%,30px);opacity:0;background:rgba(23,19,16,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ivory);padding:12px 22px;border-radius:99px;font-size:.85rem;transition:all .5s var(--ease)}
@@ -246,17 +225,146 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
 .fab:hover{transform:scale(1.08)}
 .fab svg{width:28px;height:28px}
 
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;filter:none;transform:none}}
+
+/* ---------- WordPress / WooCommerce ---------- */
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+body.inner header{background:rgba(245,240,233,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+body.inner .brand,body.inner .links a{color:var(--cocoa)}
+body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(255,255,255,.4)}
+.page-main{padding:clamp(110px,14vw,150px) 0 clamp(70px,10vw,110px);min-height:70vh}
+.page-main h1.page-title{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:28px}
+.page-main .entry{font-size:1rem}
+.page-main .entry>p{margin-bottom:1em;max-width:720px}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;line-height:1;text-decoration:none!important;color:var(--cocoa)!important}
+.item .rm{border:0;background:none;cursor:pointer;color:var(--muted);font-size:.8rem;text-decoration:underline}
+.bag-note{font-size:.8rem;color:var(--muted)}
+.sheet .btn{width:100%}
+.sheet.loading .items{opacity:.5;pointer-events:none}
+/* Botones de WooCommerce con la marca */
+.wc-block-components-button:not(.is-link),.wp-element-button,.woocommerce a.button,.woocommerce button.button{background:var(--cocoa)!important;color:var(--ivory)!important;border-radius:999px!important;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem!important;font-family:var(--sans)!important}
+.wc-block-components-button:not(.is-link):hover{background:var(--ink)!important}
+.wc-block-checkout,.wc-block-cart{font-family:var(--sans)}
+.wc-block-components-title,.wc-block-components-checkout-step__title{font-family:var(--serif)!important;font-weight:400!important}
+.wc-block-components-product-name{font-family:var(--serif);font-size:1.25rem}
+/* Menú en celular */
+.menu-btn{display:none}
+@media (max-width:820px){.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;transition:all .4s}
+  header.scrolled .menu-btn,body.inner .menu-btn{color:var(--cocoa);border-color:var(--line);background:rgba(255,255,255,.4)}}
+.menu-btn svg{width:20px;height:20px}
+.mnav{position:fixed;inset:0;z-index:96;visibility:hidden}
+.mnav.open{visibility:visible}
+.mnav.open .ov-bg{opacity:1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mnav .msheet{position:absolute;top:0;left:0;right:0;background:var(--ivory);padding:22px 6vw 30px;border-radius:0 0 22px 22px;transform:translateY(-100%);transition:transform .55s var(--ease)}
+.mnav.open .msheet{transform:none}
+.msheet .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.msheet .mtop .brand{color:var(--cocoa)}
+.msheet nav a{display:block;font-family:var(--serif);font-size:2rem;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--cocoa)}
+.msheet .btn{margin-top:22px;width:100%}
+
+/* ---------- Próximo lanzamiento ---------- */
+.launch{background:linear-gradient(180deg,var(--sand),var(--ivory));padding:clamp(70px,10vw,120px) 0}
+.launch-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.teaser{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--cocoa);box-shadow:0 30px 70px rgba(59,37,25,.22)}
+.teaser img{width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.1);transform:scale(1.15);transition:filter 1.2s var(--ease),transform 1.2s var(--ease)}
+.teaser:hover img{filter:blur(11px) saturate(1.15);transform:scale(1.1)}
+.launch.is-open .teaser img{filter:none;transform:none}
+.peek{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,3.6vw,2.6rem);color:#fff;white-space:nowrap;padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.launch-info h2 em{font-style:italic;color:var(--cocoa2)}
+.launch-info>p{color:var(--muted);margin:16px 0 26px;max-width:470px}
+.cd{display:flex;gap:clamp(8px,1.6vw,14px);margin-bottom:28px}
+.cd div{flex:1;max-width:104px;text-align:center;padding:16px 6px 12px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1;color:var(--cocoa);font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tick .5s var(--ease)}
+@keyframes tick{from{opacity:.2;filter:blur(6px);transform:translateY(-6px)}to{opacity:1;filter:none;transform:none}}
+.cd span{display:block;margin-top:6px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.notify{display:flex;gap:8px;max-width:470px}
+.notify input{flex:1;min-width:0;padding:14px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--ink)}
+.notify input:focus{outline:2px solid var(--cocoa2);outline-offset:1px}
+.notify .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.notify-msg{font-size:.8rem;color:var(--muted);margin-top:10px}
+.notify-msg.ok{color:#2e6b3f}.notify-msg.err{color:#a03b2b}
+.launch-go{display:none}
+.launch.is-open .cd,.launch.is-open .notify,.launch.is-open .notify-msg{display:none}
+.launch.is-open .launch-go{display:inline-flex}
+.tag.soon{background:rgba(59,37,25,.72);color:var(--ivory)}
+@media (max-width:820px){.launch-grid{grid-template-columns:1fr}.teaser{aspect-ratio:16/11}}
+@media (max-width:420px){.notify{flex-direction:column}.notify .btn{width:100%}}
+
+/* ---------- Lookbook para comprar ---------- */
+.spot{position:absolute;z-index:2;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.spot::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--cocoa)}
+.spot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.spot:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.spot-tip{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 22px));white-space:nowrap;padding:8px 14px;border-radius:999px;background:rgba(245,240,233,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--cocoa);font-size:.78rem;box-shadow:0 8px 20px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .3s,transform .3s var(--ease)}
+.spot-tip b{font-family:var(--serif);font-weight:500;font-size:1rem;margin-right:6px}
+.spot-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 28px))}
+
+/* ---------- Envío gratis en la bolsa ---------- */
+.ship{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.ship p{font-size:.86rem;color:var(--cocoa2);margin-bottom:9px}
+.ship p b{font-weight:500}
+.ship-track{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.ship-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blush),var(--cocoa2));transition:width .8s var(--ease)}
+.ship.done .ship-track i{background:linear-gradient(90deg,#c9a98f,#2e6b3f)}
+@media (prefers-reduced-motion:reduce){.spot::after{animation:none}.cd b.tick{animation:none}}
+
+/* ---------- Ajustes de portada ---------- */
+/* Barra de WordPress (solo con sesión iniciada): la barra del sitio va debajo */
+.admin-bar header{top:32px}
+@media (max-width:782px){.admin-bar header{top:46px}}
+/* El zoom lento sale desde arriba para no cortar cabezas; la foto se encuadra por arriba */
 .slide img{object-position:center 12%;transform-origin:50% 8%}
 @media (min-width:900px){.slide img{object-position:center 12%}}
+/* En celular el texto va sobre la foto: degradado más fuerte para que se lea con fotos claras */
 @media (max-width:899px){.hero::after{background:linear-gradient(180deg,rgba(23,19,16,.45) 0%,rgba(23,19,16,.28) 22%,rgba(40,26,18,.62) 48%,rgba(59,37,25,.9) 78%,rgba(59,37,25,.95) 100%)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;filter:none;transform:none}}
+
+/* ---------- Pestañas de colecciones ---------- */
+.ctabs{position:relative;display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ctabs button{position:relative;border:0;background:none;padding:4px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--muted);transition:color .4s var(--ease)}
+.ctabs button:hover,.ctabs button.on{color:var(--cocoa)}
+.ctabs small{position:relative;top:-.9em;margin-left:6px;font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--blush);color:var(--cocoa)}
+.ctabs-line{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:var(--cocoa);transition:transform .55s var(--ease),width .55s var(--ease)}
+#colHead.swap>div,#colHead.swap>p{animation:colswap .6s var(--ease)}
+@keyframes colswap{from{opacity:0;filter:blur(10px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+.grid-empty{grid-column:1/-1;padding:30px 0}
+@media (prefers-reduced-motion:reduce){.ctabs-line{transition:none}#colHead.swap>div,#colHead.swap>p{animation:none}}
+@media (max-width:640px){
+  .ctabs{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:-4vw;padding-inline:4vw}
+  .ctabs::-webkit-scrollbar{display:none}
+  .ctabs button{flex:0 0 auto;font-size:1.35rem;white-space:nowrap}
+}
+
+/* Lookbook: 2 fotos altas a los lados y 4 cuadradas al centro (se llena exacto, sin huecos) */
+.look{grid-auto-rows:clamp(170px,19vw,250px)}
+.look .w{grid-column:auto}
+.look figure img{object-position:center 30%}
+@media (max-width:760px){.look{grid-auto-rows:clamp(150px,44vw,220px)}}
+
+/* ---------- Solo en el demo: finalizar compra de muestra ---------- */
+.co{position:fixed;inset:0;z-index:98;display:grid;place-items:center;padding:20px;visibility:hidden}
+.co.open{visibility:visible}
+.co.open .ov-bg{opacity:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.co-box{position:relative;width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--ivory);border-radius:16px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 40px 90px rgba(23,19,16,.35);opacity:0;transform:translateY(20px) scale(.97);filter:blur(8px);transition:all .5s var(--ease)}
+.co.open .co-box{opacity:1;transform:none;filter:none}
+.co-box h3{font-size:1.9rem}
+.co-box .close{position:absolute;top:12px;right:12px}
+.co-items{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.co-row{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.co-opts{display:flex;flex-direction:column;gap:8px}
+.co-opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.4);cursor:pointer;font-size:.9rem}
+.co-opt b{font-weight:500;color:var(--cocoa2)}
+.co-pay{font-size:.9rem;color:var(--cocoa2)}
+.co-demo{font-size:.78rem;color:var(--muted);background:var(--sand);border-radius:10px;padding:12px 14px}
+
 </style>
 </head>
-<body>
-
+<body class="home">
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="melade.co inicio">MELADE<span class="tld">.co</span></a>
+    <a class="brand" href="#inicio" aria-label="MELADE.co inicio">MELADE<span class="tld">.co</span></a>
     <ul class="links">
       <li><a href="#coleccion">Colección</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
@@ -264,63 +372,135 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="nav-right">
-      <button class="bag-btn" id="bagBtn" aria-label="Ver bolsa">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+      <button class="bag-btn" id="bagBtn" type="button" aria-label="Ver bolsa" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
         <span class="lbl">Bolsa</span><span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
     </div>
   </div>
 </header>
-
 <section class="hero" id="inicio" style="padding:0">
-  <div class="slide on"><img src="img/c04.jpg" alt="Conjuntos Noir y Élan de MELADE"></div>
-  <div class="slide"><img src="img/c21.jpg" alt="Conjunto Élan marfil"></div>
-  <div class="slide"><img src="img/c17.jpg" alt="Conjunto Aura color arena"></div>
-  <div class="slide"><img src="img/c10.jpg" alt="Conjunto Noir negro"></div>
-  <div class="wrap hero-inner">
+      <div class="slide on"><img src="img/c04.jpg" alt="Conjuntos Noir y Élan de MELADE"></div>
+      <div class="slide"><img src="img/c21.jpg" alt="Conjunto Élan marfil"></div>
+      <div class="slide"><img src="img/c17.jpg" alt="Conjunto Aura color arena"></div>
+      <div class="slide"><img src="img/c10.jpg" alt="Conjunto Noir negro"></div>
+    <div class="wrap hero-inner">
     <span class="eyebrow">Activewear · Costa Rica · Bloom Collection</span>
     <h1>Made to move.<br><em>Designed to bloom.</em></h1>
     <p class="lead">Ropa deportiva para mujeres que conocen su fuerza. Piezas cómodas, femeninas y hechas para cada versión de vos.</p>
     <div class="hero-cta">
       <a class="btn btn-light" href="#coleccion">Ver la colección</a>
-      <a class="btn btn-ghost" href="https://ig.me/m/melade.co" target="_blank" rel="noopener">Pedir por Instagram</a>
-    </div>
+      <a class="btn btn-ghost" href="https://ig.me/m/melade.co" target="_blank" rel="noopener">Escribir por Instagram</a>    </div>
   </div>
   <div class="dots" id="dots"></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>Movimiento, fuerza y feminidad</span><span>·</span><span>Made for every version of you</span><span>·</span><span>Glow in motion</span><span>·</span><span>Bloom Collection</span><span>·</span>
-  <span>Movimiento, fuerza y feminidad</span><span>·</span><span>Made for every version of you</span><span>·</span><span>Glow in motion</span><span>·</span><span>Bloom Collection</span><span>·</span>
-</div></div>
+  <span>Movimiento, fuerza y feminidad</span><span>·</span><span>Made for every version of you</span><span>·</span><span>Glow in motion</span><span>·</span><span>Bloom Collection</span><span>·</span><span>Movimiento, fuerza y feminidad</span><span>·</span><span>Made for every version of you</span><span>·</span><span>Glow in motion</span><span>·</span><span>Bloom Collection</span><span>·</span></div></div>
+
+<section class="launch" id="lanzamiento" data-ts="1800039600000">
+  <div class="wrap launch-grid">
+    <div class="teaser rv">
+      <img src="img/p09.jpg" alt="Adelanto de la colección Summer Bloom" loading="lazy">
+      <span class="peek">Próximamente</span>
+    </div>
+    <div class="launch-info rv">
+      <span class="eyebrow">Próximo lanzamiento · 15 de Enero, 7:00 pm</span>
+      <h2>Summer Bloom<em> collection</em></h2>
+      <p>Colores nuevos, telas más frescas y los cortes que nos pidieron. Dejanos tu correo o WhatsApp y te avisamos primero.</p>
+      <div class="cd" id="cd" role="timer" aria-label="Tiempo para el lanzamiento">
+        <div><b data-u="d">00</b><span>días</span></div>
+        <div><b data-u="h">00</b><span>horas</span></div>
+        <div><b data-u="m">00</b><span>min</span></div>
+        <div><b data-u="s">00</b><span>seg</span></div>
+      </div>
+      <form class="notify" id="notify" novalidate>
+        <label class="screen-reader-text" for="notifyIn">Correo o WhatsApp</label>
+        <input id="notifyIn" name="contacto" type="text" inputmode="email" autocomplete="email" placeholder="Tu correo o WhatsApp" required>
+        <input type="text" name="web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <button class="btn btn-dark" type="submit">Avisame</button>
+      </form>
+      <p class="notify-msg" id="notifyMsg" role="status" aria-live="polite">Solo te escribimos para avisarte del lanzamiento.</p>
+      <a class="btn btn-dark launch-go" href="#coleccion" data-c="summer-bloom">Ver la colección</a>
+    </div>
+  </div>
+</section>
 
 <section id="coleccion">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="eyebrow">The Bloom Collection</span><h2>Diseños que se <em>mueven</em> con vos</h2></div>
-      <p>Conjuntos de chaqueta, top y pantalón acampanado. Tallas S y M. Tocá una pieza para verla de cerca y agregarla a tu bolsa.</p>
+        <div class="sec-head rv" id="colHead">
+      <div><span class="eyebrow" id="colEyebrow">The Bloom Collection</span><h2 id="colTitle">Diseños que se <em>mueven</em> con vos</h2></div>
+      <p id="colDesc">Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa.</p>
     </div>
     <div class="filters rv" id="filters">
-      <button class="on" data-f="all">Todo</button>
-      <button data-f="claro">Tonos claros</button>
-      <button data-f="oscuro">Tonos oscuros</button>
+      <button class="on" type="button" data-f="all">Todo</button>
+      <button type="button" data-f="claro">Tonos claros</button>
+      <button type="button" data-f="oscuro">Tonos oscuros</button>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">
+              <article class="card rv" data-i="0" data-cols="bloom" data-tone="claro" id="p-petal" tabindex="0">
+          <div class="ph">
+            <span class="tag">Favorito</span>            <img class="main" src="img/petal-conjunto.jpg" alt="Conjunto Petal" loading="lazy">
+            <img class="alt" src="img/c01.jpg" alt="" loading="lazy">
+            <span class="quick">Ver de cerca</span>
+          </div>
+          <div class="meta"><h3>Conjunto Petal</h3><span class="price">₡39.990</span></div>
+          <div class="sw"><i style="background:#ecc5c6" title="Rosa"></i><i style="background:#141212" title="Negro"></i><i style="background:#4a2c20" title="Café"></i></div>
+        </article>
+              <article class="card rv" data-i="1" data-cols="bloom" data-tone="oscuro" id="p-noir" tabindex="0">
+          <div class="ph">
+            <span class="tag">Esencial</span>            <img class="main" src="img/c10.jpg" alt="Conjunto Noir" loading="lazy">
+            <img class="alt" src="img/c12.jpg" alt="" loading="lazy">
+            <span class="quick">Ver de cerca</span>
+          </div>
+          <div class="meta"><h3>Conjunto Noir</h3><span class="price">₡25.990</span></div>
+          <div class="sw"><i style="background:#141212" title="Negro"></i><i style="background:#4a2c20" title="Café"></i></div>
+        </article>
+              <article class="card rv" data-i="2" data-cols="bloom" data-tone="claro" id="p-aura" tabindex="0">
+          <div class="ph">
+                        <img class="main" src="img/c17.jpg" alt="Conjunto Aura" loading="lazy">
+            <img class="alt" src="img/c14.jpg" alt="" loading="lazy">
+            <span class="quick">Ver de cerca</span>
+          </div>
+          <div class="meta"><h3>Conjunto Aura</h3><span class="price">₡35.990</span></div>
+          <div class="sw"></div>
+        </article>
+              <article class="card rv" data-i="3" data-cols="bloom" data-tone="claro" id="p-luna" tabindex="0">
+          <div class="ph">
+                        <img class="main" src="img/c20.jpg" alt="Conjunto Luna" loading="lazy">
+            <img class="alt" src="img/c19.jpg" alt="" loading="lazy">
+            <span class="quick">Ver de cerca</span>
+          </div>
+          <div class="meta"><h3>Conjunto Luna</h3><span class="price">₡34.990</span></div>
+          <div class="sw"></div>
+        </article>
+              <article class="card rv" data-i="4" data-cols="bloom" data-tone="claro" id="p-elan" tabindex="0">
+          <div class="ph">
+            <span class="tag">Nuevo</span>            <img class="main" src="img/c21.jpg" alt="Conjunto Élan" loading="lazy">
+            <img class="alt" src="img/c22.jpg" alt="" loading="lazy">
+            <span class="quick">Ver de cerca</span>
+          </div>
+          <div class="meta"><h3>Conjunto Élan</h3><span class="price">₡35.990</span></div>
+          <div class="sw"></div>
+        </article>
+            <p class="empty grid-empty" id="gridEmpty" hidden>No hay piezas con ese filtro en esta colección.</p>
+    </div>
   </div>
 </section>
 
 <section class="story" id="nosotros">
   <div class="wrap">
     <div class="stack rv">
-      <img src="img/p11.jpg" alt="Dos conjuntos MELADE, negro y marfil">
-      <img src="img/p05.jpg" alt="Detalle del pantalón MELADE">
-    </div>
+      <img src="img/p11.jpg" alt="Dos conjuntos MELADE, negro y marfil" loading="lazy"><img src="img/p05.jpg" alt="Detalle del pantalón MELADE" loading="lazy">    </div>
     <div class="rv">
       <span class="eyebrow">Nuestra historia</span>
       <h2>Nació mientras ella también <em>florecía</em></h2>
-      <p>MELADE nació durante una de las etapas más especiales de la vida de su fundadora: su segundo embarazo. Mientras crecía una nueva vida, también crecía un sueño que iba más allá de crear ropa.</p>
-      <p>Algo que representara la esencia de ser mujer: transformarnos, reinventarnos y encontrar belleza en cada etapa. Piezas que nos hagan sentir cómodas, seguras y auténticas.</p>
-      <div class="sign">Made for every version of you.</div>
+            <p>MELADE nació durante una de las etapas más especiales de la vida de su fundadora: su segundo embarazo. Mientras crecía una nueva vida, también crecía un sueño que iba más allá de crear ropa.</p>
+            <p>Algo que representara la esencia de ser mujer: transformarnos, reinventarnos y encontrar belleza en cada etapa. Piezas que nos hagan sentir cómodas, seguras y auténticas.</p>
+            <div class="sign">Made for every version of you.</div>
     </div>
   </div>
 </section>
@@ -331,7 +511,7 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
       <div><h3>Movimiento</h3><p>Telas suaves con elasticidad para entrenar, caminar o andar por la ciudad sin pensarlo dos veces.</p></div>
       <div><h3>Fuerza</h3><p>Siluetas que acompañan tu cuerpo y te hacen sentir segura, en el gimnasio y fuera de él.</p></div>
       <div><h3>Feminidad</h3><p>Colores tierra, marfil y rosa, cortes acampanados y detalles pensados con amor.</p></div>
-    </div>
+          </div>
   </div>
 </section>
 
@@ -339,32 +519,32 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">Lookbook</span><h2>Glow in <em>motion</em></h2></div>
-      <p>Así se ven las piezas en la calle, en el café y en el estudio.</p>
+      <p>Así se ven las piezas en la calle, en el café y en el estudio. Tocá los puntos para ver cada conjunto.</p>
     </div>
     <div class="look rv" id="look">
-      <figure class="t"><img src="img/p03.jpg" alt="Look MELADE en escaleras" loading="lazy"></figure>
-      <figure><img src="img/p07.jpg" alt="Top MELADE con café" loading="lazy"></figure>
-      <figure><img src="img/p01.jpg" alt="Conjunto negro MELADE en estudio" loading="lazy"></figure>
-      <figure class="t"><img src="img/p04.jpg" alt="Look MELADE con bolso café" loading="lazy"></figure>
-      <figure><img src="img/p08.jpg" alt="Conjunto MELADE en sillón" loading="lazy"></figure>
-      <figure><img src="img/p10.jpg" alt="Conjunto Noir en movimiento" loading="lazy"></figure>
-    </div>
+              <figure class="t"><img src="img/p03.jpg" alt="Look MELADE en escaleras" loading="lazy">          <button class="spot" type="button" data-slug="luna" style="left:45%;top:62%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+              <figure><img src="img/p07.jpg" alt="Top MELADE con café" loading="lazy">          <button class="spot" type="button" data-slug="luna" style="left:62%;top:52%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+              <figure><img src="img/p01.jpg" alt="Conjunto negro MELADE en estudio" loading="lazy">          <button class="spot" type="button" data-slug="noir" style="left:60%;top:52%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+              <figure class="t"><img src="img/p04.jpg" alt="Look MELADE con bolso café" loading="lazy">          <button class="spot" type="button" data-slug="aura" style="left:50%;top:62%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+              <figure><img src="img/p08.jpg" alt="Conjunto MELADE en sillón" loading="lazy">          <button class="spot" type="button" data-slug="luna" style="left:45%;top:62%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+              <figure><img src="img/p10.jpg" alt="Conjunto Noir en movimiento" loading="lazy">          <button class="spot" type="button" data-slug="noir" style="left:55%;top:50%"><span class="screen-reader-text">Ver el conjunto</span></button>        </figure>
+          </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap infos rv">
-    <div><h3>Envíos</h3><p>Pedidos por mensaje directo. Envío a todo Costa Rica (por confirmar costos y tiempos).</p></div>
-    <div><h3>Tallas</h3><p>Los conjuntos de la Bloom Collection vienen en tallas S y M. Escribinos si tenés dudas con tu talla.</p></div>
-    <div><h3>Pagos</h3><p>Se coordina al confirmar el pedido (por ejemplo, SINPE Móvil o transferencia).</p></div>
-  </div>
+    <div><h3>Envíos</h3><p>Enviamos a todo Costa Rica. El costo se calcula al finalizar la compra.</p></div>
+    <div><h3>Tallas</h3><p>Nuestros conjuntos vienen en tallas S y M. Escribinos si tenés dudas con tu talla.</p></div>
+    <div><h3>Pagos</h3><p>SINPE Móvil o transferencia. Al finalizar la compra te mostramos los datos para pagar.</p></div>
+      </div>
 </section>
 
 <section class="contact" id="contacto">
   <div class="wrap rv">
     <span class="eyebrow">Hablemos</span>
     <h2>Tu próximo conjunto <em>te espera</em></h2>
-    <p>Escribinos por Instagram para pedidos, tallas y disponibilidad. Con gusto te ayudamos a elegir.</p>
+    <p>Escribinos por Instagram para tallas, disponibilidad o cualquier duda. Con gusto te ayudamos a elegir.</p>
     <div class="row">
       <a class="btn btn-dark" href="https://ig.me/m/melade.co" target="_blank" rel="noopener">Escribir por Instagram</a>
       <a class="btn" style="border-color:var(--cocoa);color:var(--cocoa)" href="https://www.instagram.com/melade.co/" target="_blank" rel="noopener">@melade.co</a>
@@ -372,312 +552,539 @@ footer b{font-family:var(--serif);font-weight:400;letter-spacing:.4em;color:var(
   </div>
 </section>
 
-<footer>
-  <div class="wrap"><b>MELADE<span class="tld">.co</span></b><span>Activewear · Costa Rica</span><span>Sitio demo · Propuesta de diseño</span></div>
-</footer>
-
 <!-- Detalle de producto -->
 <div class="ov" id="ov" aria-hidden="true">
   <div class="ov-bg" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-    <button class="close" data-close aria-label="Cerrar">×</button>
+    <button class="close" type="button" data-close aria-label="Cerrar">×</button>
     <div class="imgbox" id="imgbox"><img id="dImg" alt=""><div class="lens" id="lens"></div><div class="thumbs" id="thumbs"></div></div>
     <div class="info">
-      <span class="eyebrow">Bloom Collection</span>
+      <span class="eyebrow" id="dCol"></span>
       <h3 id="dTitle"></h3>
       <div class="price" id="dPrice"></div>
       <p id="dDesc"></p>
-      <div id="dColorsWrap"><div class="opt-label">Color</div><div class="colors" id="dColors"></div></div>
-      <div><div class="opt-label">Talla</div><div class="sizes" id="dSizes"><button class="on">S</button><button>M</button></div></div>
-      <button class="btn btn-dark" id="addBtn">Agregar a la bolsa</button>
+      <div id="dColorsWrap"><div class="opt-label">Color <span id="dColorName"></span></div><div class="colors" id="dColors"></div></div>
+      <div id="dSizesWrap"><div class="opt-label">Talla</div><div class="sizes" id="dSizes"></div></div>
+      <button class="btn btn-dark" type="button" id="addBtn">Agregar a la bolsa</button>
       <span class="note">Pasá el cursor (o tocá) la foto para ver la tela de cerca.</span>
     </div>
   </div>
 </div>
 
-<!-- Lightbox -->
-<div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><button class="n" aria-label="Siguiente">›</button></div>
+<!-- Lookbook -->
+<div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" type="button" aria-label="Cerrar">×</button><button class="p" type="button" aria-label="Anterior">‹</button><button class="n" type="button" aria-label="Siguiente">›</button></div>
 
-<!-- Bolsa -->
+<script id="melade-cols" type="application/json">[{"slug":"bloom","name":"Bloom","label":"Bloom Collection","title":"Diseños que se *mueven* con vos","desc":"Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa."}]</script>
+<script id="melade-products" type="application/json">[{"id":39,"slug":"petal","name":"Conjunto Petal","price":39990,"imgs":["img/petal-conjunto.jpg","img/c01.jpg","img/c06.jpg","img/c07.jpg","img/c08.jpg"],"colors":[{"slug":"rosa","name":"Rosa","hex":"#ecc5c6"},{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.","tag":"Favorito","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":49,"slug":"noir","name":"Conjunto Noir","price":25990,"imgs":["img/c10.jpg","img/c12.jpg","img/c11.jpg","img/c05.jpg","img/p10.jpg"],"colors":[{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.","tag":"Esencial","tone":"oscuro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":56,"slug":"aura","name":"Conjunto Aura","price":35990,"imgs":["img/c17.jpg","img/c14.jpg","img/c16.jpg","img/c15.jpg","img/c13.jpg","img/p06.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":61,"slug":"luna","name":"Conjunto Luna","price":34990,"imgs":["img/c20.jpg","img/c19.jpg","img/c18.jpg","img/p02.jpg","img/p09.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"},{"id":66,"slug":"elan","name":"Conjunto Élan","price":35990,"imgs":["img/c21.jpg","img/c22.jpg","img/c23.jpg","img/c25.jpg","img/c26.jpg","img/c24.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.","tag":"Nuevo","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection"}]</script>
+<footer>
+  <div class="wrap"><b>MELADE<span class="tld">.co</span></b><span>Activewear · Costa Rica</span><span>Sitio demo · Propuesta de diseño</span></div>
+</footer>
+
+<!-- Bolsa (carrito de WooCommerce) -->
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="ov-bg" data-dclose></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Tu bolsa">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Tu bolsa</h3><button class="close" style="position:static" data-dclose aria-label="Cerrar">×</button></div>
-    <div class="items" id="items"></div>
-    <div class="total"><span>Total</span><span id="total">₡0</span></div>
-    <div class="pay" id="pay" role="radiogroup" aria-label="Forma de pago">
-      <div class="opt-label">Forma de pago</div>
-      <button class="on" data-m="card" role="radio" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>Tarjeta<small>Visa · Mastercard</small></button>
-      <button data-m="ig" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram<small>Coordinar por mensaje</small></button>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Tu bolsa</h3><button class="close" style="position:static" type="button" data-dclose aria-label="Cerrar">×</button></div>
+    <div class="items" id="items"><p class="empty">Cargando…</p></div>
+    <div class="ship" id="shipBar" hidden>
+      <p id="shipMsg"></p>
+      <div class="ship-track" aria-hidden="true"><i id="shipFill"></i></div>
     </div>
-    <button class="btn btn-dark" id="sendBtn">Pagar con tarjeta</button>
-    <span class="note" id="payNote">Pago seguro en línea. Los datos de tu tarjeta los procesa el banco, nunca pasan por esta página.</span>
+    <div class="total"><span>Total</span><span id="total">₡0</span></div>
+    <span class="bag-note">El envío se calcula al finalizar la compra. Podés pagar por SINPE Móvil o transferencia.</span>
+    <a class="btn btn-dark" id="checkoutBtn" href="#finalizar">Finalizar compra</a>
   </div>
 </div>
 
-<!-- Pago con tarjeta (demo) -->
-<div class="checkout" id="checkout" aria-hidden="true">
-  <div class="ov-bg" data-cclose></div>
-  <div class="co-box" role="dialog" aria-modal="true" aria-label="Pago con tarjeta">
-    <button class="close" data-cclose aria-label="Cerrar">×</button>
-    <span class="eyebrow">Pago seguro</span>
-    <h3>Pagar con tarjeta</h3>
-    <div class="co-card" aria-hidden="true"><div style="display:flex;justify-content:space-between;align-items:center"><span class="chip"></span><span style="font-size:.75rem;letter-spacing:.2em">VISA · MC</span></div><span class="num">•••• •••• •••• ••••</span><b>MELADE<span class="tld">.co</span></b></div>
-    <div class="co-sum"><span id="coCount"></span><strong id="coTotal"></strong></div>
-    <p class="co-demo">Esto es una muestra. En el sitio final, este botón lleva a la pasarela de pago del banco (por ejemplo Tilopay u ONVO Pay), donde se escribe la tarjeta de forma segura y la tienda recibe el pedido pagado.</p>
-    <button class="btn btn-dark" id="coPay">Continuar al pago seguro</button>
+<!-- Menú en celular -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="ov-bg" data-mclose></div>
+  <div class="msheet" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="mtop"><span class="brand">MELADE<span class="tld">.co</span></span><button class="close" style="position:static" type="button" data-mclose aria-label="Cerrar menú">×</button></div>
+    <nav>
+      <a href="#coleccion">Colección</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#galeria">Lookbook</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-dark" href="https://ig.me/m/melade.co" target="_blank" rel="noopener">Escribir por Instagram</a>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <a class="fab" href="https://ig.me/m/melade.co" target="_blank" rel="noopener" aria-label="Escribir por Instagram">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
 </a>
 
+
 <script>
-const P=[
- {id:'petal',name:'Conjunto Petal',price:39990,tone:'claro',imgs:['img/petal-conjunto.jpg','img/c01.jpg','img/c06.jpg','img/c07.jpg','img/c08.jpg'],colors:[['Rosa','#ecc5c6'],['Café','#4a2c20'],['Negro','#141212']],desc:'Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.',tag:'Favorito'},
- {id:'noir',name:'Conjunto Noir',price:25990,tone:'oscuro',imgs:['img/c10.jpg','img/c12.jpg','img/c11.jpg','img/c05.jpg','img/p10.jpg'],colors:[['Negro','#141212'],['Café','#4a2c20']],desc:'Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.',tag:'Esencial'},
- {id:'aura',name:'Conjunto Aura',price:35990,tone:'claro',imgs:['img/c17.jpg','img/c14.jpg','img/c16.jpg','img/c15.jpg','img/c13.jpg','img/p06.jpg'],colors:[],desc:'Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.'},
- {id:'luna',name:'Conjunto Luna',price:34990,tone:'claro',imgs:['img/c20.jpg','img/c19.jpg','img/c18.jpg','img/p02.jpg','img/p09.jpg'],colors:[],desc:'Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.'},
- {id:'elan',name:'Conjunto Élan',price:35990,tone:'claro',imgs:['img/c21.jpg','img/c22.jpg','img/c23.jpg','img/c25.jpg','img/c26.jpg','img/c24.jpg'],colors:[],desc:'Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.',tag:'Nuevo'}
-];
-const fmt=n=>'₡'+n.toLocaleString('es-CR').replace(/,/g,'.').replace(/\s/g,'.');
-const $=s=>document.querySelector(s);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Demo sin servidor: simula el carrito de WooCommerce, el "Avisame" y el pago. No guarda nada en ningún servidor. */
+(function () {
+  'use strict';
+  window.MELADE = { api: 'demo:/', nonce: '', checkout: '#finalizar', ig: 'https://ig.me/m/melade.co', front: true, home: './', freeShip: 50000, avisoApi: 'demo:/aviso' };
+  const P = JSON.parse((document.getElementById('melade-products') || {}).textContent || '[]');
+  const KEY = 'melade-demo-bolsa';
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const save = items => { try { sessionStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} };
+  const byId = id => P.find(p => p.id === id);
 
-/* Nav */
-const hdr=$('header');
-const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>40);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function cart() {
+    const items = load().map(it => {
+      const p = byId(it.id) || { name: '', price: 0, imgs: [''], sizes: [], colors: [] };
+      const variation = [];
+      const s = p.sizes.find(x => x.slug === it.size), c = p.colors.find(x => x.slug === it.color);
+      if (c) variation.push({ attribute: 'Color', value: c.name });
+      if (s) variation.push({ attribute: 'Talla', value: s.name });
+      return { key: it.key, id: it.id, name: p.name, quantity: it.qty, images: [{ thumbnail: p.imgs[0] }], variation, totals: { line_total: String(p.price * it.qty), line_total_tax: '0' } };
+    });
+    const total = items.reduce((t, i) => t + Number(i.totals.line_total), 0);
+    return { items, items_count: items.reduce((t, i) => t + i.quantity, 0), totals: { total_items: String(total), total_items_tax: '0', currency_minor_unit: 0 } };
+  }
+  const reply = (body, status) => Promise.resolve(new Response(JSON.stringify(body), { status: status || 200, headers: { 'Content-Type': 'application/json' } }));
 
-/* Hero crossfade */
-const slides=[...document.querySelectorAll('.slide')],dots=$('#dots');let cur=0,timer;
-slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>go(i);dots.append(b)});
-function go(i){slides[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');const d=dots.children[cur];d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>go((cur+1)%slides.length),6000)}
-go(0);
+  const realFetch = window.fetch.bind(window);
+  window.fetch = function (url, opts) {
+    if (typeof url !== 'string' || !url.startsWith('demo:/')) return realFetch(url, opts);
+    const path = url.slice(6), body = opts && opts.body ? JSON.parse(opts.body) : {};
+    let items = load();
+    if (path === 'aviso') {
+      const v = String(body.contacto || '').trim(), d = v.replace(/\D/g, '');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && d.length !== 8 && !(d.length === 11 && d.startsWith('506'))) return reply({ message: 'Escribí un correo o un número de 8 dígitos.' }, 400);
+      return reply({ ok: true });
+    }
+    if (path === 'cart/add-item') {
+      const p = byId(body.id);
+      if (!p || p.soon || !p.stock) return reply({ message: p && p.soon ? 'Este conjunto sale muy pronto.' : 'No se pudo agregar.' }, 400);
+      const get = a => ((body.variation || []).find(v => v.attribute === a) || {}).value || '';
+      const size = get('pa_talla'), color = get('pa_color'), key = [p.id, size, color].join('-');
+      const found = items.find(i => i.key === key);
+      if (found) found.qty += body.quantity || 1; else items.push({ key, id: p.id, size, color, qty: body.quantity || 1 });
+    } else if (path === 'cart/update-item') {
+      const it = items.find(i => i.key === body.key); if (it) it.qty = Math.max(1, body.quantity);
+    } else if (path === 'cart/remove-item') {
+      items = items.filter(i => i.key !== body.key);
+    }
+    save(items);
+    return reply(cart());
+  };
 
-/* Grid */
-const grid=$('#grid');
-P.forEach(p=>{
-  const c=document.createElement('article');c.className='card rv';c.dataset.tone=p.tone;c.dataset.id=p.id;
-  c.innerHTML=`<div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img class="main" src="${p.imgs[0]}" alt="${p.name}" loading="lazy"><img class="alt" src="${p.imgs[1]}" alt="" loading="lazy"><span class="quick">Ver de cerca</span></div>
-  <div class="meta"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div>
-  <div class="sw">${p.colors.map(c=>`<i style="background:${c[1]}" title="${c[0]}"></i>`).join('')}</div>`;
-  c.tabIndex=0;
-  c.onclick=()=>openP(p,c);
-  c.onkeydown=e=>{if(e.key==='Enter')openP(p,c)};
-  grid.append(c);
-});
-$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
-  const f=b.dataset.f;
-  const run=()=>document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.tone!==f));
-  document.startViewTransition&&!reduce?document.startViewTransition(run):run();
-};
-
-/* Reveal blur-in */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* Detail: shared element transition (FLIP) */
-const ov=$('#ov'),dImg=$('#dImg'),imgbox=$('#imgbox'),lens=$('#lens');
-let curP=null,srcCard=null,size='S',color='';
-function flip(fromEl,toEl,src,back){
-  if(reduce)return Promise.resolve();
-  const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
-  const f=document.createElement('img');f.className='flyer';f.src=src;
-  Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
-  document.body.append(f);toEl.style.visibility='hidden';
-  const anim=f.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px)`,width:b.width+'px',height:b.height+'px'}],{duration:back?520:700,easing:'cubic-bezier(.22,.8,.24,1)',fill:'forwards'});
-  return anim.finished.then(()=>{toEl.style.visibility='';f.remove()});
-}
-function openP(p,card){
-  curP=p;srcCard=card;size='S';color=p.colors[0]?p.colors[0][0]:'';
-  $('#dTitle').textContent=p.name;$('#dPrice').textContent=fmt(p.price);$('#dDesc').textContent=p.desc;
-  dImg.src=p.imgs[0];dImg.alt=p.name;setLens(p.imgs[0]);
-  $('#thumbs').innerHTML=p.imgs.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}" aria-label="Foto ${i+1}"><img src="${s}" alt=""></button>`).join('');
-  $('#dColorsWrap').style.display=p.colors.length?'':'none';
-  $('#dColors').innerHTML=p.colors.map((c,i)=>`<button class="${i?'':'on'}" style="background:${c[1]}" aria-label="${c[0]}" data-c="${c[0]}"></button>`).join('');
-  document.querySelectorAll('#dSizes button').forEach((b,i)=>b.classList.toggle('on',!i));
-  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
-  const from=card.querySelector('.ph');
-  requestAnimationFrame(()=>flip(from,dImg,p.imgs[0]));
-}
-function closeP(noFlip){
-  if(!ov.classList.contains('open'))return;
-  const to=srcCard&&srcCard.querySelector('.ph');
-  if(to&&!reduce&&noFlip!==true){flip(dImg,to,dImg.src,true)}
-  ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
-}
-ov.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeP()});
-$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();
-  document.querySelectorAll('#thumbs button').forEach(x=>x.classList.toggle('on',x===b));
-  dImg.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(8px)'}],{duration:220}).finished.then(()=>{dImg.src=b.dataset.s;setLens(b.dataset.s);dImg.animate([{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0)'}],{duration:380})});
-};
-$('#dColors').onclick=e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;document.querySelectorAll('#dColors button').forEach(x=>x.classList.toggle('on',x===b))};
-$('#dSizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.textContent;document.querySelectorAll('#dSizes button').forEach(x=>x.classList.toggle('on',x===b))};
-
-/* Magnifier */
-const Z=2.4;
-function setLens(s){lens.style.backgroundImage=`url(${s})`}
-function moveLens(x,y){
-  const r=imgbox.getBoundingClientRect();x-=r.left;y-=r.top;
-  if(x<0||y<0||x>r.width||y>r.height){imgbox.classList.remove('zoom');return}
-  // tamaño visible de la imagen con object-fit:cover
-  const iw=dImg.naturalWidth||480,ih=dImg.naturalHeight||640,sc=Math.max(r.width/iw,r.height/ih);
-  const w=iw*sc,h=ih*sc,ox=(w-r.width)/2,oy=(h-r.height)/2;
-  lens.style.left=(x-85)+'px';lens.style.top=(y-85)+'px';
-  lens.style.backgroundSize=(w*Z)+'px '+(h*Z)+'px';
-  lens.style.backgroundPosition=(-(x+ox)*Z+85)+'px '+(-(y+oy)*Z+85)+'px';
-}
-imgbox.addEventListener('pointermove',e=>{if(e.target.closest('.thumbs'))return imgbox.classList.remove('zoom');imgbox.classList.add('zoom');moveLens(e.clientX,e.clientY)});
-imgbox.addEventListener('pointerleave',()=>imgbox.classList.remove('zoom'));
-imgbox.addEventListener('touchmove',e=>{const t=e.touches[0];imgbox.classList.add('zoom');moveLens(t.clientX,t.clientY);e.preventDefault()},{passive:false});
-imgbox.addEventListener('touchend',()=>setTimeout(()=>imgbox.classList.remove('zoom'),600));
-
-/* Bag */
-let bag=[];
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
-function renderBag(){
-  const c=$('#bagCount');c.textContent=bag.length;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),300);
-  $('#items').innerHTML=bag.length?bag.map((b,i)=>`<div class="item"><img src="${b.img}" alt=""><div><div>${b.name}</div><small>Talla ${b.size}${b.color?' · '+b.color:''} · ${fmt(b.price)}</small></div><button data-i="${i}">Quitar</button></div>`).join(''):'<p class="empty">Tu bolsa está vacía. Elegí un conjunto de la colección.</p>';
-  $('#total').textContent=fmt(bag.reduce((s,b)=>s+b.price,0));
-}
-$('#addBtn').onclick=()=>{
-  const item={name:curP.name,price:curP.price,size,color,img:dImg.src},nm=curP.name;
-  const done=()=>{bag.push(item);renderBag();toast(nm+' agregado a tu bolsa')};
-  if(reduce){done();closeP(true);return}
-  // la misma foto sale del panel y entra en la bolsa (sin copias)
-  const a=dImg.getBoundingClientRect(),bb=$('#bagBtn'),b=bb.getBoundingClientRect();
-  const f=document.createElement('img');f.className='flyer';f.src=dImg.src;
-  Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
-  document.body.append(f);dImg.style.visibility='hidden';
-  const s=24,ex=b.left+b.width/2-s/2,ey=b.top+b.height/2-s/2;
-  const mw=a.width*.32,mh=a.height*.32,mx=a.left+(ex-a.left)*.55,my=Math.min(a.top,ey)+(ey-a.top)*.15-40;
-  closeP(true);
-  f.animate([
-    {left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',borderRadius:'4px',opacity:1,offset:0},
-    {left:mx+'px',top:my+'px',width:mw+'px',height:mh+'px',borderRadius:'14px',opacity:1,offset:.55},
-    {left:ex+'px',top:ey+'px',width:s+'px',height:s+'px',borderRadius:'50%',opacity:0,offset:1}
-  ],{duration:820,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'}).finished.then(()=>{
-    f.remove();dImg.style.visibility='';done();
-    bb.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+  /* Finalizar compra (muestra): resumen, envío y pago por SINPE */
+  const fmt = n => '₡' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  function openCheckout() {
+    const c = cart(); if (!c.items.length) return;
+    const sub = Number(c.totals.total_items), free = sub >= window.MELADE.freeShip;
+    const box = el('div', 'co'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Finalizar compra');
+    const bg = el('div', 'ov-bg'); const panel = el('div', 'co-box');
+    const x = el('button', 'close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
+    panel.append(x, el('span', 'eyebrow', 'Finalizar compra'), el('h3', null, 'Tu pedido'));
+    const list = el('div', 'co-items');
+    c.items.forEach(i => { const r = el('div', 'co-row'); r.append(el('span', null, i.quantity + ' × ' + i.name + (i.variation.length ? ' (' + i.variation.map(v => v.value).join(', ') + ')' : '')), el('span', null, fmt(Number(i.totals.line_total)))); list.append(r); });
+    panel.append(list, el('div', 'opt-label', 'Envío'));
+    const opts = el('div', 'co-opts');
+    const ship = free ? [['Envío gratis', 0], ['Retiro (coordinar por Instagram)', 0]] : [['Envío por Correos de Costa Rica', 3000], ['Retiro (coordinar por Instagram)', 0]];
+    let cost = ship[0][1];
+    const tot = el('div', 'total');
+    const upd = () => { tot.textContent = ''; tot.append(el('span', null, 'Total'), el('span', null, fmt(sub + cost))); };
+    ship.forEach((s, i) => {
+      const l = el('label', 'co-opt'); const r = el('input'); r.type = 'radio'; r.name = 'envio'; r.checked = !i;
+      r.onchange = () => { cost = s[1]; upd(); };
+      l.append(r, el('span', null, s[0]), el('b', null, s[1] ? fmt(s[1]) : 'Gratis')); opts.append(l);
+    });
+    upd();
+    panel.append(opts, el('div', 'opt-label', 'Pago'), el('p', 'co-pay', 'SINPE Móvil o transferencia. Al confirmar te mostramos el número para pagar, y tu pedido se envía cuando recibimos el comprobante.'), tot);
+    const go = el('button', 'btn btn-dark', 'Realizar el pedido'); go.type = 'button';
+    const note = el('p', 'co-demo', 'Esto es una muestra: en la tienda real aquí se piden nombre, dirección y teléfono, se crea el pedido y a la tienda le llega un correo.');
+    go.onclick = () => { panel.textContent = ''; panel.append(x, el('span', 'eyebrow', 'Pedido de muestra'), el('h3', null, '¡Gracias por tu compra!'), el('p', 'co-pay', 'En la tienda real aquí verías tu número de pedido y los datos de SINPE Móvil para pagar ' + fmt(sub + cost) + '.'), note); save([]); const n = document.getElementById('bagCount'); if (n) n.textContent = '0'; };
+    panel.append(go, note);
+    box.append(bg, panel); document.body.append(box);
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(() => box.classList.add('open'));
+    const close = () => { box.classList.remove('open'); document.documentElement.style.overflow = ''; setTimeout(() => box.remove(), 400); };
+    x.onclick = close; bg.onclick = close;
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#finalizar"]'); if (!a) return;
+    e.preventDefault();
+    if (!cart().items.length) return;
+    const d = document.querySelector('#drawer [data-dclose].close'); d && d.click();
+    setTimeout(openCheckout, 300);
   });
-};
-$('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;bag.splice(+b.dataset.i,1);renderBag()};
-const drawer=$('#drawer');
-$('#bagBtn').onclick=()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false')};
-drawer.addEventListener('click',e=>{if(e.target.closest('[data-dclose]')){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}});
-let pay='card';
-$('#pay').onclick=e=>{const b=e.target.closest('button');if(!b)return;pay=b.dataset.m;
-  document.querySelectorAll('#pay button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
-  $('#sendBtn').textContent=pay==='card'?'Pagar con tarjeta':'Enviar pedido por Instagram';
-  $('#payNote').textContent=pay==='card'?'Pago seguro en línea. Los datos de tu tarjeta los procesa el banco, nunca pasan por esta página.':'Copiamos tu pedido para que lo pegues en el mensaje directo.'};
-const co=$('#checkout');
-const coClose=()=>{co.classList.remove('open');co.setAttribute('aria-hidden','true')};
-co.addEventListener('click',e=>{if(e.target.closest('[data-cclose]'))coClose()});
-$('#coPay').onclick=()=>{coClose();toast('Demo: aquí se abriría la pasarela de pago')};
-$('#sendBtn').onclick=async()=>{
-  if(!bag.length)return toast('Agregá al menos un conjunto');
-  if(pay==='card'){$('#coCount').textContent=bag.length+(bag.length>1?' conjuntos':' conjunto');$('#coTotal').textContent=$('#total').textContent;co.classList.add('open');co.setAttribute('aria-hidden','false');return}
-  const txt='Hola MELADE! Quiero pedir:\n'+bag.map(b=>`- ${b.name} (talla ${b.size}${b.color?', '+b.color:''}) ${fmt(b.price)}`).join('\n')+'\nTotal: '+$('#total').textContent;
-  try{await navigator.clipboard.writeText(txt);toast('Pedido copiado. Pegalo en el mensaje 💬')}catch(e){}
-  setTimeout(()=>open('https://ig.me/m/melade.co','_blank'),700);
-};
-renderBag();
+  document.addEventListener('DOMContentLoaded', () => { const n = document.getElementById('bagCount'); if (n) n.textContent = cart().items_count; });
+})();
 
-/* Lightbox crossfade */
-const figs=[...document.querySelectorAll('#look img')],lb=$('#lb'),lbImg=$('#lbImg');let li=0;
-const show=i=>{li=(i+figs.length)%figs.length;lbImg.classList.add('fade');setTimeout(()=>{lbImg.src=figs[li].src;lbImg.alt=figs[li].alt;lbImg.onload=()=>lbImg.classList.remove('fade')},250)};
-figs.forEach((im,i)=>im.parentElement.onclick=()=>{lb.classList.add('open');lbImg.src=im.src;lbImg.classList.remove('fade');li=i});
-lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.classList.remove('open');else if(e.target.classList.contains('p'))show(li-1);else if(e.target.classList.contains('n'))show(li+1)};
-
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeP();coClose();lb.classList.remove('open');drawer.classList.remove('open')}
-  if(lb.classList.contains('open')){if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)}
-});
 </script>
-
-<!-- menu-movil -->
-<style>
-.mm-btn{display:none}
-.mm-gridwrap{display:flex;align-items:center;justify-self:end;gap:10px}
-@media (max-width:820px){
-  .mm-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:0;cursor:pointer;flex:0 0 auto;color:inherit;background:rgba(127,127,127,.16)}
-  .mm-push{margin-left:auto!important;margin-right:4px!important}
-  .mm-btn.mm-dark{color:#fff;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .mm-btn.mm-fixed{position:fixed;top:14px;right:14px;z-index:999;color:#fff;background:rgba(20,20,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.22)}
-}
-.mm-btn svg,.mm-x svg{width:24px;height:24px}
-.mm-panel{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
-.mm-panel.open{opacity:1;visibility:visible}
-.mm-sheet{position:absolute;top:0;left:0;right:0;max-height:100%;overflow:auto;background:#fff;color:#1d1d1f;padding:18px 22px 24px;border-radius:0 0 20px 20px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(-14px);transition:transform .2s}
-.mm-panel.open .mm-sheet{transform:none}
-.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:1.05rem}
-.mm-x{width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
-.mm-sheet nav a{display:block;padding:14px 2px;font-size:1.08rem;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08)}
-.mm-sheet a.mm-cta{display:block;margin-top:18px;padding:14px;text-align:center;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#1fa855}
-.mm-btn:focus-visible,.mm-x:focus-visible,.mm-sheet a:focus-visible{outline:2px solid #1d6fd6;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.mm-panel,.mm-sheet{transition:none}}
-</style>
 <script>
-(function(){
-  var NAMES={inicio:'Inicio',nosotros:'Nosotros',servicios:'Servicios',tratamientos:'Tratamientos',menu:'Menú',productos:'Productos',arreglos:'Arreglos',galeria:'Galería',fotos:'Fotos',resultados:'Resultados',equipo:'Equipo',precios:'Precios',planes:'Planes',horario:'Horario',ubicacion:'Ubicación',visitenos:'Visítenos',visita:'Visítenos',visitanos:'Visítenos',contacto:'Contacto',eventos:'Eventos',hospedaje:'Hospedaje',talleres:'Talleres',coleccion:'Colección',catalogo:'Catálogo'};
-  function txt(a){return (a.textContent||'').replace(/\s+/g,' ').trim();}
-  var seen={}, items=[];
-  [].slice.call(document.querySelectorAll('header a[href^="#"], nav a[href^="#"]')).forEach(function(a){
-    var h=a.getAttribute('href'); if(!h||h.length<2||seen[h]) return;
-    if(a.querySelector('img,svg')||/brand|logo/i.test(a.className)) return;
-    var t=txt(a); if(!t||t.length>24) return;
-    if(!document.getElementById(h.slice(1))) return;
-    seen[h]=1; items.push({h:h,t:t});
-  });
-  if(items.length<2){
-    items=[]; seen={};
-    [].slice.call(document.querySelectorAll('section[id], footer[id], div[id]')).forEach(function(s){
-      var id=s.id; if(seen[id]||id==='inicio'||id==='top') return;
-      var k=id.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-      var name=NAMES[k]; if(!name) return;
-      seen[id]=1; items.push({h:'#'+id,t:name});
+/* MELADE: efectos de la portada y bolsa conectada al carrito de WooCommerce (Store API). */
+(function () {
+  'use strict';
+  const M = window.MELADE || {};
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => '₡' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  /* ---------- Barra ---------- */
+  const hdr = $('header');
+  const onScroll = () => hdr && hdr.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- Avisos ---------- */
+  const toast = m => { const t = $('#toast'); if (!t) return; t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2400); };
+
+  /* ---------- Paneles (bolsa, menú) ---------- */
+  function panel(root, closeAttr, opener) {
+    if (!root) return { open() {}, close() {} };
+    const api = {
+      open() { root.classList.add('open'); root.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; opener && opener.setAttribute('aria-expanded', 'true'); const f = root.querySelector('button, a'); f && f.focus({ preventScroll: true }); },
+      close() { if (!root.classList.contains('open')) return; root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = ''; opener && (opener.setAttribute('aria-expanded', 'false'), opener.focus({ preventScroll: true })); }
+    };
+    root.addEventListener('click', e => { if (e.target.closest('[' + closeAttr + ']')) api.close(); });
+    return api;
+  }
+  const menu = panel($('#mnav'), 'data-mclose', $('#menuBtn'));
+  $('#menuBtn') && ($('#menuBtn').onclick = menu.open);
+  $('#mnav') && $('#mnav').addEventListener('click', e => { if (e.target.closest('nav a')) menu.close(); });
+
+  /* ---------- Carrito (Store API) ---------- */
+  async function api(path, body) {
+    const r = await fetch(M.api + path, {
+      method: body ? 'POST' : 'GET', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'Nonce': M.nonce || '' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const n = r.headers.get('Nonce'); if (n) M.nonce = n;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw j;
+    return j;
+  }
+  const money = (v, cart) => Number(v || 0) / Math.pow(10, (cart && cart.totals && cart.totals.currency_minor_unit) || 0);
+  const drawerEl = $('#drawer'), sheet = drawerEl && drawerEl.querySelector('.sheet');
+  const drawer = panel(drawerEl, 'data-dclose', $('#bagBtn'));
+  let cart = null;
+
+  function renderBag(pop) {
+    const c = $('#bagCount'); if (!c || !cart) return;
+    c.textContent = cart.items_count;
+    if (pop) { c.classList.add('pop'); setTimeout(() => c.classList.remove('pop'), 300); }
+    const box = $('#items'); box.textContent = '';
+    if (!cart.items.length) box.append(el('p', 'empty', 'Tu bolsa está vacía. Elegí un conjunto de la colección.'));
+    cart.items.forEach(it => {
+      const row = el('div', 'item');
+      const img = el('img'); img.alt = ''; img.src = (it.images[0] && (it.images[0].thumbnail || it.images[0].src)) || ''; row.append(img);
+      const mid = el('div');
+      mid.append(el('div', null, it.name));
+      const opts = (it.variation || []).map(v => v.attribute + ' ' + v.value).join(' · ');
+      mid.append(el('small', null, (opts ? opts + ' · ' : '') + fmt(money(it.totals.line_total, cart) + money(it.totals.line_total_tax, cart))));
+      const q = el('div', 'qty');
+      const minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Quitar uno');
+      const plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Agregar uno');
+      minus.onclick = () => setQty(it.key, it.quantity - 1);
+      plus.onclick = () => setQty(it.key, it.quantity + 1);
+      q.append(minus, el('span', null, String(it.quantity)), plus);
+      mid.append(q);
+      row.append(mid);
+      const rm = el('button', 'rm', 'Quitar'); rm.type = 'button'; rm.onclick = () => setQty(it.key, 0);
+      row.append(rm);
+      box.append(row);
+    });
+    const sub = money(cart.totals.total_items, cart) + money(cart.totals.total_items_tax, cart);
+    $('#total').textContent = fmt(sub);
+    shipBar(sub);
+    const co = $('#checkoutBtn'); if (co) co.toggleAttribute('aria-disabled', !cart.items.length);
+  }
+  function shipBar(sub) {
+    const bar = $('#shipBar'), min = +M.freeShip || 0;
+    if (!bar) return;
+    bar.hidden = !min || !cart || !cart.items.length;
+    if (bar.hidden) return;
+    const left = min - sub, done = left <= 0;
+    bar.classList.toggle('done', done);
+    const msg = $('#shipMsg'); msg.textContent = '';
+    if (done) { msg.append('¡Tenés '); msg.append(el('b', null, 'envío gratis')); msg.append('!'); }
+    else { msg.append('Te faltan '); msg.append(el('b', null, fmt(left))); msg.append(' para el envío gratis'); }
+    requestAnimationFrame(() => { $('#shipFill').style.width = Math.min(100, sub / min * 100) + '%'; });
+  }
+  async function loadCart() { try { cart = await api('cart'); renderBag(); } catch (e) { const b = $('#items'); b && (b.textContent = 'No se pudo cargar la bolsa.'); } }
+  async function setQty(key, qty) {
+    sheet && sheet.classList.add('loading');
+    try { cart = qty > 0 ? await api('cart/update-item', { key, quantity: qty }) : await api('cart/remove-item', { key }); renderBag(true); }
+    catch (e) { toast((e && e.message) || 'No se pudo actualizar la bolsa'); }
+    sheet && sheet.classList.remove('loading');
+  }
+  $('#bagBtn') && ($('#bagBtn').onclick = () => { drawer.open(); loadCart(); });
+  $('#checkoutBtn') && $('#checkoutBtn').addEventListener('click', e => { if (cart && !cart.items.length) { e.preventDefault(); toast('Agregá al menos un conjunto'); } });
+  loadCart();
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { drawer.close(); menu.close(); } });
+
+  /* ====================== Solo portada ====================== */
+  const dataEl = $('#melade-products');
+  if (!dataEl) return;
+  const P = JSON.parse(dataEl.textContent || '[]');
+
+  /* Hero con fundido */
+  const slides = $$('.slide'), dots = $('#dots'); let cur = 0, timer;
+  slides.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.onclick = () => go(i); dots.append(b); });
+  function go(i) {
+    slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
+    cur = i; slides[cur].classList.add('on');
+    const d = dots.children[cur]; d.classList.remove('on'); void d.offsetWidth; d.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => go((cur + 1) % slides.length), 6000);
+  }
+  if (slides.length) go(0);
+
+  /* Aparición con desenfoque */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach(x => io.observe(x));
+
+  /* Colecciones (pestañas) + filtro de tonos */
+  const COLS = JSON.parse(($('#melade-cols') || {}).textContent || '[]');
+  const view = { col: COLS.length ? COLS[0].slug : 'all', tone: 'all' };
+  function setTitle(h, t) {
+    h.textContent = '';
+    String(t).split(/(\*[^*]+\*)/).forEach(part => {
+      if (/^\*[^*]+\*$/.test(part)) h.append(el('em', null, part.slice(1, -1))); else if (part) h.append(part);
     });
   }
-  if(items.length<2) return;
-  var wa=document.querySelector('a[href*="wa.me"]');
-  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-  var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var panel=document.createElement('div'); panel.className='mm-panel'; panel.id='mm-panel';
-  var sheet=document.createElement('div'); sheet.className='mm-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','Menú');
-  var top=document.createElement('div'); top.className='mm-top';
-  var title=document.createElement('span'); title.textContent='Menú';
-  var x=document.createElement('button'); x.type='button'; x.className='mm-x'; x.setAttribute('aria-label','Cerrar menú'); x.innerHTML=X;
-  top.append(title,x); sheet.append(top);
-  var nav=document.createElement('nav');
-  items.forEach(function(i){var a=document.createElement('a'); a.href=i.h; a.textContent=i.t; nav.append(a);});
-  sheet.append(nav);
-  if(wa){var c=document.createElement('a'); c.className='mm-cta'; c.href=wa.href; c.target='_blank'; c.rel='noopener'; c.textContent='Escribir por WhatsApp';
-    var bg=getComputedStyle(wa).backgroundColor; if(bg&&!/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)){c.style.background=bg; c.style.color=getComputedStyle(wa).color;}
-    sheet.append(c);}
-  panel.append(sheet); document.body.append(panel);
-  var btn=document.createElement('button'); btn.type='button'; btn.className='mm-btn'; btn.setAttribute('aria-label','Abrir menú'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mm-panel'); btn.innerHTML=ICON;
-  var host=null;
-  var bar=[].slice.call(document.querySelectorAll('header, nav')).filter(function(e){var r=e.getBoundingClientRect(); return r.top<80&&r.height>0&&r.height<140;})[0];
-  if(bar){var fa=[].slice.call(bar.querySelectorAll('a[href^="#"]')).filter(function(a){return !a.querySelector('img,svg')&&!/brand|logo/i.test(a.className);})[0];
-    if(fa){var list=fa.parentElement; if(list.tagName==='LI') list=list.parentElement; host=(list===bar)?bar:list.parentElement;}}
-  function solid(e){for(;e&&e!==document.body;e=e.parentElement){var c=getComputedStyle(e).backgroundColor; var m=c.match(/[\d.]+/g); if(m&&(m.length<4||+m[3]>0.5)) return true;} return false;}
-  if(host&&!solid(host)) btn.classList.add('mm-dark');
-  if(host&&getComputedStyle(host).display.indexOf('grid')>-1){var last=host.lastElementChild; var wrapEl=document.createElement('span'); wrapEl.className='mm-gridwrap'; host.insertBefore(wrapEl,last); wrapEl.append(last); host=wrapEl;}
-  if(host){var prev=host.lastElementChild; host.append(btn); if(prev&&prev.tagName==='A'&&!prev.querySelector('img')&&!/brand|logo/i.test(prev.className)) prev.classList.add('mm-push');} else {btn.classList.add('mm-fixed'); document.body.append(btn);}
-  if(host&&list){var upd=function(){var cs=getComputedStyle(list); btn.style.display=(cs.display!=='none'&&list.getBoundingClientRect().width>0&&cs.visibility!=='hidden')?'none':'';}; upd(); addEventListener('resize',upd);}
-  function open(){panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.documentElement.style.overflow='hidden'; x.focus();}
-  function close(f){panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.documentElement.style.overflow=''; if(f) btn.focus();}
-  btn.addEventListener('click',open); x.addEventListener('click',function(){close(true);});
-  panel.addEventListener('click',function(e){if(e.target===panel) close(true);});
-  nav.addEventListener('click',function(e){if(e.target.closest('a')) close(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')) close(true);});
+  function moveLine() {
+    const tabs = $('#ctabs'), on = tabs && tabs.querySelector('button.on'), line = tabs && tabs.querySelector('.ctabs-line');
+    if (!on || !line) return;
+    line.style.width = on.offsetWidth + 'px'; line.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: on.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function applyView(anim) {
+    const run = () => {
+      let shown = 0;
+      $$('.card').forEach(c => {
+        const okCol = view.col === 'all' || (c.dataset.cols || '').split(' ').includes(view.col);
+        const okTone = view.tone === 'all' || c.dataset.tone === view.tone;
+        c.classList.toggle('hide', !(okCol && okTone));
+        if (okCol && okTone) { shown++; c.classList.add('in'); }
+      });
+      const empty = $('#gridEmpty'); if (empty) empty.hidden = shown > 0;
+    };
+    anim && document.startViewTransition && !reduce ? document.startViewTransition(run) : run();
+  }
+  function selectCol(slug, anim) {
+    if (!COLS.length) return;
+    if (slug !== 'all' && !COLS.some(c => c.slug === slug)) return;
+    view.col = slug;
+    $$('#ctabs button').forEach(b => { const on = b.dataset.c === slug; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    const c = COLS.find(x => x.slug === slug);
+    const head = $('#colHead');
+    if (head) {
+      $('#colEyebrow').textContent = c ? 'The ' + c.label : 'Todas las colecciones';
+      setTitle($('#colTitle'), c ? c.title : 'Todo *MELADE*');
+      $('#colDesc').textContent = c ? c.desc : 'Todas nuestras piezas, de la colección más nueva a la anterior.';
+      if (anim && !reduce) { head.classList.remove('swap'); void head.offsetWidth; head.classList.add('swap'); }
+    }
+    moveLine();
+    applyView(anim);
+  }
+  $('#ctabs') && ($('#ctabs').onclick = e => { const b = e.target.closest('button'); if (b) selectCol(b.dataset.c, true); });
+  addEventListener('resize', moveLine);
+  requestAnimationFrame(moveLine);
+  $('#filters').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    view.tone = b.dataset.f;
+    applyView(true);
+  };
+  applyView(false);
+  /* "Ver la colección" del lanzamiento abre su pestaña */
+  $$('.launch-go').forEach(a => a.addEventListener('click', () => a.dataset.c && selectCol(a.dataset.c, false)));
+
+  /* Detalle: elemento compartido (FLIP) + lupa */
+  const ov = $('#ov'), dImg = $('#dImg'), imgbox = $('#imgbox'), lens = $('#lens');
+  let curP = null, srcCard = null, size = '', color = '';
+  function flip(fromEl, toEl, src, back) {
+    if (reduce) return Promise.resolve();
+    const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    const f = el('img', 'flyer'); f.src = src; f.alt = '';
+    Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.append(f); toEl.style.visibility = 'hidden';
+    return f.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px)`, width: b.width + 'px', height: b.height + 'px' }],
+      { duration: back ? 520 : 700, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'forwards' }).finished.then(() => { toEl.style.visibility = ''; f.remove(); });
+  }
+  function optButtons(box, list, onPick, swatch) {
+    box.textContent = '';
+    list.forEach((o, i) => {
+      const b = el('button', i ? '' : 'on', swatch ? null : o.name); b.type = 'button';
+      if (swatch) { b.style.background = o.hex; b.setAttribute('aria-label', o.name); }
+      b.setAttribute('aria-pressed', i ? 'false' : 'true');
+      b.onclick = () => { $$('#' + box.id + ' button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); onPick(o); };
+      box.append(b);
+    });
+  }
+  function openP(p, card, noFlip) {
+    curP = p; srcCard = card;
+    size = p.sizes[0] ? p.sizes[0].slug : ''; color = p.colors[0] ? p.colors[0].slug : '';
+    $('#dTitle').textContent = p.name; $('#dPrice').textContent = fmt(p.price); $('#dDesc').textContent = p.desc;
+    $('#dCol').textContent = p.label || 'MELADE';
+    dImg.src = p.imgs[0]; dImg.alt = p.name; setLens(p.imgs[0]);
+    const th = $('#thumbs'); th.textContent = '';
+    if (p.imgs.length > 1) p.imgs.forEach((s, i) => { const b = el('button', i ? '' : 'on'); b.type = 'button'; b.dataset.s = s; b.setAttribute('aria-label', 'Foto ' + (i + 1)); const im = el('img'); im.src = s; im.alt = ''; b.append(im); th.append(b); });
+    $('#dColorsWrap').style.display = p.colors.length ? '' : 'none';
+    $('#dColorName').textContent = p.colors[0] ? '· ' + p.colors[0].name : '';
+    optButtons($('#dColors'), p.colors, o => { color = o.slug; $('#dColorName').textContent = '· ' + o.name; }, true);
+    $('#dSizesWrap').style.display = p.sizes.length ? '' : 'none';
+    optButtons($('#dSizes'), p.sizes, o => { size = o.slug; });
+    const add = $('#addBtn'); add.disabled = !p.stock || p.soon; add.textContent = p.soon ? 'Muy pronto' : (p.stock ? 'Agregar a la bolsa' : 'Agotado');
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
+    history.replaceState(null, '', '#p-' + p.slug);
+    if (!noFlip) requestAnimationFrame(() => flip(card.querySelector('.ph') || card, dImg, p.imgs[0]));
+    setTimeout(() => ov.querySelector('.close').focus({ preventScroll: true }), 50);
+  }
+  function closeP(noFlip) {
+    if (!ov.classList.contains('open')) return;
+    const to = srcCard && (srcCard.querySelector('.ph') || srcCard);
+    if (to && !reduce && noFlip !== true) flip(dImg, to, dImg.src, true);
+    ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = '';
+    history.replaceState(null, '', location.pathname + location.search);
+    srcCard && srcCard.focus({ preventScroll: true });
+  }
+  $$('.card').forEach(c => {
+    const p = P[+c.dataset.i]; if (!p) return;
+    c.onclick = () => openP(p, c);
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openP(p, c); } };
+  });
+  ov.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeP(); });
+  $('#thumbs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+    $$('#thumbs button').forEach(x => x.classList.toggle('on', x === b));
+    if (reduce) { dImg.src = b.dataset.s; setLens(b.dataset.s); return; }
+    dImg.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 220 }).finished.then(() => {
+      dImg.src = b.dataset.s; setLens(b.dataset.s);
+      dImg.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 380 });
+    });
+  };
+
+  const Z = 2.4;
+  function setLens(s) { lens.style.backgroundImage = 'url("' + String(s).replace(/"/g, '%22') + '")'; }
+  function moveLens(x, y) {
+    const r = imgbox.getBoundingClientRect(); x -= r.left; y -= r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { imgbox.classList.remove('zoom'); return; }
+    const iw = dImg.naturalWidth || 480, ih = dImg.naturalHeight || 640, sc = Math.max(r.width / iw, r.height / ih);
+    const w = iw * sc, h = ih * sc, ox = (w - r.width) / 2, oy = (h - r.height) / 2;
+    lens.style.left = (x - 85) + 'px'; lens.style.top = (y - 85) + 'px';
+    lens.style.backgroundSize = (w * Z) + 'px ' + (h * Z) + 'px';
+    lens.style.backgroundPosition = (-(x + ox) * Z + 85) + 'px ' + (-(y + oy) * Z + 85) + 'px';
+  }
+  imgbox.addEventListener('pointermove', e => { if (e.target.closest('.thumbs')) return imgbox.classList.remove('zoom'); imgbox.classList.add('zoom'); moveLens(e.clientX, e.clientY); });
+  imgbox.addEventListener('pointerleave', () => imgbox.classList.remove('zoom'));
+  imgbox.addEventListener('touchmove', e => { const t = e.touches[0]; imgbox.classList.add('zoom'); moveLens(t.clientX, t.clientY); e.preventDefault(); }, { passive: false });
+  imgbox.addEventListener('touchend', () => setTimeout(() => imgbox.classList.remove('zoom'), 600));
+
+  /* Agregar a la bolsa: la foto vuela al botón de la bolsa mientras se guarda en el carrito */
+  $('#addBtn').onclick = async () => {
+    if (!curP) return;
+    const btn = $('#addBtn'); btn.disabled = true;
+    const variation = [];
+    if (size) variation.push({ attribute: 'pa_talla', value: size });
+    if (color) variation.push({ attribute: 'pa_color', value: color });
+    const req = api('cart/add-item', { id: curP.id, quantity: 1, variation });
+    const name = curP.name;
+    let anim = Promise.resolve();
+    if (!reduce) {
+      const a = dImg.getBoundingClientRect(), bb = $('#bagBtn'), b = bb.getBoundingClientRect();
+      const f = el('img', 'flyer'); f.src = dImg.src; f.alt = '';
+      Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+      document.body.append(f); dImg.style.visibility = 'hidden';
+      const s = 24, ex = b.left + b.width / 2 - s / 2, ey = b.top + b.height / 2 - s / 2;
+      const mw = a.width * .32, mh = a.height * .32, mx = a.left + (ex - a.left) * .55, my = Math.min(a.top, ey) + (ey - a.top) * .15 - 40;
+      closeP(true);
+      anim = f.animate([
+        { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', borderRadius: '4px', opacity: 1, offset: 0 },
+        { left: mx + 'px', top: my + 'px', width: mw + 'px', height: mh + 'px', borderRadius: '14px', opacity: 1, offset: .55 },
+        { left: ex + 'px', top: ey + 'px', width: s + 'px', height: s + 'px', borderRadius: '50%', opacity: 0, offset: 1 }
+      ], { duration: 820, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished.then(() => {
+        f.remove(); dImg.style.visibility = '';
+        bb.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+      });
+    } else closeP(true);
+    try { cart = await req; await anim; renderBag(true); toast(name + ' agregado a tu bolsa'); }
+    catch (e) { await anim; toast((e && e.message) ? e.message.replace(/<[^>]+>/g, '') : 'No se pudo agregar. Probá de nuevo.'); }
+    btn.disabled = false;
+  };
+
+  /* Lookbook para comprar: el punto abre el conjunto desde la foto */
+  const bySlug = slug => P.find(x => x.slug === slug);
+  $$('#look .spot').forEach(sp => {
+    const p = bySlug(sp.dataset.slug), fig = sp.closest('figure');
+    if (!p) { sp.remove(); return; }
+    sp.setAttribute('aria-label', 'Ver ' + p.name + ', ' + fmt(p.price));
+    const tip = el('span', 'spot-tip'); tip.append(el('b', null, p.name), fmt(p.price));
+    tip.style.left = sp.style.left; tip.style.top = sp.style.top; fig.append(tip);
+    const on = v => tip.classList.toggle('on', v);
+    sp.addEventListener('mouseenter', () => on(true)); sp.addEventListener('mouseleave', () => on(false));
+    sp.addEventListener('focus', () => on(true)); sp.addEventListener('blur', () => on(false));
+    sp.addEventListener('click', e => { e.stopPropagation(); on(false); openP(p, fig.querySelector('img') || fig); });
+  });
+
+  /* Próximo lanzamiento: cuenta regresiva y "Avisame" */
+  const launch = $('#lanzamiento');
+  if (launch) {
+    const ts = +launch.dataset.ts, units = {};
+    $$('#cd b').forEach(b => units[b.dataset.u] = b);
+    const pad = n => String(n).padStart(2, '0');
+    const tickCd = () => {
+      const left = Math.max(0, ts - Date.now());
+      if (!left) { launch.classList.add('is-open'); const pk = launch.querySelector('.peek'); pk && (pk.textContent = 'Ya disponible'); return; }
+      const v = { d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60 };
+      for (const k in v) {
+        const b = units[k]; if (!b) continue; const t = pad(v[k]);
+        if (b.textContent !== t) { b.textContent = t; if (!reduce) { b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } }
+      }
+      setTimeout(tickCd, 1000 - (Date.now() % 1000));
+    };
+    tickCd();
+    const form = $('#notify'), msg = $('#notifyMsg');
+    form && form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const b = form.querySelector('button'), input = form.contacto;
+      const v = input.value.trim();
+      if (!v) { msg.className = 'notify-msg err'; msg.textContent = 'Escribí tu correo o tu WhatsApp.'; input.focus(); return; }
+      b.disabled = true;
+      try {
+        const r = await fetch(M.avisoApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contacto: v, web: form.web.value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw j;
+        msg.className = 'notify-msg ok'; msg.textContent = '¡Listo! Te avisamos apenas salga la colección.'; form.reset();
+      } catch (err) {
+        msg.className = 'notify-msg err'; msg.textContent = (err && err.message) || 'No se pudo guardar. Probá de nuevo.';
+      }
+      b.disabled = false;
+    });
+  }
+
+  /* Lookbook */
+  const figs = $$('#look img'), lb = $('#lb'), lbImg = $('#lbImg'); let li = 0;
+  const show = i => { li = (i + figs.length) % figs.length; lbImg.classList.add('fade'); setTimeout(() => { lbImg.src = figs[li].src; lbImg.alt = figs[li].alt; lbImg.onload = () => lbImg.classList.remove('fade'); }, 250); };
+  figs.forEach((im, i) => im.parentElement.onclick = () => { lb.classList.add('open'); lbImg.src = im.src; lbImg.alt = im.alt; lbImg.classList.remove('fade'); li = i; });
+  lb.onclick = e => { if (e.target === lb || e.target.classList.contains('x')) lb.classList.remove('open'); else if (e.target.classList.contains('p')) show(li - 1); else if (e.target.classList.contains('n')) show(li + 1); };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeP(); lb.classList.remove('open'); }
+    if (lb.classList.contains('open')) { if (e.key === 'ArrowLeft') show(li - 1); if (e.key === 'ArrowRight') show(li + 1); }
+  });
+
+  /* Abrir un producto desde un enlace (#p-nombre), p. ej. desde la bolsa o el pago */
+  const fromHash = () => {
+    const mc = location.hash.match(/^#col-(.+)$/);
+    if (mc) { selectCol(decodeURIComponent(mc[1]), false); $('#coleccion').scrollIntoView(); return; }
+    const m = location.hash.match(/^#p-(.+)$/); if (!m) return;
+    const c = document.getElementById('p-' + decodeURIComponent(m[1])); if (!c) return;
+    const pc = P[+c.dataset.i];
+    if (c.classList.contains('hide') && pc) selectCol((pc.cols && pc.cols[0]) || 'all', false);
+    c.scrollIntoView({ block: 'center' }); setTimeout(() => openP(P[+c.dataset.i], c, true), 350);
+  };
+  fromHash();
 })();
+
 </script>
-<!-- /menu-movil -->
 </body>
 </html>
