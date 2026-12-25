@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Cúcula Tienda | Vestidos en Alajuela con envíos a todo el país</title>
+<meta name="description" content="Tienda de vestidos en Alajuela, frente a la iglesia de La Agonía. Envíos a todo Costa Rica. Pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#fbf0f4;
+    --petal:#f3dbe5;
+    --rose:#d68aa6;
+    --rose-dk:#b9648a;
+    --mauve:#6d5a65;
+    --plum:#3f2f39;
+    --white:#fffafc;
+    --muted:#8a7682;
+    --script:'Parisienne',cursive;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Nunito Sans',system-ui,sans-serif;
+    --wa:#1fa855;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:400;color:var(--plum);background:var(--blush);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,90%);margin-inline:auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--rose-dk);font-weight:700}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--plum)}
+  h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin:.5rem 0 1rem}
+  h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--rose-dk);font-size:1.15em}
+  .lead{color:var(--muted);max-width:580px;font-size:1.05rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.92rem;letter-spacing:.03em;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(31,168,85,.25)}
+  .btn-line{border:1.5px solid var(--plum);color:var(--plum)}
+  .btn-line:hover{background:var(--plum);color:var(--white)}
+  .btn svg{width:20px;height:20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,240,244,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(109,90,101,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--white),0 2px 8px rgba(63,47,57,.15)}
+  .brand span{font-family:var(--script);font-size:1.9rem;color:var(--mauve);line-height:1}
+  .menu{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;font-weight:600;color:var(--mauve)}
+  .menu a{position:relative;padding:.3rem 0}
+  .menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--rose);transition:right .25s}
+  .menu a:hover::after{right:0}
+  .nav .btn{padding:.65rem 1.2rem;font-size:.85rem}
+  @media (max-width:820px){.menu{display:none}.nav .btn{display:none}}
+
+  /* Hero */
+  .hero{position:relative;padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem);overflow:hidden}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--petal) 0%,transparent 70%);right:-160px;top:-140px;z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(4.2rem,11vw,7.5rem);color:var(--mauve);line-height:.95;margin:.4rem 0 .2rem}
+  .hero .sub{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);font-style:italic;color:var(--plum);margin-bottom:1.1rem}
+  .hero p.lead{margin-bottom:1.8rem}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--white);border:1px solid rgba(109,90,101,.14);padding:.5rem .95rem;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--mauve)}
+  .hero-photos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .hero-photos img{border-radius:220px 220px 22px 22px;aspect-ratio:3/4.4;object-fit:cover;object-position:center 30%;box-shadow:0 20px 40px rgba(63,47,57,.18)}
+  .hero-photos img:nth-child(2){margin-top:3.5rem}
+  .badge{position:absolute;left:-18px;bottom:28px;background:var(--white);padding:.9rem 1.2rem;border-radius:18px;box-shadow:0 12px 30px rgba(63,47,57,.16);text-align:center}
+  .badge b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--rose-dk);line-height:1}
+  .badge small{font-size:.75rem;color:var(--muted);font-weight:600}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photos{max-width:460px;margin-inline:auto;width:100%}
+    .badge{left:6px;bottom:10px}
+  }
+
+  /* Franja */
+  .strip{background:var(--plum);color:var(--petal);padding:1rem 0;overflow:hidden;white-space:nowrap}
+  .strip-track{display:inline-flex;gap:3rem;animation:slide 30s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.25rem}
+  .strip-track span::before{content:"✿";margin-right:3rem;color:var(--rose)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:clamp(4rem,8vw,6.5rem) 0}
+  .head{text-align:center;max-width:640px;margin:0 auto 3rem}
+  .head .lead{margin-inline:auto}
+
+  /* Colección */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(63,47,57,.07);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(63,47,57,.14)}
+  .card .ph{aspect-ratio:3/3.7;overflow:hidden}
+  .card img{width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .6s}
+  .card:hover img{transform:scale(1.05)}
+  .card .body{padding:1.1rem 1.25rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex:1}
+  .card h3{font-size:1.3rem}
+  .card small{display:block;color:var(--muted);font-size:.8rem;font-weight:600;margin-top:.15rem}
+  .ask{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--petal);color:var(--rose-dk);display:grid;place-items:center;transition:background .2s,color .2s}
+  .ask:hover{background:var(--wa);color:#fff}
+  .ask svg{width:20px;height:20px}
+  .note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:2rem}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:1rem}.card h3{font-size:1.1rem}}
+  @media (max-width:560px){.card{position:relative}.card .body{padding:.8rem .9rem 1rem}.card h3{font-size:1.15rem}.ask{position:absolute;top:10px;right:10px;width:40px;height:40px;background:rgba(255,250,252,.92);box-shadow:0 4px 12px rgba(63,47,57,.18)}}
+
+  /* Nosotros */
+  .about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .about-img{position:relative}
+  .about-img img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+  .about-img::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--rose);border-radius:24px;z-index:-1}
+  .about-img{z-index:0}
+  .about p{color:var(--muted);margin-bottom:1rem}
+  .stats{display:flex;gap:2.2rem;margin-top:1.6rem;flex-wrap:wrap}
+  .stats b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--rose-dk);line-height:1}
+  .stats span{font-size:.82rem;color:var(--muted);font-weight:600}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-img{max-width:420px;margin-inline:auto;width:calc(100% - 18px)}}
+
+  /* Cómo comprar */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .step{background:var(--white);border-radius:22px;padding:2rem 1.6rem;text-align:center;border:1px solid rgba(109,90,101,.1)}
+  .step .n{width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;background:var(--petal);display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem;color:var(--rose-dk);font-weight:600}
+  .step h3{font-size:1.45rem;margin-bottom:.5rem}
+  .step p{color:var(--muted);font-size:.95rem}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+  /* Banner */
+  .banner{padding:0}
+  .banner-box{position:relative;border-radius:28px;overflow:hidden;background:var(--plum);color:var(--white);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .banner-box .txt{padding:clamp(2rem,5vw,3.5rem)}
+  .banner-box h2{color:var(--white)}
+  .banner-box h2 em{color:var(--petal)}
+  .banner-box p{color:#e8d6df;margin-bottom:1.6rem}
+  .banner-box img{width:100%;height:100%;object-fit:cover;min-height:260px}
+  @media (max-width:820px){.banner-box{grid-template-columns:1fr}.banner-box img{min-height:200px;max-height:260px}}
+
+  /* Visítenos */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+  .vcard{background:var(--white);border-radius:22px;padding:2rem;border:1px solid rgba(109,90,101,.1)}
+  .vcard h3{font-size:1.6rem;margin-bottom:.8rem}
+  .vcard p{color:var(--muted);margin-bottom:1.2rem}
+  .vcard .row{display:flex;gap:.7rem;flex-wrap:wrap}
+  .vcard .btn{padding:.75rem 1.3rem;font-size:.86rem}
+  .list{list-style:none}
+  .list li{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px dashed rgba(109,90,101,.2);color:var(--mauve)}
+  .list li:last-child{border-bottom:0}
+  .list svg{width:20px;height:20px;flex:0 0 auto;color:var(--rose-dk);margin-top:.15rem}
+  .list a{font-weight:700;color:var(--plum)}
+  @media (max-width:820px){.visit-grid{grid-template-columns:1fr}.vcard{padding:1.5rem}}
+
+  footer{background:var(--plum);color:#d9c6d0;padding:3rem 0 2rem;text-align:center}
+  footer .logo{font-family:var(--script);font-size:2.6rem;color:var(--petal)}
+  footer p{font-size:.88rem;margin-top:.4rem}
+  footer .demo{margin-top:1.6rem;font-size:.75rem;opacity:.6;letter-spacing:.05em}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(31,168,85,.4);animation:pulse 2.6s infinite}
+  .wa-float svg{width:32px;height:32px}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(31,168,85,.4),0 0 0 0 rgba(31,168,85,.45)}50%{box-shadow:0 10px 24px rgba(31,168,85,.4),0 0 0 14px rgba(31,168,85,0)}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.strip-track,.wa-float{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.4 9.4 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.45 9.43M20.1 3.9A11.3 11.3 0 0 0 12.05.6C5.78.6.68 5.7.68 11.97c0 2 .52 3.96 1.52 5.68L.58 23.4l5.9-1.55a11.4 11.4 0 0 0 5.56 1.42h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.04"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.5V4.46A20 20 0 0 0 14.3 4.3c-2.2 0-3.7 1.34-3.7 3.8v2.4H8.1v3h2.5V21z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Cúcula Tienda, inicio"><img src="img/logo.jpg" alt="Logo de Cúcula Tienda"><span>Cúcula</span></a>
+    <ul class="menu">
+      <li><a href="#coleccion">Colección</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#comprar">Cómo comprar</a></li>
+      <li><a href="#visitenos">Visítenos</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" style="padding-top:clamp(2.5rem,6vw,5rem)">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Tienda de vestidos · Alajuela</span>
+        <h1>Cúcula</h1>
+        <p class="sub">Vestidos para enamorarse</p>
+        <p class="lead">Vestidos largos, cortos y estampados para cada ocasión. Visítenos frente a la iglesia de La Agonía o pida el suyo por WhatsApp: hacemos envíos a todo Costa Rica.</p>
+        <div class="hero-btns">
+          <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          <a class="btn btn-line" href="#coleccion">Ver colección</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg width="16" height="16"><use href="#i-box"/></svg>Envíos a todo el país</span>
+          <span class="chip"><svg width="16" height="16"><use href="#i-pin"/></svg>Tienda en Alajuela</span>
+        </div>
+      </div>
+      <div class="hero-photos reveal">
+        <img src="img/p08.jpg" alt="Vestido largo rosado de Cúcula Tienda">
+        <img src="img/p05.jpg" alt="Vestido largo celeste de Cúcula Tienda">
+        <div class="badge"><b>41 mil</b><small>seguidores en Facebook</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Vestidos largos</span><span>Estampados tropicales</span><span>Envíos a todo el país</span><span>Nueva colección</span><span>Vestidos cortos</span><span>Alajuela</span>
+      <span>Vestidos largos</span><span>Estampados tropicales</span><span>Envíos a todo el país</span><span>Nueva colección</span><span>Vestidos cortos</span><span>Alajuela</span>
+    </div>
+  </div>
+
+  <section id="coleccion">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Colección</span>
+        <h2>Nuestros <em>vestidos</em></h2>
+        <p class="lead">Una muestra de lo que llega a la tienda. Toque el botón verde de cualquier vestido para preguntar por tallas y precio.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal"><div class="ph"><img src="img/p01.jpg" alt="Vestido largo con estampado rojo y azul" loading="lazy"></div><div class="body"><div><h3>Maxi tropical</h3><small>Rojo y azul · hombros descubiertos</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20maxi%20tropical%20rojo%20y%20azul" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p02.jpg" alt="Vestido largo con hojas verdes" loading="lazy"></div><div class="body"><div><h3>Hojas verdes</h3><small>Largo · cuello en V</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20hojas%20verdes" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p04.jpg" alt="Vestido corto amarillo pastel con lazo en la espalda" loading="lazy"></div><div class="body"><div><h3>Lazo vainilla</h3><small>Corto · espalda abierta</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20corto%20vainilla%20con%20lazo" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p03.jpg" alt="Vestido largo con estampado café y blanco" loading="lazy"></div><div class="body"><div><h3>Palmas café</h3><small>Largo · manga corta</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20palmas%20caf%C3%A9" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p06.jpg" alt="Vestido corto verde esmeralda" loading="lazy"></div><div class="body"><div><h3>Esmeralda</h3><small>Corto · con vuelos</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20corto%20esmeralda" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p07.jpg" alt="Vestido largo crema con hojas amarillas" loading="lazy"></div><div class="body"><div><h3>Hojas doradas</h3><small>Largo · cuello cruzado</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20hojas%20doradas" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p08.jpg" alt="Vestido largo rosado" loading="lazy"></div><div class="body"><div><h3>Rosa palo</h3><small>Largo · manga con vuelo</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20rosa%20palo" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p05.jpg" alt="Vestido largo celeste" loading="lazy"></div><div class="body"><div><h3>Celeste</h3><small>Largo · estampado suave</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20celeste" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal"><div class="ph"><img src="img/p10.jpg" alt="Vestido largo con estampado mostaza" loading="lazy"></div><div class="body"><div><h3>Mostaza</h3><small>Largo · cintura fruncida</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20mostaza" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+      </div>
+      <p class="note">Nombres de ejemplo. Fotos tomadas de la página de Facebook de la tienda; consulte disponibilidad, tallas y precios por WhatsApp.</p>
+    </div>
+  </section>
+
+  <section id="nosotros" class="about">
+    <div class="wrap about-grid">
+      <div class="about-img reveal"><img src="img/p09.jpg" alt="Vestido de Cúcula Tienda" loading="lazy"></div>
+      <div class="reveal">
+        <span class="eyebrow">Nosotros</span>
+        <h2>Visítenos y <em>enamórese</em></h2>
+        <p>Cúcula es una tienda de vestidos para mujeres en el centro de Alajuela. Buscamos modelos cómodos, frescos y con mucho color, para el día a día, un paseo o una ocasión especial.</p>
+        <p>Si no puede venir a la tienda, no hay problema: le mostramos los modelos por WhatsApp y se lo enviamos a cualquier parte del país.</p>
+        <div class="stats">
+          <div><b>41 mil</b><span>seguidores en Facebook</span></div>
+          <div><b>100%</b><span>la recomiendan (8 opiniones)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Cómo comprar</span>
+        <h2>Su vestido en <em>tres pasos</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h3>Elija</h3><p>Vea la colección aquí o en nuestra página de Facebook y escoja el que más le guste.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>Escríbanos</h3><p>Mándenos un WhatsApp con el modelo y su talla; le confirmamos disponibilidad y precio.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>Reciba</h3><p>Retírelo en la tienda en Alajuela o se lo enviamos a cualquier parte del país.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap">
+      <div class="banner-box reveal">
+        <div class="txt">
+          <span class="eyebrow" style="color:var(--petal)">Nueva colección</span>
+          <h2>Siempre llega <em>algo nuevo</em></h2>
+          <p>Escríbanos y le mandamos fotos de los vestidos que acaban de llegar a la tienda.</p>
+          <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%2C%20%C2%BFqu%C3%A9%20vestidos%20nuevos%20tienen%3F" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Ver lo nuevo</a>
+        </div>
+        <img src="img/portada.jpg" alt="Nueva colección de vestidos de Cúcula Tienda" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="visitenos">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Visítenos</span>
+        <h2>Le esperamos en <em>Alajuela</em></h2>
+      </div>
+      <div class="visit-grid">
+        <div class="vcard reveal">
+          <h3>Ubicación</h3>
+          <p>Alajuela centro, frente a la iglesia de La Agonía.</p>
+          <div class="row">
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Iglesia+La+Agon%C3%ADa+Alajuela+Costa+Rica" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn-line" href="https://waze.com/ul?q=Iglesia%20La%20Agon%C3%ADa%20Alajuela&navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </div>
+        </div>
+        <div class="vcard reveal" id="contacto">
+          <h3>Contacto</h3>
+          <ul class="list">
+            <li><svg><use href="#i-wa"/></svg><span>WhatsApp: <a href="https://wa.me/50671882877" target="_blank" rel="noopener">7188-2877</a></span></li>
+            <li><svg><use href="#i-phone"/></svg><span>Teléfono: <a href="tel:+50671882877">7188-2877</a></span></li>
+            <li><svg><use href="#i-box"/></svg><span>Envíos a todo Costa Rica</span></li>
+            <li><svg><use href="#i-clock"/></svg><span>Horario: consúltelo por WhatsApp</span></li>
+            <li><svg><use href="#i-fb"/></svg><span><a href="https://www.facebook.com/cuculatienda" target="_blank" rel="noopener">Cúcula Tienda CR</a> en Facebook</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Cúcula</div>
+    <p>Tienda de vestidos · Alajuela, Costa Rica · Envíos a todo el país</p>
+    <p class="demo">Sitio demo · Propuesta de diseño</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<!-- menu-movil -->
+<style>
+.mm-btn{display:none}
+.mm-gridwrap{display:flex;align-items:center;justify-self:end;gap:10px}
+@media (max-width:820px){
+  .mm-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:0;cursor:pointer;flex:0 0 auto;color:inherit;background:rgba(127,127,127,.16)}
+  .mm-push{margin-left:auto!important;margin-right:4px!important}
+  .mm-btn.mm-dark{color:#fff;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .mm-btn.mm-fixed{position:fixed;top:14px;right:14px;z-index:999;color:#fff;background:rgba(20,20,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+}
+.mm-btn svg,.mm-x svg{width:24px;height:24px}
+.mm-panel{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mm-panel.open{opacity:1;visibility:visible}
+.mm-sheet{position:absolute;top:0;left:0;right:0;max-height:100%;overflow:auto;background:#fff;color:#1d1d1f;padding:18px 22px 24px;border-radius:0 0 20px 20px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(-14px);transition:transform .2s}
+.mm-panel.open .mm-sheet{transform:none}
+.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:1.05rem}
+.mm-x{width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+.mm-sheet nav a{display:block;padding:14px 2px;font-size:1.08rem;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08)}
+.mm-sheet a.mm-cta{display:block;margin-top:18px;padding:14px;text-align:center;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#1fa855}
+.mm-btn:focus-visible,.mm-x:focus-visible,.mm-sheet a:focus-visible{outline:2px solid #1d6fd6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mm-panel,.mm-sheet{transition:none}}
+</style>
+<script>
+(function(){
+  var NAMES={inicio:'Inicio',nosotros:'Nosotros',servicios:'Servicios',tratamientos:'Tratamientos',menu:'Menú',productos:'Productos',arreglos:'Arreglos',galeria:'Galería',fotos:'Fotos',resultados:'Resultados',equipo:'Equipo',precios:'Precios',planes:'Planes',horario:'Horario',ubicacion:'Ubicación',visitenos:'Visítenos',visita:'Visítenos',visitanos:'Visítenos',contacto:'Contacto',eventos:'Eventos',hospedaje:'Hospedaje',talleres:'Talleres',coleccion:'Colección',catalogo:'Catálogo'};
+  function txt(a){return (a.textContent||'').replace(/\s+/g,' ').trim();}
+  var seen={}, items=[];
+  [].slice.call(document.querySelectorAll('header a[href^="#"], nav a[href^="#"]')).forEach(function(a){
+    var h=a.getAttribute('href'); if(!h||h.length<2||seen[h]) return;
+    if(a.querySelector('img,svg')||/brand|logo/i.test(a.className)) return;
+    var t=txt(a); if(!t||t.length>24) return;
+    if(!document.getElementById(h.slice(1))) return;
+    seen[h]=1; items.push({h:h,t:t});
+  });
+  if(items.length<2){
+    items=[]; seen={};
+    [].slice.call(document.querySelectorAll('section[id], footer[id], div[id]')).forEach(function(s){
+      var id=s.id; if(seen[id]||id==='inicio'||id==='top') return;
+      var k=id.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+      var name=NAMES[k]; if(!name) return;
+      seen[id]=1; items.push({h:'#'+id,t:name});
+    });
+  }
+  if(items.length<2) return;
+  var wa=document.querySelector('a[href*="wa.me"]');
+  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var panel=document.createElement('div'); panel.className='mm-panel'; panel.id='mm-panel';
+  var sheet=document.createElement('div'); sheet.className='mm-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','Menú');
+  var top=document.createElement('div'); top.className='mm-top';
+  var title=document.createElement('span'); title.textContent='Menú';
+  var x=document.createElement('button'); x.type='button'; x.className='mm-x'; x.setAttribute('aria-label','Cerrar menú'); x.innerHTML=X;
+  top.append(title,x); sheet.append(top);
+  var nav=document.createElement('nav');
+  items.forEach(function(i){var a=document.createElement('a'); a.href=i.h; a.textContent=i.t; nav.append(a);});
+  sheet.append(nav);
+  if(wa){var c=document.createElement('a'); c.className='mm-cta'; c.href=wa.href; c.target='_blank'; c.rel='noopener'; c.textContent='Escribir por WhatsApp';
+    var bg=getComputedStyle(wa).backgroundColor; if(bg&&!/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)){c.style.background=bg; c.style.color=getComputedStyle(wa).color;}
+    sheet.append(c);}
+  panel.append(sheet); document.body.append(panel);
+  var btn=document.createElement('button'); btn.type='button'; btn.className='mm-btn'; btn.setAttribute('aria-label','Abrir menú'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mm-panel'); btn.innerHTML=ICON;
+  var host=null;
+  var bar=[].slice.call(document.querySelectorAll('header, nav')).filter(function(e){var r=e.getBoundingClientRect(); return r.top<80&&r.height>0&&r.height<140;})[0];
+  if(bar){var fa=[].slice.call(bar.querySelectorAll('a[href^="#"]')).filter(function(a){return !a.querySelector('img,svg')&&!/brand|logo/i.test(a.className);})[0];
+    if(fa){var list=fa.parentElement; if(list.tagName==='LI') list=list.parentElement; host=(list===bar)?bar:list.parentElement;}}
+  function solid(e){for(;e&&e!==document.body;e=e.parentElement){var c=getComputedStyle(e).backgroundColor; var m=c.match(/[\d.]+/g); if(m&&(m.length<4||+m[3]>0.5)) return true;} return false;}
+  if(host&&!solid(host)) btn.classList.add('mm-dark');
+  if(host&&getComputedStyle(host).display.indexOf('grid')>-1){var last=host.lastElementChild; var wrapEl=document.createElement('span'); wrapEl.className='mm-gridwrap'; host.insertBefore(wrapEl,last); wrapEl.append(last); host=wrapEl;}
+  if(host){var prev=host.lastElementChild; host.append(btn); if(prev&&prev.tagName==='A'&&!prev.querySelector('img')&&!/brand|logo/i.test(prev.className)) prev.classList.add('mm-push');} else {btn.classList.add('mm-fixed'); document.body.append(btn);}
+  if(host&&list){var upd=function(){var cs=getComputedStyle(list); btn.style.display=(cs.display!=='none'&&list.getBoundingClientRect().width>0&&cs.visibility!=='hidden')?'none':'';}; upd(); addEventListener('resize',upd);}
+  function open(){panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.documentElement.style.overflow='hidden'; x.focus();}
+  function close(f){panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.documentElement.style.overflow=''; if(f) btn.focus();}
+  btn.addEventListener('click',open); x.addEventListener('click',function(){close(true);});
+  panel.addEventListener('click',function(e){if(e.target===panel) close(true);});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')) close(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')) close(true);});
+})();
+</script>
+<!-- /menu-movil -->
+
+</body>
+</html>
