@@ -311,7 +311,12 @@
 .mm-panel.open .mm-sheet{transform:none}
 .mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:1.05rem}
 .mm-x{width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+.mm-sheet nav{position:static!important;inset:auto!important;z-index:auto!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:auto!important;width:auto!important;display:block!important;transform:none!important;padding:0!important;margin:0!important;box-shadow:none!important;transition:none!important}
 .mm-sheet nav a{display:block;padding:14px 2px;font-size:1.08rem;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08)}
+.mm-sheet{background:#121513!important;color:#f1f3ef!important;border-bottom:2px solid var(--lime)}
+.mm-sheet nav a{border-bottom-color:rgba(255,255,255,.08)!important;text-transform:uppercase;letter-spacing:.06em}
+.mm-sheet nav a:hover{color:var(--lime)}
+
 .mm-sheet a.mm-cta{display:block;margin-top:18px;padding:14px;text-align:center;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#1fa855}
 .mm-btn:focus-visible,.mm-x:focus-visible,.mm-sheet a:focus-visible{outline:2px solid #1d6fd6;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mm-panel,.mm-sheet{transition:none}}
