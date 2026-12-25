@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Halia · Medicina Estética & Láser en Pérez Zeledón</title>
+<meta name="description" content="Halia Medicina Estética & Láser: belleza con láser, spa y armonización facial con tecnología original. Pérez Zeledón.">
+<meta name="theme-color" content="#2f4636">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f0e7;--sand:#ecdfcf;--latte:#c9a57f;--caramel:#9c6d45;--espresso:#2f211a;--brown:#4a3428;
+  --sage:#2f4636;--sage-l:#e3e9e0;--ink:#2a1f19;--muted:#7a675a;--line:rgba(74,52,40,.14);
+  --serif:'Gilda Display',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--wa:#1fa855;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;color:var(--espresso)}
+h2{font-size:clamp(2.1rem,4.4vw,3.3rem);margin:12px 0 14px}
+h2 em,h1 em{font-style:normal;color:var(--sage)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.92rem;text-decoration:none;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn-dark{background:var(--sage);color:#f3efe6}
+.btn-dark:hover{background:var(--espresso);transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--line);color:var(--espresso)}
+.btn-line:hover{border-color:var(--espresso)}
+section{padding:100px 0}
+
+/* Barra */
+.top{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,box-shadow .35s}
+.top.solid{background:rgba(247,240,231,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.top-in{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.65rem;color:var(--espresso);line-height:1;display:block}
+.brand small{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--caramel);font-weight:700;display:block;margin-top:3px}
+.links{display:flex;gap:30px;font-size:.9rem;font-weight:600;color:var(--brown)}
+.links a{text-decoration:none;opacity:.8;transition:opacity .2s}
+.links a:hover{opacity:1}
+.top .btn{padding:11px 22px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--sand);color:var(--espresso);align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px}
+
+.drawer{position:fixed;inset:0;z-index:200;visibility:hidden;pointer-events:none}
+.drawer.open{visibility:visible;pointer-events:auto}
+.drawer .shade{position:absolute;inset:0;background:rgba(47,33,26,.45);opacity:0;transition:opacity .35s}
+.drawer.open .shade{opacity:1}
+.drawer .sheet{position:absolute;top:0;right:0;bottom:0;width:min(86vw,360px);background:var(--cream);padding:20px 24px 28px;transform:translateX(102%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow:auto}
+.drawer.open .sheet{transform:none}
+.drawer .sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.drawer .x{width:46px;height:46px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center}
+.drawer .x svg{width:22px;height:22px}
+.drawer .list a{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--espresso);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .sheet .btn{margin-top:auto;width:100%}
+.drawer .note{font-size:.82rem;color:var(--muted);margin-top:12px;text-align:center}
+
+/* Portada */
+.hero{min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--cream) 0%,var(--sand) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);margin:18px 0 20px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;gap:30px;margin-top:44px;flex-wrap:wrap}
+.trust div{font-size:.82rem;color:var(--muted)}
+.trust b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;color:var(--espresso)}
+.collage{position:relative;height:min(76vh,620px);min-height:480px}
+.collage figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -30px rgba(47,33,26,.55)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{left:0;top:0;width:62%;height:82%;border-radius:999px 999px 24px 24px}
+.c2{right:0;bottom:0;width:48%;height:56%;border-radius:24px;border:8px solid var(--cream)}
+.c1 img{object-position:center 30%}
+.leaf{position:absolute;right:6%;top:4%;width:120px;height:120px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;color:#efe9dc;text-align:center;font-family:var(--serif);font-size:1.05rem;line-height:1.15;animation:float 6s ease-in-out infinite;box-shadow:0 20px 40px -16px rgba(47,70,54,.7)}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+
+/* Por qué */
+.why{background:var(--espresso);color:#eadccb}
+.why h2{color:#f7efe4}
+.why h2 em{color:var(--latte)}
+.why .eyebrow{color:var(--latte)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.why-card{border:1px solid rgba(234,220,203,.16);border-radius:22px;padding:34px 28px;position:relative;overflow:hidden;transition:background .35s}
+.why-card:hover{background:rgba(234,220,203,.05)}
+.why-card .n{font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--latte);opacity:.9}
+.why-card h3{color:#f7efe4;font-size:1.5rem;margin:14px 0 8px}
+.why-card p{color:#c8b6a2;font-size:.95rem}
+
+/* Encuentra tu tratamiento */
+.finder{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.concerns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.concern{padding:18px 14px;border-radius:18px;background:#fffaf3;border:1.5px solid var(--line);text-align:left;transition:.25s}
+.concern b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--espresso)}
+.concern span{font-size:.8rem;color:var(--muted)}
+.concern:hover{border-color:var(--latte)}
+.concern[aria-pressed="true"]{background:var(--sage);border-color:var(--sage)}
+.concern[aria-pressed="true"] b,.concern[aria-pressed="true"] span{color:#eef0e8}
+.result{margin-top:20px;padding:26px;border-radius:22px;background:var(--sand);min-height:170px}
+.result h3{font-size:1.5rem;margin-bottom:6px}
+.result p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tag{padding:7px 14px;border-radius:999px;background:var(--cream);font-size:.85rem;font-weight:600;color:var(--brown)}
+.result .anim{animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+/* Tratamientos */
+.treat{background:#fffaf3}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 34px}
+.tab{padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.9rem;color:var(--brown);transition:.25s}
+.tab[aria-selected="true"]{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.t-card{border-radius:22px;background:var(--cream);border:1px solid var(--line);padding:28px 24px;animation:rise .5s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s}
+.t-card:hover{transform:translateY(-5px);box-shadow:0 24px 40px -26px rgba(47,33,26,.5)}
+.t-card .ic{width:48px;height:48px;border-radius:14px;background:var(--sage-l);color:var(--sage);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.t-card .ic svg{width:24px;height:24px}
+.t-card h3{font-size:1.4rem;margin-bottom:6px}
+.t-card p{color:var(--muted);font-size:.93rem}
+.t-card a{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:700;color:var(--sage);text-decoration:none}
+.t-card a:hover{text-decoration:underline}
+
+/* Tecnología banda */
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.tech-ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--sand)}
+.tech-ph img{width:100%;height:100%;object-fit:cover}
+.tech-ph .chip{position:absolute;left:18px;bottom:18px;background:rgba(247,240,231,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;padding:12px 16px;font-size:.85rem;color:var(--brown)}
+.tech-ph .chip b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--espresso)}
+.tech-list{display:grid;gap:12px;margin-top:24px}
+.tech-list div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:#fffaf3;border:1px solid var(--line)}
+.tech-list i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--sage);color:#eef0e8;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.85rem;font-weight:700}
+.tech-list b{display:block;color:var(--espresso)}
+.tech-list span{font-size:.9rem;color:var(--muted)}
+
+/* Equipo */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.doc{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:26px;overflow:hidden;background:#fffaf3;border:1px solid var(--line)}
+.doc .ph{aspect-ratio:3/4;background:var(--sand)}
+.doc .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.doc .bd{padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+.doc h3{font-size:1.55rem;margin:8px 0 10px}
+.doc p{color:var(--muted);font-size:.93rem}
+
+/* Consejos */
+.tips{background:var(--sand)}
+.tips-rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,23vw,280px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 20px;scrollbar-width:thin}
+.tips-rail a{scroll-snap-align:start;border-radius:20px;overflow:hidden;aspect-ratio:4/5;position:relative;box-shadow:0 18px 36px -24px rgba(47,33,26,.6)}
+.tips-rail img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tips-rail a:hover img{transform:scale(1.05)}
+
+/* Galería */
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:40px}
+.gal figure{border-radius:20px;overflow:hidden;background:var(--sand)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal .big{grid-row:span 2}
+
+/* Contacto */
+.contact{background:var(--sage);color:#e6ebe2}
+.contact h2{color:#f5f1e8}
+.contact h2 em{color:var(--latte)}
+.contact .eyebrow{color:var(--latte)}
+.c-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.c-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px}
+.c-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);text-decoration:none}
+.c-row:last-child{border-bottom:0}
+.c-row svg{width:22px;height:22px;flex:0 0 auto;color:var(--latte)}
+.c-row b{display:block;color:#f5f1e8;font-weight:600}
+.c-row span{font-size:.85rem;color:#b9c6b7}
+.contact .btn-light{background:#f5f1e8;color:var(--sage)}
+.contact .btn-light:hover{background:#fff;transform:translateY(-2px)}
+.contact .btn-ol{border:1.5px solid rgba(255,255,255,.3);color:#f5f1e8}
+.contact .btn-ol:hover{border-color:#fff}
+.contact .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+footer{background:var(--espresso);color:#b8a593;padding:28px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(31,168,85,.8);transition:transform .3s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .links,.top .btn{display:none}
+  .burger{display:inline-flex}
+  .hero-grid,.finder,.tech,.c-grid{grid-template-columns:1fr}
+  .collage{max-width:520px;width:100%;margin:0 auto;height:520px;min-height:0}
+  .t-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr}
+  .tech-ph{max-width:520px}
+}
+@media (max-width:680px){
+  section{padding:74px 0}
+  .top-in{height:68px}
+  .hero{padding:96px 0 60px;min-height:auto}
+  .collage{height:430px}
+  .leaf{width:96px;height:96px;font-size:.9rem;right:2%}
+  .why-grid,.t-grid{grid-template-columns:1fr}
+  .concerns{grid-template-columns:repeat(2,1fr)}
+  .doc{grid-template-columns:1fr}
+  .doc .ph{aspect-ratio:4/3.4}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .gal .big{grid-column:span 2;grid-row:auto}
+  .hero .ctas .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#inicio" class="brand"><img src="img/logo.jpg" alt="Logo Halia"><span><b>Halia</b><small>Medicina estética & láser</small></span></a>
+    <div class="links"><a href="#tratamientos">Tratamientos</a><a href="#tecnologia">Tecnología</a><a href="#equipo">Equipo</a><a href="#consejos">Consejos</a><a href="#contacto">Contacto</a></div>
+    <a class="btn btn-dark wa" href="#" target="_blank" rel="noopener">Agendar cita</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="sheet-top"><span class="brand"><img src="img/logo.jpg" alt=""><span><b>Halia</b><small>Medicina estética</small></span></span><button class="x" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="list"><a href="#tratamientos">Tratamientos</a><a href="#encontra">Tu tratamiento ideal</a><a href="#tecnologia">Tecnología</a><a href="#equipo">Equipo</a><a href="#consejos">Consejos</a><a href="#contacto">Contacto</a></div>
+    <a class="btn btn-dark wa" href="#" target="_blank" rel="noopener" style="margin-top:28px">Agendar por WhatsApp</a>
+    <p class="note">Pérez Zeledón · Tecnología original</p>
+  </div>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Pérez Zeledón · Desde 2022</span>
+      <h1>Tu piel, en <em>las mejores manos.</em></h1>
+      <p class="lead">Belleza con láser, spa y armonización facial. Tecnología original, protocolos personalizados y un equipo médico que te acompaña en cada etapa.</p>
+      <div class="ctas">
+        <a class="btn btn-dark wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Agendá tu cita</a>
+        <a class="btn btn-line" href="#encontra">Encontrá tu tratamiento</a>
+      </div>
+      <div class="trust">
+        <div><b>4 años</b>cuidando tu piel</div>
+        <div><b>6k</b>personas nos siguen</div>
+        <div><b>100%</b>equipos originales</div>
+      </div>
+    </div>
+    <div class="collage rv">
+      <figure class="c1"><img src="img/p20.jpg" alt="Doctora de Halia"></figure>
+      <figure class="c2"><img src="img/p27.jpg" alt="Tratamiento facial en Halia"></figure>
+      <div class="leaf">Belleza<br>real</div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">¿Por qué elegir Halia?</span><h2>No buscamos perfección, buscamos <em>tu mejor piel</em></h2></div>
+    <div class="why-grid">
+      <div class="why-card rv"><div class="n">01</div><h3>Tecnología original</h3><p>Equipos originales y certificados. Cuando se trata de tu piel, la seguridad no es negociable.</p></div>
+      <div class="why-card rv"><div class="n">02</div><h3>Profesionales capacitados</h3><p>Médicos en formación continua, con conocimiento de anatomía facial y manejo de pacientes.</p></div>
+      <div class="why-card rv"><div class="n">03</div><h3>Atención personalizada</h3><p>Cada piel tiene una historia diferente, por eso cada protocolo se diseña para vos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="encontra">
+  <div class="wrap finder">
+    <div class="rv">
+      <span class="eyebrow">Tu tratamiento ideal</span>
+      <h2>¿Qué te gustaría <em>mejorar?</em></h2>
+      <p class="lead">Elegí lo que más te preocupa y te contamos qué tratamientos podrían ayudarte. La recomendación final siempre se hace en una valoración.</p>
+    </div>
+    <div class="rv">
+      <div class="concerns" id="concerns"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+</section>
+
+<section class="treat" id="tratamientos">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Tratamientos</span><h2>Todo para <em>tu piel</em></h2></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="t-grid" id="tgrid"></div>
+  </div>
+</section>
+
+<section id="tecnologia">
+  <div class="wrap tech">
+    <div class="tech-ph rv"><img src="img/p09.jpg" alt="Equipo láser original en Halia" loading="lazy"><div class="chip"><b>Equipos originales</b>Siempre tener máquinas originales</div></div>
+    <div class="rv">
+      <span class="eyebrow">Tecnología avanzada</span>
+      <h2>No todas las tecnologías <em>son iguales</em></h2>
+      <p class="lead">En Halia apostamos por equipos originales, formación continua y protocolos personalizados.</p>
+      <div class="tech-list">
+        <div><i>M8</i><p><b>Morpheus8</b><span>Radiofrecuencia fraccionada con microagujas para firmeza, textura y grasa localizada.</span></p></div>
+        <div><i>F</i><p><b>Láser Fotona</b><span>Láser para rejuvenecimiento, manchas y calidad de piel.</span></p></div>
+        <div><i>D</i><p><b>New Doublo 2.0</b><span>Ultrasonido focalizado (HIFU) para flacidez y efecto lifting sin cirugía.</span></p></div>
+        <div><i>O</i><p><b>OxyGeneo</b><span>Mucho más que una limpieza facial: exfolia, oxigena y nutre.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">Nuestro equipo</span><h2>Cercanos, <em>y profesionales</em></h2><p class="lead">Nos encanta escuchar y generar confianza, sin olvidar la responsabilidad médica detrás de cada tratamiento.</p></div>
+    <div class="team-grid">
+      <article class="doc rv"><div class="ph"><img src="img/p22.jpg" alt="Dra. Paola Hernández" loading="lazy"></div><div class="bd"><span class="eyebrow">Medicina estética</span><h3>Dra. Paola Hernández</h3><p>Armonización facial, toxina botulínica, labios y tratamientos con láser. Atiende personalmente a sus pacientes y comparte cómo cuida su propia piel.</p></div></article>
+      <article class="doc rv"><div class="ph"><img src="img/p34.jpg" alt="Dr. Juan Carlos Guerrero" loading="lazy"></div><div class="bd"><span class="eyebrow">Medicina estética</span><h3>Dr. Juan Carlos Guerrero</h3><p>Formación en anestesia y manejo de pacientes complejos, con precisión y anatomía facial aplicada todos los días a la medicina estética.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="tips" id="consejos">
+  <div class="wrap">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px">
+      <div><span class="eyebrow">Consejos de piel</span><h2>Aprendé con <em>Halia</em></h2></div>
+      <a class="btn btn-line" href="https://www.instagram.com/halia_medicinaestetica/" target="_blank" rel="noopener">Ver más en Instagram</a>
+    </div>
+    <div class="tips-rail rv" id="tips"></div>
+  </div>
+</section>
+
+<section id="galeria" style="padding-bottom:110px">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">En la clínica</span><h2>Así te <em>cuidamos</em></h2></div>
+    <div class="gal rv">
+      <figure class="big"><img src="img/p25.jpg" alt="Tratamiento facial" loading="lazy"></figure>
+      <figure><img src="img/p02.jpg" alt="Equipo de Halia en tratamiento" loading="lazy"></figure>
+      <figure><img src="img/p07.jpg" alt="Tecnología en Halia" loading="lazy"></figure>
+      <figure><img src="img/p32.jpg" alt="Consulta en Halia" loading="lazy"></figure>
+      <figure><img src="img/p18.jpg" alt="Doctora de Halia" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <span class="eyebrow">Contacto</span>
+      <h2>Agendá tu <em>valoración</em></h2>
+      <p style="color:#c7d2c4;max-width:460px">Escribinos por WhatsApp y te ayudamos a elegir el tratamiento ideal para tu piel. Te enviamos la ubicación exacta al agendar.</p>
+      <div class="row">
+        <a class="btn btn-light wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ol" href="https://www.google.com/maps/search/?api=1&query=Halia+Medicina+Est%C3%A9tica+P%C3%A9rez+Zeled%C3%B3n" target="_blank" rel="noopener">Ver en Google Maps</a>
+      </div>
+    </div>
+    <div class="c-card rv">
+      <a class="c-row wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><div><b>7028-2988</b><span>WhatsApp</span></div></a>
+      <a class="c-row" href="https://www.instagram.com/halia_medicinaestetica/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><div><b>@halia_medicinaestetica</b><span>Instagram</span></div></a>
+      <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Pérez Zeledón</b><span>Ubicación exacta por WhatsApp</span></div></div>
+      <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Citas previas</b><span>Agenda por WhatsApp</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Halia Medicina Estética & Láser</span><span>Sitio demo · Propuesta de diseño</span></div></footer>
+
+<a class="wa-float wa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='https://wa.me/50670282988?text=';
+const msg=t=>WA+encodeURIComponent(t);
+$$('a.wa').forEach(a=>a.href=msg('Hola Halia, quisiera agendar una cita de valoración.'));
+
+/* Barra */
+const top=$('#top');const onS=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+
+/* Menú celular */
+const dr=$('#drawer'),bg=$('#burger');
+const open=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false');bg.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';};
+const close=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true');bg.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';};
+bg.onclick=open;
+dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close();const a=e.target.closest('.list a');if(a){e.preventDefault();close();const t=document.querySelector(a.getAttribute('href'));setTimeout(()=>t&&t.scrollIntoView({behavior:'smooth'}),300);}});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+addEventListener('resize',()=>{if(innerWidth>1000)close();});
+
+/* Encontrá tu tratamiento */
+const C=[
+ {n:'Manchas',s:'Tono disparejo',t:['Láser Fotona','Lámpara de Wood (diagnóstico)','Protocolo despigmentante'],d:'Primero analizamos tu piel, incluso lo que todavía no se ve, y luego elegimos el láser o protocolo indicado.'},
+ {n:'Flacidez',s:'Pérdida de firmeza',t:['New Doublo 2.0 (HIFU)','Morpheus8','Estimulación de colágeno'],d:'Con los años la piel pierde colágeno y firmeza. Se puede estimular antes de que la flacidez aparezca.'},
+ {n:'Arrugas',s:'Líneas de expresión',t:['Toxina botulínica','Armonización facial','Morpheus8'],d:'Resultados naturales que respetan tu expresión: no queremos cambiar quién sos.'},
+ {n:'Textura',s:'Poros y acné',t:['OxyGeneo','Morpheus8','Láser Fotona'],d:'Mejoramos la textura y los poros con tecnología que trabaja desde adentro.'},
+ {n:'Grasa localizada',s:'Abdomen, papada',t:['Morpheus8 corporal','Doublo 2.0'],d:'Tratamientos sin cirugía para moldear zonas puntuales, como el abdomen.'},
+ {n:'Labios',s:'Volumen e hidratación',t:['Relleno de labios','Hidratación profunda'],d:'Labios más definidos e hidratados, siempre con un resultado armonioso.'}
+];
+const cw=$('#concerns'),res=$('#result');
+C.forEach((c,k)=>{const b=document.createElement('button');b.className='concern';b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+c.n+'</b><span>'+c.s+'</span>';b.onclick=()=>pick(k);cw.append(b);});
+function pick(k){[...cw.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));const c=C[k];
+  res.innerHTML='<div class="anim"><span class="eyebrow">Para '+c.n.toLowerCase()+'</span><h3>Te podría ayudar</h3><div class="tags">'+c.t.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><p>'+c.d+'</p><a class="btn btn-dark" style="margin-top:16px" target="_blank" rel="noopener" href="'+msg('Hola Halia, me gustaría una valoración para tratar: '+c.n.toLowerCase()+'.')+'">Consultar por WhatsApp</a></div>';}
+pick(1);
+
+/* Tratamientos */
+const ICON={face:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4c-2 2-2 6 0 9s2 5 1 7M15 3c3 1 5 4 4 8l-1 3 2 1-2 1v2c0 1-1 2-3 2"/><path d="M12 10h1"/></svg>',laser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20 14 10M14 10l2-6 4 4-6 2z"/><path d="M4 13l2 1M7 17l1 2"/></svg>',spa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-5 0-8-3-8-7 3 0 6 1 8 4 2-3 5-4 8-4 0 4-3 7-8 7z"/><path d="M12 17c-2-3-2-8 0-12 2 4 2 9 0 12z"/></svg>',body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="4.5" r="2"/><path d="M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6"/></svg>',scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></svg>'};
+const T={
+ 'Rostro':[['face','Toxina botulínica','Suaviza líneas de expresión con un resultado natural.'],['face','Armonización facial','Equilibrio y proporción para resaltar tus rasgos.'],['face','Relleno de labios','Definición, volumen e hidratación a tu medida.']],
+ 'Láser y tecnología':[['laser','Morpheus8','Firmeza, textura y cicatrices de acné con radiofrecuencia y microagujas.'],['laser','Láser Fotona','Rejuvenecimiento, manchas y calidad de piel.'],['laser','HIFU Doublo 2.0','Efecto lifting sin cirugía para flacidez.']],
+ 'Spa y faciales':[['spa','OxyGeneo','Exfolia, oxigena y nutre: mucho más que una limpieza facial.'],['spa','Limpieza facial profunda','Piel limpia, fresca y preparada para otros tratamientos.'],['spa','Protocolos personalizados','Tu piel no necesita 10 productos, necesita los correctos.']],
+ 'Corporal':[['body','Morpheus8 corporal','Para grasa localizada y firmeza en abdomen y otras zonas.'],['body','Doublo corporal','Tensado y definición de zonas puntuales.']],
+ 'Diagnóstico':[['scan','Lámpara de Wood','Luz ultravioleta para ver alteraciones de la piel antes de que sean evidentes.'],['scan','Valoración médica','Analizamos tu piel y armamos tu plan de tratamiento.']]
+};
+const tabs=$('#tabs'),tg=$('#tgrid');
+Object.keys(T).forEach((k,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>showT(k);tabs.append(b);});
+function showT(k){[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));tg.innerHTML='';
+  T[k].forEach(([ic,n,d],i)=>{const a=document.createElement('article');a.className='t-card';a.style.animationDelay=i*70+'ms';a.innerHTML='<div class="ic">'+ICON[ic]+'</div><h3>'+n+'</h3><p>'+d+'</p><a target="_blank" rel="noopener" href="'+msg('Hola Halia, quisiera información sobre '+n+'.')+'">Consultar →</a>';tg.append(a);});}
+showT('Rostro');
+
+/* Consejos */
+['p13','p26','p21','p17','p29','p31'].forEach(n=>{const a=document.createElement('a');a.href='https://www.instagram.com/halia_medicinaestetica/';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Ver consejo en Instagram');a.innerHTML='<img src="img/'+n+'.jpg" alt="Consejo de piel de Halia" loading="lazy">';$('#tips').append(a);});
+
+/* Apariciones */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.rv').forEach(x=>io.observe(x));
+})();
+</script>
+</body>
+</html>
