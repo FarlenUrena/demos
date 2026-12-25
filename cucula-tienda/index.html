@@ -38,6 +38,8 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.92rem;letter-spacing:.03em;transition:transform .2s,box-shadow .2s,background .2s}
   .btn:hover{transform:translateY(-2px)}
   .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(31,168,85,.25)}
+  .btn-rose{background:var(--rose-dk);color:#fff;box-shadow:0 8px 20px rgba(185,100,138,.3)}
+  .btn-rose:hover{background:var(--plum)}
   .btn-line{border:1.5px solid var(--plum);color:var(--plum)}
   .btn-line:hover{background:var(--plum);color:var(--white)}
   .btn svg{width:20px;height:20px}
@@ -103,6 +105,54 @@
   .note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:2rem}
   @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:1rem}.card h3{font-size:1.1rem}}
   @media (max-width:560px){.card{position:relative}.card .body{padding:.8rem .9rem 1rem}.card h3{font-size:1.15rem}.ask{position:absolute;top:10px;right:10px;width:40px;height:40px;background:rgba(255,250,252,.92);box-shadow:0 4px 12px rgba(63,47,57,.18)}}
+
+  /* Tienda */
+  .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:-1.4rem 0 2.2rem}
+  .filters button{font:inherit;font-size:.86rem;font-weight:700;color:var(--mauve);background:var(--white);border:1px solid rgba(109,90,101,.18);padding:.55rem 1.15rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+  .filters button.on,.filters button:hover{background:var(--plum);color:var(--white);border-color:var(--plum)}
+  .card[hidden]{display:none}
+  .card .ph{position:relative}
+  .tag{position:absolute;top:12px;left:12px;background:var(--rose-dk);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;z-index:1}
+  .price{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--rose-dk);margin-top:.25rem;line-height:1}
+  .add{border:0;cursor:pointer;font:inherit}
+  .add:hover{background:var(--rose-dk);color:#fff}
+  .add.ok{background:var(--rose-dk);color:#fff}
+  .bag-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(109,90,101,.25);background:var(--white);color:var(--plum);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:border-color .2s}
+  .bag-btn:hover{border-color:var(--rose-dk)}
+  .bag-btn svg{width:22px;height:22px}
+  .bag-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--rose-dk);color:#fff;font-size:.7rem;font-weight:700;display:grid;place-items:center;line-height:1}
+  .bag-count:empty{display:none}
+  .bag-btn.bump{animation:bump .4s}
+  @keyframes bump{50%{transform:scale(1.15)}}
+  .nav-end{display:flex;align-items:center;gap:.7rem}
+  @media (max-width:820px){.nav-end{margin-left:auto}}
+  .drawer{position:fixed;inset:0;z-index:200;visibility:hidden}
+  .drawer.open{visibility:visible}
+  .drawer .shade{position:absolute;inset:0;background:rgba(63,47,57,.45);opacity:0;transition:opacity .25s}
+  .drawer.open .shade{opacity:1}
+  .drawer aside{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--blush);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-12px 0 30px rgba(63,47,57,.18)}
+  .drawer.open aside{transform:none}
+  .d-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;border-bottom:1px solid rgba(109,90,101,.14)}
+  .d-head h3{font-size:1.7rem}
+  .d-x{width:42px;height:42px;border:0;border-radius:50%;background:var(--petal);color:var(--plum);font-size:1.4rem;cursor:pointer;line-height:1}
+  .d-items{flex:1;overflow:auto;padding:1rem 1.4rem;list-style:none}
+  .d-item{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px dashed rgba(109,90,101,.2)}
+  .d-item img{width:64px;height:80px;object-fit:cover;object-position:center 28%;border-radius:12px}
+  .d-item b{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.15}
+  .d-item small{color:var(--muted);font-weight:600}
+  .qty{display:flex;align-items:center;gap:.3rem}
+  .qty button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(109,90,101,.25);background:var(--white);color:var(--plum);cursor:pointer;font-size:1rem;line-height:1}
+  .qty span{min-width:20px;text-align:center;font-weight:700}
+  .d-empty{text-align:center;color:var(--muted);padding:3rem 1rem}
+  .d-empty svg{width:48px;height:48px;color:var(--rose);margin:0 auto 1rem}
+  .d-foot{padding:1.2rem 1.4rem 1.5rem;border-top:1px solid rgba(109,90,101,.14);background:var(--white)}
+  .d-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem;font-weight:700}
+  .d-total b{font-family:var(--serif);font-size:1.6rem;color:var(--rose-dk)}
+  .d-foot p{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+  .d-foot .btn{width:100%;justify-content:center}
+  .d-foot .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,120px);background:var(--plum);color:var(--white);padding:.8rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;z-index:150;transition:transform .3s;box-shadow:0 10px 24px rgba(63,47,57,.3);white-space:nowrap}
+  .toast.show{transform:translate(-50%,0)}
 
   /* Nosotros */
   .about{background:var(--white)}
@@ -171,6 +221,8 @@
   <symbol id="i-box" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12.5H6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-bagplus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12.5H6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 10V7a3 3 0 0 1 6 0v3M12 12.5v5M9.5 15h5"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.5V4.46A20 20 0 0 0 14.3 4.3c-2.2 0-3.7 1.34-3.7 3.8v2.4H8.1v3h2.5V21z"/></symbol>
 </svg>
 
@@ -178,12 +230,15 @@
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Cúcula Tienda, inicio"><img src="img/logo.jpg" alt="Logo de Cúcula Tienda"><span>Cúcula</span></a>
     <ul class="menu">
-      <li><a href="#coleccion">Colección</a></li>
+      <li><a href="#tienda">Tienda</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#comprar">Cómo comprar</a></li>
       <li><a href="#visitenos">Visítenos</a></li>
     </ul>
-    <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+    <div class="nav-end">
+      <button type="button" class="bag-btn" id="bagBtn" aria-label="Ver mi bolsa"><svg><use href="#i-bag"/></svg><span class="bag-count" id="bagCount"></span></button>
+      <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+    </div>
   </div>
 </header>
 
@@ -191,16 +246,17 @@
   <section class="hero" style="padding-top:clamp(2.5rem,6vw,5rem)">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <span class="eyebrow">Tienda de vestidos · Alajuela</span>
+        <span class="eyebrow">Tienda en línea de vestidos</span>
         <h1>Cúcula</h1>
         <p class="sub">Vestidos para enamorarse</p>
-        <p class="lead">Vestidos largos, cortos y estampados para cada ocasión. Visítenos frente a la iglesia de La Agonía o pida el suyo por WhatsApp: hacemos envíos a todo Costa Rica.</p>
+        <p class="lead">Vestidos largos, cortos y estampados para cada ocasión. Escoja el suyo, agréguelo a la bolsa y envíe su pedido por WhatsApp: se lo mandamos a cualquier parte de Costa Rica.</p>
         <div class="hero-btns">
-          <a class="btn btn-wa" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
-          <a class="btn btn-line" href="#coleccion">Ver colección</a>
+          <a class="btn btn-rose" href="#tienda"><svg><use href="#i-bag"/></svg>Comprar ahora</a>
+          <a class="btn btn-line" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
         <div class="chips">
           <span class="chip"><svg width="16" height="16"><use href="#i-box"/></svg>Envíos a todo el país</span>
+          <span class="chip"><svg width="16" height="16"><use href="#i-bag"/></svg>Compre desde su celular</span>
           <span class="chip"><svg width="16" height="16"><use href="#i-pin"/></svg>Tienda en Alajuela</span>
         </div>
       </div>
@@ -219,25 +275,30 @@
     </div>
   </div>
 
-  <section id="coleccion">
+  <section id="tienda">
     <div class="wrap">
       <div class="head reveal">
-        <span class="eyebrow">Colección</span>
+        <span class="eyebrow">Tienda en línea</span>
         <h2>Nuestros <em>vestidos</em></h2>
-        <p class="lead">Una muestra de lo que llega a la tienda. Toque el botón verde de cualquier vestido para preguntar por tallas y precio.</p>
+        <p class="lead">Toque la bolsa de cualquier vestido para agregarlo. Cuando termine, envíe su pedido por WhatsApp y le confirmamos talla y envío.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar vestidos">
+        <button type="button" class="on" data-f="todos">Todos</button>
+        <button type="button" data-f="largo">Largos</button>
+        <button type="button" data-f="corto">Cortos</button>
       </div>
       <div class="grid">
-        <article class="card reveal"><div class="ph"><img src="img/p01.jpg" alt="Vestido largo con estampado rojo y azul" loading="lazy"></div><div class="body"><div><h3>Maxi tropical</h3><small>Rojo y azul · hombros descubiertos</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20maxi%20tropical%20rojo%20y%20azul" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p02.jpg" alt="Vestido largo con hojas verdes" loading="lazy"></div><div class="body"><div><h3>Hojas verdes</h3><small>Largo · cuello en V</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20hojas%20verdes" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p04.jpg" alt="Vestido corto amarillo pastel con lazo en la espalda" loading="lazy"></div><div class="body"><div><h3>Lazo vainilla</h3><small>Corto · espalda abierta</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20corto%20vainilla%20con%20lazo" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p03.jpg" alt="Vestido largo con estampado café y blanco" loading="lazy"></div><div class="body"><div><h3>Palmas café</h3><small>Largo · manga corta</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20palmas%20caf%C3%A9" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p06.jpg" alt="Vestido corto verde esmeralda" loading="lazy"></div><div class="body"><div><h3>Esmeralda</h3><small>Corto · con vuelos</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20corto%20esmeralda" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p07.jpg" alt="Vestido largo crema con hojas amarillas" loading="lazy"></div><div class="body"><div><h3>Hojas doradas</h3><small>Largo · cuello cruzado</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20de%20hojas%20doradas" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p08.jpg" alt="Vestido largo rosado" loading="lazy"></div><div class="body"><div><h3>Rosa palo</h3><small>Largo · manga con vuelo</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20rosa%20palo" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p05.jpg" alt="Vestido largo celeste" loading="lazy"></div><div class="body"><div><h3>Celeste</h3><small>Largo · estampado suave</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20celeste" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
-        <article class="card reveal"><div class="ph"><img src="img/p10.jpg" alt="Vestido largo con estampado mostaza" loading="lazy"></div><div class="body"><div><h3>Mostaza</h3><small>Largo · cintura fruncida</small></div><a class="ask" href="https://wa.me/50671882877?text=Hola%2C%20me%20interesa%20el%20vestido%20largo%20mostaza" target="_blank" rel="noopener" aria-label="Preguntar por WhatsApp"><svg><use href="#i-wa"/></svg></a></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><span class="tag">Nuevo</span><img src="img/p01.jpg" alt="Vestido maxi tropical: rojo y azul · hombros descubiertos" loading="lazy"></div><div class="body"><div><h3>Maxi tropical</h3><small>Rojo y azul · hombros descubiertos</small><span class="price">₡21.900</span></div><button type="button" class="ask add" data-n="Maxi tropical" data-p="21900" data-img="img/p01.jpg" aria-label="Agregar Maxi tropical a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><img src="img/p02.jpg" alt="Vestido hojas verdes: largo · cuello en v" loading="lazy"></div><div class="body"><div><h3>Hojas verdes</h3><small>Largo · cuello en V</small><span class="price">₡19.900</span></div><button type="button" class="ask add" data-n="Hojas verdes" data-p="19900" data-img="img/p02.jpg" aria-label="Agregar Hojas verdes a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="corto"><div class="ph"><span class="tag">Nuevo</span><img src="img/p04.jpg" alt="Vestido lazo vainilla: corto · espalda abierta" loading="lazy"></div><div class="body"><div><h3>Lazo vainilla</h3><small>Corto · espalda abierta</small><span class="price">₡16.900</span></div><button type="button" class="ask add" data-n="Lazo vainilla" data-p="16900" data-img="img/p04.jpg" aria-label="Agregar Lazo vainilla a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><img src="img/p03.jpg" alt="Vestido palmas café: largo · manga corta" loading="lazy"></div><div class="body"><div><h3>Palmas café</h3><small>Largo · manga corta</small><span class="price">₡19.900</span></div><button type="button" class="ask add" data-n="Palmas café" data-p="19900" data-img="img/p03.jpg" aria-label="Agregar Palmas café a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="corto"><div class="ph"><img src="img/p06.jpg" alt="Vestido esmeralda: corto · con vuelos" loading="lazy"></div><div class="body"><div><h3>Esmeralda</h3><small>Corto · con vuelos</small><span class="price">₡17.900</span></div><button type="button" class="ask add" data-n="Esmeralda" data-p="17900" data-img="img/p06.jpg" aria-label="Agregar Esmeralda a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><span class="tag">Más vendido</span><img src="img/p07.jpg" alt="Vestido hojas doradas: largo · cuello cruzado" loading="lazy"></div><div class="body"><div><h3>Hojas doradas</h3><small>Largo · cuello cruzado</small><span class="price">₡20.900</span></div><button type="button" class="ask add" data-n="Hojas doradas" data-p="20900" data-img="img/p07.jpg" aria-label="Agregar Hojas doradas a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><img src="img/p08.jpg" alt="Vestido rosa palo: largo · manga con vuelo" loading="lazy"></div><div class="body"><div><h3>Rosa palo</h3><small>Largo · manga con vuelo</small><span class="price">₡22.900</span></div><button type="button" class="ask add" data-n="Rosa palo" data-p="22900" data-img="img/p08.jpg" aria-label="Agregar Rosa palo a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><img src="img/p05.jpg" alt="Vestido celeste: largo · estampado suave" loading="lazy"></div><div class="body"><div><h3>Celeste</h3><small>Largo · estampado suave</small><span class="price">₡19.900</span></div><button type="button" class="ask add" data-n="Celeste" data-p="19900" data-img="img/p05.jpg" aria-label="Agregar Celeste a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
+        <article class="card reveal" data-cat="largo"><div class="ph"><img src="img/p10.jpg" alt="Vestido mostaza: largo · cintura fruncida" loading="lazy"></div><div class="body"><div><h3>Mostaza</h3><small>Largo · cintura fruncida</small><span class="price">₡18.900</span></div><button type="button" class="ask add" data-n="Mostaza" data-p="18900" data-img="img/p10.jpg" aria-label="Agregar Mostaza a la bolsa"><svg><use href="#i-bagplus"/></svg></button></div></article>
       </div>
-      <p class="note">Nombres de ejemplo. Fotos tomadas de la página de Facebook de la tienda; consulte disponibilidad, tallas y precios por WhatsApp.</p>
+      <p class="note">Nombres y precios de ejemplo. Fotos tomadas de la página de Facebook de la tienda.</p>
     </div>
   </section>
 
@@ -261,12 +322,12 @@
     <div class="wrap">
       <div class="head reveal">
         <span class="eyebrow">Cómo comprar</span>
-        <h2>Su vestido en <em>tres pasos</em></h2>
+        <h2>Comprar es <em>muy fácil</em></h2>
       </div>
       <div class="steps">
-        <div class="step reveal"><div class="n">1</div><h3>Elija</h3><p>Vea la colección aquí o en nuestra página de Facebook y escoja el que más le guste.</p></div>
-        <div class="step reveal"><div class="n">2</div><h3>Escríbanos</h3><p>Mándenos un WhatsApp con el modelo y su talla; le confirmamos disponibilidad y precio.</p></div>
-        <div class="step reveal"><div class="n">3</div><h3>Reciba</h3><p>Retírelo en la tienda en Alajuela o se lo enviamos a cualquier parte del país.</p></div>
+        <div class="step reveal"><div class="n">1</div><h3>Agregue a la bolsa</h3><p>Escoja en la tienda los vestidos que le gusten y agréguelos a su bolsa.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>Envíe su pedido</h3><p>Su pedido nos llega por WhatsApp; le confirmamos tallas, disponibilidad y el costo de envío.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>Reciba</h3><p>Se lo enviamos a cualquier parte del país, o lo retira en la tienda en Alajuela.</p></div>
       </div>
     </div>
   </section>
@@ -325,7 +386,70 @@
 
 <a class="wa-float" href="https://wa.me/50671882877?text=Hola%20C%C3%BAcula%2C%20quisiera%20ver%20los%20vestidos%20disponibles" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <aside role="dialog" aria-modal="true" aria-label="Mi bolsa">
+    <div class="d-head"><h3>Mi bolsa</h3><button type="button" class="d-x" data-close aria-label="Cerrar bolsa">×</button></div>
+    <ul class="d-items" id="dItems"></ul>
+    <div class="d-foot">
+      <div class="d-total"><span>Total</span><b id="dTotal">₡0</b></div>
+      <p>El envío se calcula según su provincia. Le confirmamos todo por WhatsApp.</p>
+      <a class="btn btn-wa" id="dSend" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+  (function(){
+    var bag=[], fmt=function(n){return '₡'+n.toLocaleString('es-CR').replace(/\s|,/g,'.')};
+    var $=function(id){return document.getElementById(id)};
+    var drawer=$('drawer'), toastT;
+    function count(){return bag.reduce(function(a,i){return a+i.q},0)}
+    function render(){
+      var c=count(); $('bagCount').textContent=c||'';
+      $('bagBtn').setAttribute('aria-label','Ver mi bolsa'+(c?' ('+c+')':''));
+      var ul=$('dItems'); ul.innerHTML='';
+      if(!bag.length){ul.innerHTML='<li class="d-empty"><svg><use href="#i-bag"/></svg>Su bolsa está vacía.<br>Agregue un vestido de la tienda.</li>'}
+      bag.forEach(function(i,k){
+        var li=document.createElement('li'); li.className='d-item';
+        li.innerHTML='<img src="'+i.img+'" alt=""><div><b></b><small>'+fmt(i.p)+'</small></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button type="button" aria-label="Agregar uno">+</button></div>';
+        li.querySelector('b').textContent=i.n;
+        var b=li.querySelectorAll('.qty button');
+        b[0].onclick=function(){i.q--; if(!i.q) bag.splice(k,1); render()};
+        b[1].onclick=function(){i.q++; render()};
+        ul.append(li);
+      });
+      var t=bag.reduce(function(a,i){return a+i.p*i.q},0); $('dTotal').textContent=fmt(t);
+      var send=$('dSend');
+      if(bag.length){
+        var msg='Hola Cúcula! Quiero hacer este pedido:\n'+bag.map(function(i){return '• '+i.q+' x '+i.n+' ('+fmt(i.p)+')'}).join('\n')+'\nTotal: '+fmt(t)+'\n¿Qué tallas tienen disponibles?';
+        send.href='https://wa.me/50671882877?text='+encodeURIComponent(msg); send.setAttribute('aria-disabled','false');
+      } else {send.href='#'; send.setAttribute('aria-disabled','true')}
+    }
+    function openBag(){drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; drawer.querySelector('.d-x').focus()}
+    function closeBag(){drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; $('bagBtn').focus()}
+    $('bagBtn').onclick=openBag;
+    drawer.querySelectorAll('[data-close]').forEach(function(e){e.onclick=closeBag});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open')) closeBag()});
+    document.querySelectorAll('.add').forEach(function(b){
+      b.addEventListener('click',function(){
+        var n=b.dataset.n, f=bag.filter(function(i){return i.n===n})[0];
+        if(f) f.q++; else bag.push({n:n,p:+b.dataset.p,img:b.dataset.img,q:1});
+        render();
+        b.classList.add('ok'); setTimeout(function(){b.classList.remove('ok')},900);
+        var bb=$('bagBtn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+        var t=$('toast'); t.textContent='“'+n+'” se agregó a su bolsa'; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('show')},2200);
+      });
+    });
+    document.querySelectorAll('.filters button').forEach(function(b){
+      b.onclick=function(){
+        document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x===b)});
+        document.querySelectorAll('#tienda .card').forEach(function(c){c.hidden=b.dataset.f!=='todos'&&c.dataset.cat!==b.dataset.f; c.classList.add('in')});
+      };
+    });
+    render();
+  })();
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
