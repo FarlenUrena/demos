@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Velvet Rose · Maquillaje y accesorios</title>
+<meta name="description" content="Velvet Rose: maquillaje, cuidado capilar y accesorios de tus marcas favoritas. Pedidos por WhatsApp.">
+<meta name="theme-color" content="#6e0b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#6e0b2e;--wine-d:#3a0617;--berry:#a3164a;--pink:#e2457d;
+  --rose:#f7c9d6;--blush:#fdecf1;--cream:#fffafb;
+  --ink:#2a0d17;--muted:#7a5a65;--line:rgba(58,6,23,.12);
+  --serif:'Young Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+h2 em{font-style:normal;color:var(--berry)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--berry)}
+.kick::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:16px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn svg{width:20px;height:20px}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 12px 28px -12px rgba(226,69,125,.9)}
+.btn-pink:hover{transform:translateY(-2px);background:#d23670}
+.btn-soft{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-soft:hover{background:rgba(255,255,255,.22)}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-wine:hover{background:var(--wine-d);transform:translateY(-2px)}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--muted);max-width:420px}
+
+/* Barra */
+.top{background:var(--wine-d);color:var(--rose);font-size:.78rem;font-weight:600;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,250,251,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:12px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:var(--wine);letter-spacing:.02em;line-height:1}
+.brand small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:3px}
+.nav{display:flex;gap:6px}
+.nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:12px;transition:background .25s,color .25s}
+.nav a:hover{background:var(--blush);color:var(--berry)}
+.ibtn{position:relative;width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:var(--blush);color:var(--wine);transition:background .25s}
+.ibtn:hover{background:var(--rose)}
+.ibtn svg{width:22px;height:22px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--pink);color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .3s var(--ease)}
+.badge.on{transform:scale(1)}
+.menu-btn{display:none}
+
+/* Menú celular */
+.mnav{position:fixed;inset:0;z-index:300;visibility:hidden}
+.mnav.open{visibility:visible}
+.mnav .bg{position:absolute;inset:0;background:rgba(42,13,23,.5);opacity:0;transition:opacity .3s}
+.mnav.open .bg{opacity:1}
+.mnav .sheet{position:absolute;left:10px;right:10px;top:10px;background:var(--cream);border-radius:24px;padding:18px 20px 22px;transform:translateY(-20px);opacity:0;transition:.35s var(--ease)}
+.mnav.open .sheet{transform:none;opacity:1}
+.mnav .st{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mnav nav a{display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:1.35rem}
+.mnav nav a::after{content:"→";font-family:var(--sans);color:var(--pink)}
+.mnav .btn{width:100%;margin-top:18px}
+
+/* Portada */
+.hero{background:radial-gradient(90% 120% at 85% 10%,#a3164a 0%,transparent 55%),radial-gradient(70% 90% at 0% 100%,#4d0820,transparent 60%),var(--wine);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:60px;background:var(--cream);clip-path:ellipse(70% 100% at 50% 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+.hero .kick{color:var(--rose)}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);margin:18px 0 20px}
+.hero h1 span{color:var(--rose)}
+.hero p{color:#f6d6df;max-width:470px;font-size:1.06rem;margin-bottom:30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chipsrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.chipsrow span{font-size:.8rem;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fbe3ea}
+.collage{position:relative;height:540px}
+.pc{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border:6px solid #fff;background:#fff;transition:transform .6s var(--ease)}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc.a{width:52%;height:78%;left:4%;top:8%;transform:rotate(-6deg);z-index:2}
+.pc.b{width:46%;height:62%;right:2%;top:0;transform:rotate(5deg);z-index:1}
+.pc.c{width:44%;height:46%;right:10%;bottom:0;transform:rotate(-2deg);z-index:3}
+.collage:hover .pc.a{transform:rotate(-8deg) translateX(-10px)}
+.collage:hover .pc.b{transform:rotate(8deg) translateY(-8px)}
+.collage:hover .pc.c{transform:rotate(1deg) translateY(6px)}
+.sticker{position:absolute;z-index:4;left:44%;top:46%;background:var(--rose);color:var(--wine);font-family:var(--serif);padding:12px 18px;border-radius:999px;font-size:1rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transform:rotate(-8deg);white-space:nowrap}
+
+/* Marcas */
+.brands{padding:34px 0 10px;overflow:hidden}
+.brands p{text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.track{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite}
+.track span{font-family:var(--serif);font-size:1.7rem;color:var(--wine);opacity:.85;white-space:nowrap}
+.track span::after{content:"✦";margin-left:46px;color:var(--pink);font-size:1rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Categorías */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;text-align:left;color:#fff;background:var(--rose)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cat:hover img{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(58,6,23,.78),transparent 55%)}
+.cat span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font-family:var(--serif);font-size:1.3rem;line-height:1.1}
+.cat small{display:block;font-family:var(--sans);font-size:.75rem;font-weight:600;opacity:.85;margin-top:4px}
+
+/* Tienda */
+#tienda{background:var(--blush)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.fchip{padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.88rem;transition:.25s}
+.fchip:hover{border-color:var(--pink);color:var(--berry)}
+.fchip.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line);animation:in .55s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(110,11,46,.55)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.prod .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--rose)}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.prod:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;left:12px;top:12px;font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;color:var(--berry)}
+.tag.order{background:var(--wine);color:#fff}
+.prod .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .br{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.prod h3{font-family:var(--sans);font-weight:700;font-size:1rem;line-height:1.3}
+.prod p{font-size:.85rem;color:var(--muted);flex:1}
+.add{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;background:var(--blush);color:var(--wine);font-weight:700;font-size:.88rem;transition:.25s}
+.add:hover{background:var(--wine);color:#fff}
+.add.in{background:var(--wine);color:#fff}
+.add svg{width:18px;height:18px}
+.note{margin-top:26px;text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* Tono */
+.shade{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lips{position:relative;aspect-ratio:1;max-width:460px;margin:0 auto;width:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--blush) 40%,var(--rose) 100%);display:flex;align-items:center;justify-content:center}
+.lips svg{width:72%;filter:drop-shadow(0 20px 30px rgba(110,11,46,.35))}
+.lips path.fill{transition:fill .6s var(--ease)}
+.lips .lbl{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 26px}
+.sw button{width:52px;height:52px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.sw button:hover{transform:scale(1.08)}
+.sw button.on{box-shadow:0 0 0 2px var(--wine);transform:scale(1.1)}
+.shade p.lead{color:var(--muted);max-width:440px;margin-top:14px}
+
+/* Rutinas */
+.rut{background:var(--wine-d);color:#fff}
+.rut h2 em{color:var(--rose)}
+.rut .kick{color:var(--rose)}
+.rut .head p{color:#e6bfcb}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden}
+.rcard .ph{aspect-ratio:16/11;overflow:hidden}
+.rcard .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.rcard .bd{padding:22px}
+.rcard h3{font-size:1.45rem;margin-bottom:12px}
+.rcard ol{list-style:none;counter-reset:r;display:grid;gap:10px}
+.rcard li{counter-increment:r;display:flex;gap:12px;font-size:.92rem;color:#f1d3dc}
+.rcard li::before{content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+/* Galería */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gal a{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/14}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal a:hover img{transform:scale(1.06)}
+.gal a span{position:absolute;inset:auto 0 0 0;padding:30px 12px 12px;background:linear-gradient(to top,rgba(58,6,23,.85),transparent);color:#fff;font-size:.8rem;font-weight:600;line-height:1.3;opacity:0;transform:translateY(8px);transition:.35s}
+.gal a:hover span{opacity:1;transform:none}
+
+/* Cómo pedir */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 26px}
+.step i{display:inline-flex;width:48px;height:48px;border-radius:16px;background:var(--blush);color:var(--berry);align-items:center;justify-content:center;font-style:normal;font-family:var(--serif);font-size:1.4rem;margin-bottom:16px}
+.step h3{font-size:1.35rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.94rem}
+
+/* Contacto */
+.contact{padding:0 0 96px}
+.cbox{background:linear-gradient(135deg,var(--wine),var(--berry));color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cbox::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-160px;background:rgba(247,201,214,.15)}
+.cbox h2 em{color:var(--rose)}
+.cbox p{color:#f6d6df;margin:14px 0 26px;max-width:440px}
+.cbox .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.clist{display:grid;gap:12px;position:relative}
+.clist a,.clist div{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.1);text-decoration:none}
+.clist a:hover{background:rgba(255,255,255,.18)}
+.clist svg{width:24px;height:24px;flex:0 0 auto;color:var(--rose)}
+.clist b{display:block;font-size:.95rem}
+.clist small{color:#f0c6d3;font-size:.82rem}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:.82rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Bolsa */
+.ov{position:fixed;inset:0;z-index:200;visibility:hidden}
+.ov.open{visibility:visible}
+.ov .bg{position:absolute;inset:0;background:rgba(42,13,23,.5);opacity:0;transition:opacity .35s}
+.ov.open .bg{opacity:1}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(100%,410px);background:var(--cream);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--ease)}
+.ov.open .panel{transform:none}
+.ph-h{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.ph-h h3{font-size:1.5rem}
+.items{flex:1;overflow:auto;padding:6px 22px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:78px;object-fit:cover;border-radius:12px}
+.it b{display:block;font-size:.92rem}
+.it small{color:var(--muted);font-size:.78rem}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:28px;height:28px;border-radius:50%;background:var(--blush);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:56px 10px}
+.empty b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--ink);margin-bottom:6px}
+.pf{padding:18px 22px 22px;border-top:1px solid var(--line);background:#fff}
+.pf .btn{width:100%}
+.pf small{display:block;text-align:center;color:var(--muted);margin-top:10px;font-size:.8rem}
+
+.float{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.float:hover{transform:scale(1.08)}
+.float svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:400;transform:translate(-50%,150%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-size:.88rem;font-weight:600;transition:transform .45s var(--ease);max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  section{padding:72px 0}
+  .hero{padding:44px 0 80px}
+  .hero-grid,.shade,.cbox{grid-template-columns:1fr}
+  .collage{height:430px;max-width:460px;width:100%;margin:10px auto 0}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .rgrid,.steps{grid-template-columns:1fr}
+  .cbox{padding:34px 24px;border-radius:26px}
+  .prod .bd{padding:12px}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 28px)}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .cat:last-child{grid-column:1/-1;aspect-ratio:16/9}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .collage{height:360px}
+  .brand small{display:none}
+  .prod h3{font-size:.92rem}
+  .prod p{display:none}
+  .sticker{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">Envíos y pedidos por WhatsApp · Productos originales de tus marcas favoritas 💖</div>
+
+<header>
+  <div class="wrap bar">
+    <a href="#inicio" class="brand" aria-label="Velvet Rose, inicio"><img src="img/logo.jpg" alt=""><span><b>VELVET ROSE</b><small>Maquillaje · Accesorios</small></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#tienda">Tienda</a><a href="#tono">Tu tono</a><a href="#rutinas">Rutinas</a><a href="#pedir">Cómo pedir</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="ibtn" id="bagBtn" aria-label="Ver mi pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="count">0</span></button>
+    <button class="ibtn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="st"><a href="#inicio" class="brand" data-close><img src="img/logo.jpg" alt=""><span><b>VELVET ROSE</b></span></a><button class="ibtn" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <nav><a href="#tienda">Tienda</a><a href="#categorias">Categorías</a><a href="#tono">Encuentra tu tono</a><a href="#rutinas">Rutinas</a><a href="#pedir">Cómo pedir</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn btn-pink" href="https://wa.me/message/AX2Y2YVIDPCGO1" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kick">Maquillaje · Cuidado capilar · Accesorios</span>
+      <h1>Tu rutina de belleza, <span>en un solo lugar.</span></h1>
+      <p>Pestañinas, gloss, rubores y tratamientos para el cabello de las marcas que amas. Elige tus favoritos, arma tu pedido y te lo confirmamos por WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn btn-pink" href="#tienda">Ver productos</a>
+        <a class="btn btn-soft" href="https://wa.me/message/AX2Y2YVIDPCGO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir por WhatsApp</a>
+      </div>
+      <div class="chipsrow"><span>Productos originales</span><span>Todas las referencias</span><span>Pedidos especiales</span></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="pc b"><img src="img/p02.jpg" alt=""></div>
+      <div class="pc a"><img src="img/p05.jpg" alt=""></div>
+      <div class="pc c"><img src="img/p09.jpg" alt=""></div>
+      <span class="sticker">El favorito de todas 🤍</span>
+    </div>
+  </div>
+</section>
+
+<div class="brands" aria-label="Marcas">
+  <p>Marcas que encuentras aquí</p>
+  <div class="track" id="track"><span>Ruby Rose</span><span>Dolce Bella</span><span>Milagros</span><span>Click Hair</span><span>Bloomshell</span><span>Sheglam</span><span>Samy</span><span>Melu</span><span>Atenea</span><span>Bioaqua</span><span>Origen Botánico</span><span>Lula</span><span>Purpure</span><span>Garnier</span></div>
+</div>
+
+<section id="categorias" style="padding-top:70px">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">Categorías</span><h2>¿Qué estás <em>buscando hoy?</em></h2></div><p>Toca una categoría y te mostramos los productos.</p></div>
+    <div class="cats rv" id="cats"></div>
+  </div>
+</section>
+
+<section id="tienda">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">Tienda</span><h2>Lo más <em>pedido</em></h2></div><p>Agrega a tu pedido lo que te guste. Al final lo envías por WhatsApp y te confirmamos precio y disponibilidad.</p></div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Catálogo de muestra armado con las publicaciones de @velvet_rose.04. Precios y disponibilidad se confirman por WhatsApp.</p>
+  </div>
+</section>
+
+<section id="tono">
+  <div class="wrap shade">
+    <div class="lips rv">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path class="fill" id="lipFill" fill="#d9677f" d="M100 26c-8-14-26-22-40-16C44 16 30 34 6 48c20 10 34 38 94 52 60-14 74-42 94-52-24-14-38-32-54-38-14-6-32 2-40 16z"/><path d="M6 48c34 8 60 8 94 2 34 6 60 6 94-2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="72" cy="74" rx="20" ry="6" fill="rgba(255,255,255,.35)"/></svg>
+      <span class="lbl" id="lipLbl">Rosa Nude</span>
+    </div>
+    <div class="rv">
+      <span class="kick">Encuentra tu tono</span>
+      <h2>Juega con los <em>colores</em></h2>
+      <p class="lead">Toca un color y mira cómo se ve. Cuando encuentres el tuyo, agrégalo a tu pedido y te ayudamos a elegir la referencia exacta.</p>
+      <div class="sw" id="sw"></div>
+      <button class="btn btn-wine" id="addShade">Agregar este tono a mi pedido</button>
+    </div>
+  </div>
+</section>
+
+<section class="rut" id="rutinas">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">Rutinas</span><h2>Cuida tu cabello <em>paso a paso</em></h2></div><p>Las rutinas que más nos preguntan, con los productos que tenemos en tienda.</p></div>
+    <div class="rgrid">
+      <article class="rcard rv"><div class="ph"><img src="img/p17.jpg" alt="Rutina de cuidado térmico Milagros" loading="lazy"></div><div class="bd"><h3>Cuidado térmico</h3><ol><li>Lava con shampoo Milagros según tu tipo de cabello.</li><li>Aplica la mascarilla de la línea profesional.</li><li>Protege antes de secar o planchar.</li></ol></div></article>
+      <article class="rcard rv"><div class="ph"><img src="img/p16.jpg" alt="Ritual Botánico" loading="lazy"></div><div class="bd"><h3>Ritual botánico</h3><ol><li>Limpieza suave con ingredientes naturales.</li><li>Bomba nutritiva de Origen Botánico.</li><li>Sella las puntas y deja actuar.</li></ol></div></article>
+      <article class="rcard rv"><div class="ph"><img src="img/p08.jpg" alt="Perfumes capilares Click Hair" loading="lazy"></div><div class="bd"><h3>Oler rico todo el día</h3><ol><li>Elige tu perfume capilar Click Hair favorito.</li><li>Aplica a medios y puntas, nunca en la raíz.</li><li>Retoca en la tarde para refrescar.</li></ol></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">@velvet_rose.04</span><h2>Lo nuevo <em>en Instagram</em></h2></div><a class="btn btn-wine" href="https://www.instagram.com/velvet_rose.04/" target="_blank" rel="noopener">Síguenos</a></div>
+    <div class="gal rv" id="gal"></div>
+  </div>
+</section>
+
+<section id="pedir" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick">Fácil y rápido</span><h2>¿Cómo <em>pedir?</em></h2></div></div>
+    <div class="steps">
+      <div class="step rv"><i>1</i><h3>Arma tu pedido</h3><p>Toca "Agregar" en los productos que te gusten. Puedes cambiar cantidades cuando quieras.</p></div>
+      <div class="step rv"><i>2</i><h3>Envíalo por WhatsApp</h3><p>Con un toque nos llega la lista completa. Te confirmamos precio, tono y disponibilidad.</p></div>
+      <div class="step rv"><i>3</i><h3>Recíbelo</h3><p>Coordinamos el pago y la entrega. ¿Buscas algo que no ves? Lo pedimos para ti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div>
+        <span class="kick" style="color:var(--rose)">Contacto</span>
+        <h2>Te ayudamos a elegir <em>tu favorito</em></h2>
+        <p>Escríbenos para precios, tonos o pedidos especiales. Respondemos por WhatsApp e Instagram.</p>
+        <div class="ctas"><a class="btn btn-pink" href="https://wa.me/message/AX2Y2YVIDPCGO1" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+      </div>
+      <div class="clist">
+        <a href="https://wa.me/message/AX2Y2YVIDPCGO1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg><span><b>WhatsApp</b><small>Pedidos y consultas</small></span></a>
+        <a href="https://www.instagram.com/velvet_rose.04/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span><b>@velvet_rose.04</b><small>Novedades todos los días</small></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=P%C3%A1ramo%2C%20Santander" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Páramo, Santander</b><small>Ver en el mapa</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Velvet Rose · Maquillaje y accesorios</span><span>Sitio demo · Propuesta de diseño</span></div></footer>
+
+<div class="ov" id="drawer" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-label="Mi pedido">
+    <div class="ph-h"><h3>Mi pedido</h3><button class="ibtn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="items" id="items"></div>
+    <div class="pf" id="pf"><button class="btn btn-pink" id="send">Enviar pedido por WhatsApp</button><small>Copiamos tu lista para que la pegues en el chat.</small></div>
+  </aside>
+</div>
+
+<a class="float" href="https://wa.me/message/AX2Y2YVIDPCGO1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='https://wa.me/message/AX2Y2YVIDPCGO1';
+const CATS={rostro:'Rostro',labios:'Labios',ojos:'Ojos',capilar:'Cuidado capilar',accesorios:'Accesorios'};
+const CATIMG={rostro:'p09',labios:'p05',ojos:'p06',capilar:'p03',accesorios:'p14'};
+const P=[
+ {id:1,n:'Gloss Dolce Bella',b:'Dolce Bella',c:'labios',i:'p05',d:'Los nuevos gloss en tonos nude y rosa, brillo jugoso.',t:'Nuevo'},
+ {id:2,n:'Pestañina Red',b:'Ruby Rose',c:'ojos',i:'p06',d:'Mirada de impacto con un solo paso.',t:'Favorito'},
+ {id:3,n:'Pestañinas profesionales',b:'Ruby Rose',c:'ojos',i:'p07',d:'Todas las referencias y colores disponibles.'},
+ {id:4,n:'Rubores compactos',b:'Bloomshell',c:'rostro',i:'p09',d:'Nuevos empaques, color que se difumina fácil.',t:'Nuevo'},
+ {id:5,n:'Corrector Soft Muse',b:'Melu',c:'rostro',i:'p02',d:'Cobertura ligera y acabado natural.'},
+ {id:6,n:'Polvos sueltos',b:'Samy',c:'rostro',i:'p13',d:'Blossom, Loose y Glowy: 7 referencias.',t:'Bajo pedido',o:1},
+ {id:7,n:'Lip balm Girly',b:'Girl',c:'labios',i:'p12',d:'Hidratación con color en tonos para todas.',t:'Bajo pedido',o:1},
+ {id:8,n:'Colección Alicia',b:'Melu',c:'labios',i:'p04',d:'Labiales y accesorios de edición especial.'},
+ {id:9,n:'Shampoo Milagros',b:'Milagros',c:'capilar',i:'p01',d:'Elige el indicado para tu tipo de cabello.'},
+ {id:10,n:'Mascarilla línea profesional',b:'Milagros',c:'capilar',i:'p10',d:'La nueva línea profesional para un cabello suave.'},
+ {id:11,n:'Línea Afro & Curly',b:'Anyeluz',c:'capilar',i:'p03',d:'Shampoo, acondicionador y crema para rizos definidos.'},
+ {id:12,n:'Perfumes capilares',b:'Click Hair',c:'capilar',i:'p08',d:'Tu cabello oliendo rico todo el día.',t:'Favorito'},
+ {id:13,n:'Bomba nutritiva',b:'Origen Botánico',c:'capilar',i:'p16',d:'Ritual botánico para nutrir y dar brillo.'},
+ {id:14,n:'Kit Click Hair',b:'Click Hair',c:'capilar',i:'p15',d:'Todo lo que necesitas para oler rico.'},
+ {id:15,n:'Llaveros',b:'Bloomshell',c:'accesorios',i:'p14',d:'Llaveros con espejo y bálsamo, ideales para regalar.'},
+ {id:16,n:'Rutina térmica',b:'Milagros',c:'capilar',i:'p17',d:'Protección para secador y plancha.'}
+];
+const byId=id=>P.find(p=>p.id===id)||null;
+const img=n=>'img/'+n+'.jpg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2300);};
+
+/* Marcas: duplicar para el loop */
+$('#track').innerHTML+=$('#track').innerHTML;
+
+/* Capas */
+function layer(root,opener){
+  const api={open(){root.classList.add('open');root.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';opener&&opener.setAttribute('aria-expanded','true');},
+    close(){root.classList.remove('open');root.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';opener&&opener.setAttribute('aria-expanded','false');},
+    get isOpen(){return root.classList.contains('open');}};
+  root.addEventListener('click',e=>{if(e.target.closest('[data-close]'))api.close();});
+  return api;
+}
+const menu=layer($('#mnav'),$('#menuBtn'));
+$('#menuBtn').onclick=menu.open;
+$$('#mnav nav a').forEach(a=>a.addEventListener('click',()=>menu.close()));
+const drawer=layer($('#drawer'),$('#bagBtn'));
+$('#bagBtn').onclick=()=>{renderBag();drawer.open();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.close();drawer.close();}});
+addEventListener('resize',()=>{if(innerWidth>860&&menu.isOpen)menu.close();});
+
+/* Pedido */
+const KEY='velvet-pedido';
+let bag=JSON.parse(sessionStorage.getItem(KEY)||'[]');
+function save(){sessionStorage.setItem(KEY,JSON.stringify(bag));const n=bag.reduce((t,i)=>t+i.q,0);$('#count').textContent=n;$('#count').classList.toggle('on',n>0);}
+function add(item){const f=bag.find(i=>i.k===item.k);if(f)f.q++;else bag.push(Object.assign({q:1},item));save();toast(item.n+' agregado a tu pedido');renderGrid();}
+function renderBag(){
+  const box=$('#items');box.innerHTML='';$('#pf').style.display=bag.length?'block':'none';
+  if(!bag.length){box.innerHTML='<div class="empty"><b>Tu pedido está vacío</b>Agrega tus productos favoritos desde la tienda.</div>';return;}
+  bag.forEach(i=>{const r=document.createElement('div');r.className='it';
+    r.innerHTML='<img src="'+img(i.i)+'" alt=""><div><b>'+esc(i.n)+'</b><small>'+esc(i.b)+'</small></div><div class="q"><button data-a="-" aria-label="Menos">−</button><span>'+i.q+'</span><button data-a="+" aria-label="Más">+</button></div>';
+    r.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='+')i.q++;else{i.q--;if(i.q<1)bag=bag.filter(x=>x!==i);}save();renderBag();renderGrid();};
+    box.append(r);});
+}
+$('#send').onclick=async()=>{
+  const txt='Hola Velvet Rose! Quiero hacer este pedido:\n'+bag.map(i=>'- '+i.q+' × '+i.n+' ('+i.b+')').join('\n')+'\n¿Me confirman precio y disponibilidad?';
+  try{await navigator.clipboard.writeText(txt);toast('Pedido copiado: pégalo en el chat');}catch(e){}
+  setTimeout(()=>window.open(WA,'_blank','noopener'),600);
+};
+save();
+
+/* Tienda */
+let cat='all';
+function renderFilters(){const f=$('#filters');f.innerHTML='';[['all','Todo'],...Object.entries(CATS)].forEach(([k,n])=>{const b=document.createElement('button');b.className='fchip'+(cat===k?' on':'');b.textContent=n;b.setAttribute('role','tab');b.onclick=()=>{cat=k;renderFilters();renderGrid();};f.append(b);});}
+function renderGrid(){
+  const g=$('#grid');const keep=g.dataset.cat===cat;g.dataset.cat=cat;g.innerHTML='';
+  P.filter(p=>cat==='all'||p.c===cat).forEach((p,k)=>{
+    const inBag=bag.find(i=>i.k==='p'+p.id);
+    const a=document.createElement('article');a.className='prod';if(keep)a.style.animation='none';else a.style.animationDelay=Math.min(k,10)*45+'ms';
+    a.innerHTML='<div class="ph"><img src="'+img(p.i)+'" alt="'+esc(p.n)+'" loading="lazy">'+(p.t?'<span class="tag'+(p.o?' order':'')+'">'+p.t+'</span>':'')+'</div><div class="bd"><span class="br">'+esc(p.b)+'</span><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><button class="add'+(inBag?' in':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+(inBag?'M5 12l5 5 9-10':'M12 5v14M5 12h14')+'"/></svg>'+(inBag?'En tu pedido ('+inBag.q+')':'Agregar')+'</button></div>';
+    a.querySelector('.add').onclick=()=>add({k:'p'+p.id,n:p.n,b:p.b,i:p.i});
+    g.append(a);
+  });
+}
+renderFilters();renderGrid();
+
+/* Categorías */
+Object.entries(CATS).forEach(([k,n])=>{const b=document.createElement('button');b.className='cat';const c=P.filter(p=>p.c===k).length;b.innerHTML='<img src="'+img(CATIMG[k])+'" alt="" loading="lazy"><span>'+n+'<small>'+c+(c>1?' productos':' producto')+'</small></span>';b.onclick=()=>{cat=k;renderFilters();renderGrid();$('#tienda').scrollIntoView({behavior:'smooth'});};$('#cats').append(b);});
+
+/* Tono */
+const SH=[['Rosa Nude','#d9677f'],['Durazno','#f08a6c'],['Coral','#ff5f6d'],['Frambuesa','#c2185b'],['Vino','#7b1035'],['Canela','#a8574a']];
+let shade=SH[0];
+SH.forEach((s,k)=>{const b=document.createElement('button');b.style.background=s[1];b.setAttribute('aria-label',s[0]);if(!k)b.classList.add('on');b.onclick=()=>{shade=s;$('#lipFill').setAttribute('fill',s[1]);$('#lipLbl').textContent=s[0];$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));};$('#sw').append(b);});
+$('#addShade').onclick=()=>add({k:'tono-'+shade[0],n:'Gloss tono '+shade[0],b:'Encuentra tu tono',i:'p05'});
+
+/* Galería */
+[['p04','Colección Alicia'],['p11','Corrector Melu Soft Muse'],['p06','Pestañina Red de Ruby Rose'],['p15','Click Hair para oler rico'],['p03','Línea Afro & Curly'],['p10','Línea profesional Milagros']].forEach(([n,t])=>{const a=document.createElement('a');a.href='https://www.instagram.com/velvet_rose.04/';a.target='_blank';a.rel='noopener';a.innerHTML='<img src="'+img(n)+'" alt="'+esc(t)+'" loading="lazy"><span>'+esc(t)+'</span>';$('#gal').append(a);});
+
+/* Apariciones */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+$$('.rv').forEach(x=>io.observe(x));
+})();
+</script>
+</body>
+</html>
