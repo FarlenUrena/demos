@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Tienda | Vanité · Ropa y accesorios para mujer</title>
+<meta name="description" content="Vanité: todo en moda para mujeres. Vestidos, blusas, pantalones y abrigos con envíos a todo el país. Compre en línea y confirme por WhatsApp.">
+<link rel="icon" href="../img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#8ba7bf;
+    --sky-dk:#4d6d89;
+    --mist:#e7eef4;
+    --cream:#f6f2ec;
+    --sand:#ece4d8;
+    --cocoa:#8c5a3c;
+    --ink:#1e2a38;
+    --muted:#6b7682;
+    --white:#fffdfa;
+    --script:'Allura',cursive;
+    --serif:'Bodoni Moda',Georgia,serif;
+    --sans:'Jost',system-ui,sans-serif;
+    --wa:#1fa855;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sky-dk);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  h1,h2{font-weight:600}
+  h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+  h2 em{font-style:italic;color:var(--cocoa)}
+  .lead{color:var(--muted);max-width:56ch;font-size:1.04rem}
+  section{padding:clamp(64px,9vw,110px) 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+  .head > div:first-child{display:grid;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:500;letter-spacing:.04em;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--ink);color:var(--white)}
+  .btn-dark:hover{background:var(--sky-dk)}
+  .btn-line{border-color:currentColor;background:transparent}
+  .btn-wa{background:var(--wa);color:#fff}
+
+  /* barra superior */
+  .announce{background:var(--ink);color:#dfe7ee;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+  .announce .track{display:inline-flex;gap:56px;padding:9px 0;animation:marq 28s linear infinite}
+  .announce span::before{content:"✦";margin-right:56px;color:var(--sky)}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(246,242,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,42,56,.08)}
+  .nav{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{text-decoration:none;display:flex;align-items:baseline;gap:8px;margin-right:auto}
+  .brand b{font-family:var(--script);font-weight:400;font-size:2.5rem;line-height:1;color:var(--sky-dk)}
+  .brand small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{text-decoration:none;font-size:.9rem;letter-spacing:.06em;color:var(--ink);position:relative;padding:4px 0}
+  .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--cocoa);transform:scaleX(0);transition:transform .25s}
+  .nav ul a:hover::after{transform:scaleX(1)}
+  .bag-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid rgba(30,42,56,.15);background:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+  .bag-btn svg{width:22px;height:22px}
+  .bag-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--cocoa);color:#fff;font-size:.72rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px}
+  .bag-count:empty{display:none}
+  .bag-btn.bump{animation:bump .45s}
+  @keyframes bump{40%{transform:scale(1.18)}}
+  @media (max-width:820px){.nav ul{display:none}.nav{gap:10px;height:64px}.brand b{font-size:2.1rem}.brand small{display:none}}
+
+  /* hero */
+  .hero{padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,90px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:16px 0 20px}
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--sky-dk)}
+  .hero .lead{margin-bottom:30px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-perks{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:1px solid rgba(30,42,56,.1);font-size:.9rem;color:var(--muted)}
+  .hero-perks div{display:flex;gap:10px;align-items:center}
+  .hero-perks svg{color:var(--cocoa)}
+  .hero-art{position:relative;display:grid;grid-template-columns:1fr .78fr;gap:16px;align-items:end}
+  .hero-art figure{border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--mist)}
+  .hero-art figure img{width:100%;height:100%;object-fit:cover}
+  .hero-art .a{aspect-ratio:3/4.4}
+  .hero-art .b{aspect-ratio:3/4;border-radius:18px 18px 160px 160px;margin-bottom:40px}
+  .hero-art .stamp{position:absolute;left:-18px;bottom:26px;background:var(--white);border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(30,42,56,.14);display:flex;gap:12px;align-items:center}
+  .stamp img{width:46px;height:46px;border-radius:50%}
+  .stamp b{font-family:var(--serif);font-size:1.3rem;display:block;line-height:1}
+  .stamp small{color:var(--muted);font-size:.78rem}
+  @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art .stamp{left:10px;bottom:10px}}
+
+  /* categorías */
+  .cats{background:var(--white);padding:clamp(48px,7vw,76px) 0}
+  .cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cat{border:0;background:var(--cream);border-radius:22px;padding:22px 14px 18px;cursor:pointer;display:grid;justify-items:center;gap:10px;transition:transform .25s,box-shadow .25s}
+  .cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(30,42,56,.1)}
+  .cat img{width:min(110px,70%);aspect-ratio:1;object-fit:cover;border-radius:50%;mix-blend-mode:multiply}
+  .cat b{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+  .cat small{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+  @media (max-width:640px){.cat-row{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+  /* tienda */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{border:1px solid rgba(30,42,56,.18);background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.88rem;letter-spacing:.04em;transition:background .2s,color .2s}
+  .filters button.on,.filters button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px)}
+  @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--mist)}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .ph img{transform:scale(1.05)}
+  .tag{position:absolute;top:12px;left:12px;background:var(--white);color:var(--ink);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;z-index:1}
+  .tag.sale{background:var(--cocoa);color:#fff}
+  .card .body{padding:14px 2px 0;display:grid;gap:4px}
+  .card h3{font-size:1.08rem}
+  .card small{color:var(--muted);font-size:.82rem}
+  .price{font-weight:500;letter-spacing:.02em}
+  .price s{color:var(--muted);font-weight:400;margin-left:6px;font-size:.88em}
+  .sizes{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .sizes button{width:36px;height:34px;border-radius:9px;border:1px solid rgba(30,42,56,.18);background:var(--white);cursor:pointer;font-size:.8rem}
+  .sizes button.on{background:var(--sky-dk);border-color:var(--sky-dk);color:#fff}
+  .add{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:.88rem;letter-spacing:.04em;transition:background .2s,color .2s}
+  .add:hover{background:var(--ink);color:var(--white)}
+  .add.ok{background:var(--sky-dk);border-color:var(--sky-dk);color:#fff}
+  @media (max-width:700px){.add{font-size:.82rem;padding:10px 6px}.add svg{display:none}.filters{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}.filters button{flex:0 0 auto}}
+  .note{margin-top:28px;font-size:.84rem;color:var(--muted);text-align:center}
+
+  /* banner */
+  .banner{background:var(--sky);color:var(--white);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .banner .txt{padding:clamp(34px,6vw,70px);display:grid;gap:16px;align-content:center}
+  .banner .eyebrow{color:var(--white);opacity:.85}
+  .banner h2 em{color:var(--white);font-style:italic}
+  .banner p{opacity:.92;max-width:42ch}
+  .banner .btn-dark{justify-self:start}
+  .banner .pics{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .banner .pics img{width:100%;height:100%;object-fit:cover;min-height:340px}
+  @media (max-width:820px){.banner{grid-template-columns:1fr}.banner .pics img{min-height:240px}}
+
+  /* cómo comprar */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{background:var(--white);border-radius:20px;padding:28px 24px;display:grid;gap:10px;align-content:start}
+  .step .n{font-family:var(--serif);font-size:2.4rem;color:var(--sky);line-height:1}
+  .step h3{font-size:1.2rem}
+  .step p{color:var(--muted);font-size:.93rem}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+  /* chicas vanité */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .about-grid .txt{display:grid;gap:18px}
+  .about-grid .script{font-family:var(--script);font-size:2.6rem;color:var(--sky-dk);line-height:1}
+  .stats{display:flex;gap:34px;margin-top:8px}
+  .stats b{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.1rem);font-weight:400;display:block;line-height:1.1;white-space:nowrap}
+  @media (max-width:520px){.stats{gap:22px}footer{padding-bottom:90px}}
+  .stats small{color:var(--muted);font-size:.82rem;letter-spacing:.06em}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mosaic img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+  .mosaic img:nth-child(2){transform:translateY(28px)}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}.mosaic img:nth-child(2){transform:translateY(16px)}}
+
+  /* contacto */
+  .contact{background:var(--ink);color:#e6ecf1}
+  .contact h2 em{color:var(--sky)}
+  .contact .lead{color:#b8c3cd}
+  .c-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .c-list{display:grid;gap:14px}
+  .c-item{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);text-decoration:none;transition:background .2s}
+  a.c-item:hover{background:rgba(255,255,255,.12)}
+  .c-item .ico{width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .c-item b{display:block;font-weight:500}
+  .c-item small{color:#9fb0bf}
+  .c-grid .btn-wa{margin-top:26px}
+  @media (max-width:820px){.c-grid{grid-template-columns:1fr}}
+
+  footer{background:#141d27;color:#8d9aa6;font-size:.84rem;padding:26px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer b{font-family:var(--script);font-weight:400;font-size:1.6rem;color:var(--sky)}
+
+  /* flotante */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(31,168,85,.42);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  /* bolsa */
+  .drawer{position:fixed;inset:0;z-index:100;visibility:hidden}
+  .drawer.open{visibility:visible}
+  .drawer .shade{position:absolute;inset:0;background:rgba(20,29,39,.45);opacity:0;transition:opacity .3s}
+  .drawer.open .shade{opacity:1}
+  .drawer aside{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--white);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s}
+  .drawer.open aside{transform:none}
+  .d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid rgba(30,42,56,.08)}
+  .d-head h3{font-size:1.5rem}
+  .d-x{width:42px;height:42px;border-radius:50%;border:0;background:var(--cream);font-size:1.5rem;cursor:pointer}
+  .d-items{list-style:none;flex:1;overflow:auto;padding:10px 22px}
+  .d-item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(30,42,56,.06)}
+  .d-item img{width:64px;height:80px;object-fit:cover;border-radius:10px}
+  .d-item b{font-weight:500;display:block;font-size:.95rem}
+  .d-item small{color:var(--muted);font-size:.82rem}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(30,42,56,.2);background:transparent;cursor:pointer}
+  .d-empty{text-align:center;color:var(--muted);padding:60px 0;display:grid;justify-items:center;gap:12px}
+  .d-empty svg{width:42px;height:42px;color:var(--sky)}
+  .d-foot{padding:20px 22px;border-top:1px solid rgba(30,42,56,.08);display:grid;gap:12px}
+  .d-total{display:flex;justify-content:space-between;font-size:1.05rem}
+  .d-total b{font-family:var(--serif);font-size:1.4rem;font-weight:400}
+  .d-foot .btn{justify-content:center}
+  .d-foot .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .d-foot small{color:var(--muted);font-size:.8rem;text-align:center}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;z-index:110;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+  /* tienda aparte */
+  .more{display:flex;justify-content:center;margin-top:36px}
+  .page-hero{padding:clamp(36px,6vw,70px) 0 clamp(10px,2vw,20px);text-align:center}
+  .page-hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:12px 0 14px}
+  .page-hero h1 em{font-style:italic;color:var(--cocoa)}
+  .page-hero .lead{margin:0 auto}
+  .crumbs{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+  .crumbs a{color:var(--sky-dk)}
+  .shop-perks{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:24px;font-size:.9rem;color:var(--muted)}
+  .shop-perks div{display:flex;gap:10px;align-items:center}
+  .shop-perks svg{color:var(--cocoa)}
+  #tienda.shop{padding-top:clamp(30px,4vw,50px)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.announce .track{animation:none}}
+  :focus-visible{outline:2px solid var(--sky-dk);outline-offset:3px}
+</style>
+</head>
+<body data-img="../">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8z M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.9S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.7 11-10.7s11 4.8 11 10.7-4.9 10.9-10.9 10.9zm6-8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.4-.3-.7-.4z"/></symbol>
+</svg>
+
+<div class="announce" aria-label="Avisos">
+  <div class="track">
+    <span>Envíos a todo Costa Rica</span><span>Nueva colección de fiesta</span><span>Pedidos por WhatsApp 7059-6465</span><span>Todo en moda para mujeres</span>
+    <span>Envíos a todo Costa Rica</span><span>Nueva colección de fiesta</span><span>Pedidos por WhatsApp 7059-6465</span><span>Todo en moda para mujeres</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="../" class="brand" aria-label="Vanité, inicio"><b>Vanité</b><small>Ropa &amp; accesorios</small></a>
+    <ul>
+      <li><a href="../" data-mm>Inicio</a></li>
+      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="../#como-comprar" data-mm>Cómo comprar</a></li>
+      <li><a href="../#nosotros" data-mm>Nosotros</a></li>
+      <li><a href="../#contacto" data-mm>Contacto</a></li>
+    </ul>
+    <button type="button" class="bag-btn" id="bagBtn" aria-label="Ver mi bolsa"><svg><use href="#i-bag"/></svg><span class="bag-count" id="bagCount"></span></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap reveal">
+    <p class="crumbs"><a href="../">Inicio</a> / Tienda</p>
+    <span class="eyebrow">Tienda en línea</span>
+    <h1>Toda la <em>colección</em></h1>
+    <p class="lead">Vestidos, blusas, pantalones y abrigos. Escoja su talla, agréguelo a la bolsa y envíenos el pedido por WhatsApp: le confirmamos disponibilidad y envío.</p>
+    <div class="shop-perks">
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Envíos a todo el país</div>
+      <div><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pedido fácil por WhatsApp</div>
+    </div>
+  </div>
+</section>
+<section id="tienda" class="shop">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">Catálogo</span>
+        <h2>Escoja por <em>categoría</em></h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <button type="button" class="on" data-f="todos">Todo</button>
+        <button type="button" data-f="vestidos">Vestidos</button>
+        <button type="button" data-f="blusas">Blusas</button>
+        <button type="button" data-f="pantalones">Pantalones</button>
+        <button type="button" data-f="abrigos">Abrigos</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal" data-cat="vestidos"><div class="ph"><span class="tag">Nuevo</span><img src="../img/p01.jpg" alt="Vestido sirena azul marino con encaje" loading="lazy"></div><div class="body"><h3>Vestido Noche Azul</h3><small>Largo · corte sirena con encaje</small><span class="price">₡34.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Noche Azul" data-p="34900" data-img="../img/p01.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="vestidos"><div class="ph"><img src="../img/p02.jpg" alt="Vestido corto halter metalizado plateado" loading="lazy"></div><div class="body"><h3>Vestido Plata</h3><small>Corto · cuello halter metalizado</small><span class="price">₡24.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Plata" data-p="24900" data-img="../img/p02.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="blusas"><div class="ph"><span class="tag sale">Oferta</span><img src="../img/p03.jpg" alt="Blusa roja de cuello alto con manga amplia" loading="lazy"></div><div class="body"><h3>Blusa Carmesí</h3><small>Cuello alto · manga amplia</small><span class="price">₡15.900<s>₡18.900</s></span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Blusa Carmesí" data-p="15900" data-img="../img/p03.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="blusas"><div class="ph"><img src="../img/p05.jpg" alt="Blusa azul con brillo y cuello caído" loading="lazy"></div><div class="body"><h3>Blusa Brillo</h3><small>Cuello caído · manga larga</small><span class="price">₡17.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Blusa Brillo" data-p="17900" data-img="../img/p05.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="vestidos"><div class="ph"><span class="tag">Más vendido</span><img src="../img/p06.jpg" alt="Vestido largo de lentejuelas azul con abertura" loading="lazy"></div><div class="body"><h3>Vestido Estrella</h3><small>Largo · lentejuelas con abertura</small><span class="price">₡32.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Estrella" data-p="32900" data-img="../img/p06.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="pantalones"><div class="ph"><img src="../img/p07.jpg" alt="Pantalón ancho de lentejuelas negro" loading="lazy"></div><div class="body"><h3>Pantalón Gala</h3><small>Ancho · lentejuelas negras</small><span class="price">₡22.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Pantalón Gala" data-p="22900" data-img="../img/p07.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="abrigos"><div class="ph"><span class="tag">Nuevo</span><img src="../img/p08.jpg" alt="Abrigo largo color camel con faja" loading="lazy"></div><div class="body"><h3>Abrigo Camel</h3><small>Largo · con faja a la cintura</small><span class="price">₡29.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Abrigo Camel" data-p="29900" data-img="../img/p08.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="vestidos"><div class="ph"><img src="../img/p09.jpg" alt="Vestido corto rojo vino fruncido" loading="lazy"></div><div class="body"><h3>Vestido Vino</h3><small>Corto · fruncido con tiritas</small><span class="price">₡21.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Vino" data-p="21900" data-img="../img/p09.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+    </div>
+    <p class="note">Nombres, precios y tallas de ejemplo para esta propuesta. En la tienda real usted misma agrega y cambia sus productos.</p>
+  </div>
+</section>
+
+<div class="wrap reveal">
+  <div class="banner">
+    <div class="txt">
+      <span class="eyebrow">Temporada de fiestas</span>
+      <h2>Brillá en <em>Navidad</em> y fin de año</h2>
+      <p>Lentejuelas, metalizados y tonos profundos para cenas, posadas y la fiesta de fin de año. Pregúntenos por combinaciones completas.</p>
+      <a href="#tienda" class="btn btn-dark" data-go="vestidos">Ver vestidos de fiesta</a>
+    </div>
+    <div class="pics">
+      <img src="../img/p02.jpg" alt="Vestido metalizado plateado" loading="lazy">
+      <img src="../img/p09.jpg" alt="Vestido rojo vino de fiesta" loading="lazy">
+    </div>
+  </div>
+</div>
+
+
+<section id="ayuda">
+  <div class="wrap reveal" style="text-align:center;display:grid;gap:14px;justify-items:center">
+    <span class="eyebrow">¿Dudas de talla?</span>
+    <h2>Le ayudamos a <em>escoger</em></h2>
+    <p class="lead" style="margin:0 auto">Escríbanos y le decimos medidas, colores disponibles y costo de envío a su zona.</p>
+    <a href="https://wa.me/50670596465?text=Hola%20Vanit%C3%A9!%20Vi%20su%20tienda%20en%20l%C3%ADnea%20y%20tengo%20una%20consulta" class="btn btn-wa" target="_blank" rel="noopener"><svg style="width:20px;height:20px;fill:#fff"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Vanité</b><span>Sitio demo · Propuesta de diseño</span></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/50670596465?text=Hola%20Vanit%C3%A9!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <aside role="dialog" aria-modal="true" aria-label="Mi bolsa">
+    <div class="d-head"><h3>Mi bolsa</h3><button type="button" class="d-x" data-close aria-label="Cerrar bolsa">×</button></div>
+    <ul class="d-items" id="dItems"></ul>
+    <div class="d-foot">
+      <div class="d-total"><span>Total</span><b id="dTotal">₡0</b></div>
+      <a class="btn btn-wa" id="dSend" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg style="width:20px;height:20px;fill:#fff"><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+      <small>El envío se calcula al confirmar su pedido.</small>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY='vanite-bolsa', bag=[], toastT;
+  try{bag=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){bag=[]}
+  var IMGP=document.body.dataset.img||'';
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return '₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+  var drawer=$('drawer');
+  function render(){
+    var c=bag.reduce(function(a,i){return a+i.q},0);
+    $('bagCount').textContent=c||'';
+    $('bagBtn').setAttribute('aria-label','Ver mi bolsa'+(c?' ('+c+')':''));
+    var ul=$('dItems'); ul.innerHTML='';
+    if(!bag.length) ul.innerHTML='<li class="d-empty"><svg><use href="#i-bag"/></svg>Su bolsa está vacía.<br>Agregue algo de la tienda.</li>';
+    bag.forEach(function(i,k){
+      var li=document.createElement('li'); li.className='d-item';
+      li.innerHTML='<img src="'+IMGP+i.img+'" alt=""><div><b></b><small>Talla '+i.t+' · '+fmt(i.p)+'</small></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button type="button" aria-label="Agregar uno">+</button></div>';
+      li.querySelector('b').textContent=i.n;
+      var b=li.querySelectorAll('.qty button');
+      b[0].onclick=function(){i.q--; if(!i.q) bag.splice(k,1); render()};
+      b[1].onclick=function(){i.q++; render()};
+      ul.append(li);
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(bag))}catch(e){}
+    var t=bag.reduce(function(a,i){return a+i.p*i.q},0); $('dTotal').textContent=fmt(t);
+    var s=$('dSend');
+    if(bag.length){
+      var msg='Hola Vanité! Quiero hacer este pedido:\n'+bag.map(function(i){return '• '+i.q+' x '+i.n+' (talla '+i.t+') '+fmt(i.p)}).join('\n')+'\nTotal: '+fmt(t)+'\n¿Me confirman disponibilidad y envío?';
+      s.href='https://wa.me/50670596465?text='+encodeURIComponent(msg); s.setAttribute('aria-disabled','false');
+    } else {s.href='#'; s.setAttribute('aria-disabled','true')}
+  }
+  function openBag(){drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden'; drawer.querySelector('.d-x').focus()}
+  function closeBag(){drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.documentElement.style.overflow=''; $('bagBtn').focus()}
+  $('bagBtn').onclick=openBag;
+  drawer.querySelectorAll('[data-close]').forEach(function(e){e.onclick=closeBag});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open')) closeBag()});
+  document.querySelectorAll('.sizes').forEach(function(g){
+    g.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})});
+  });
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.card'), sz=card.querySelector('.sizes .on'), t=sz?sz.textContent:'M';
+      var n=b.dataset.n, f=bag.filter(function(i){return i.n===n&&i.t===t})[0];
+      if(f) f.q++; else bag.push({n:n,t:t,p:+b.dataset.p,img:b.dataset.img.replace(/^(\.\.\/)+/,''),q:1});
+      render();
+      var old=b.innerHTML; b.classList.add('ok'); b.textContent='¡Agregado!'; setTimeout(function(){b.classList.remove('ok'); b.innerHTML=old},1000);
+      var bb=$('bagBtn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+      var to=$('toast'); to.textContent='“'+n+'” (talla '+t+') se agregó a su bolsa'; to.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){to.classList.remove('show')},2200);
+    });
+  });
+  function filter(f){
+    document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});
+    document.querySelectorAll('#tienda .card').forEach(function(c){c.hidden=f!=='todos'&&c.dataset.cat!==f; c.classList.add('in')});
+  }
+  document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter(b.dataset.f)}});
+  var shop=document.querySelector('.filters');
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault(); if(!shop){location.href=b.dataset.href||'tienda/?cat='+b.dataset.go; return} filter(b.dataset.go); $('tienda').scrollIntoView({behavior:'smooth'})})});
+  var qc=new URLSearchParams(location.search).get('cat'); if(shop&&qc&&document.querySelector('.filters [data-f="'+qc+'"]')) filter(qc);
+  render();
+})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+<!-- menu-movil -->
+<style>
+.mm-btn{display:none}
+.mm-gridwrap{display:flex;align-items:center;justify-self:end;gap:10px}
+@media (max-width:820px){
+  .mm-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:0;cursor:pointer;flex:0 0 auto;color:inherit;background:rgba(127,127,127,.16)}
+  .mm-push{margin-left:auto!important;margin-right:4px!important}
+  .mm-btn.mm-dark{color:#fff;background:rgba(20,20,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .mm-btn.mm-fixed{position:fixed;top:14px;right:14px;z-index:999;color:#fff;background:rgba(20,20,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+}
+.mm-btn svg,.mm-x svg{width:24px;height:24px}
+.mm-panel{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.mm-panel.open{opacity:1;visibility:visible}
+.mm-sheet{position:absolute;top:0;left:0;right:0;max-height:100%;overflow:auto;background:#fff;color:#1d1d1f;padding:18px 22px 24px;border-radius:0 0 20px 20px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(-14px);transition:transform .2s}
+.mm-panel.open .mm-sheet{transform:none}
+.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:1.05rem}
+.mm-x{width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:12px}
+.mm-sheet nav a{display:block;padding:14px 2px;font-size:1.08rem;font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.08)}
+.mm-sheet a.mm-cta{display:block;margin-top:18px;padding:14px;text-align:center;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;background:#1fa855}
+.mm-btn:focus-visible,.mm-x:focus-visible,.mm-sheet a:focus-visible{outline:2px solid #1d6fd6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mm-panel,.mm-sheet{transition:none}}
+</style>
+<script>
+(function(){
+  var NAMES={inicio:'Inicio',nosotros:'Nosotros',servicios:'Servicios',tratamientos:'Tratamientos',menu:'Menú',productos:'Productos',arreglos:'Arreglos',galeria:'Galería',fotos:'Fotos',resultados:'Resultados',equipo:'Equipo',precios:'Precios',planes:'Planes',horario:'Horario',ubicacion:'Ubicación',visitenos:'Visítenos',visita:'Visítenos',visitanos:'Visítenos',contacto:'Contacto',eventos:'Eventos',hospedaje:'Hospedaje',talleres:'Talleres',coleccion:'Colección',catalogo:'Catálogo'};
+  function txt(a){return (a.textContent||'').replace(/\s+/g,' ').trim();}
+  var seen={}, items=[];
+  [].slice.call(document.querySelectorAll('header a[href^="#"], nav a[href^="#"], header a[data-mm]')).forEach(function(a){
+    var h=a.getAttribute('href'); if(!h||h.length<2||seen[h]) return;
+    if(a.querySelector('img,svg')||/brand|logo/i.test(a.className)) return;
+    var t=txt(a); if(!t||t.length>24) return;
+    if(!a.hasAttribute('data-mm')&&!document.getElementById(h.slice(1))) return;
+    seen[h]=1; items.push({h:h,t:t});
+  });
+  if(items.length<2){
+    items=[]; seen={};
+    [].slice.call(document.querySelectorAll('section[id], footer[id], div[id]')).forEach(function(s){
+      var id=s.id; if(seen[id]||id==='inicio'||id==='top') return;
+      var k=id.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+      var name=NAMES[k]; if(!name) return;
+      seen[id]=1; items.push({h:'#'+id,t:name});
+    });
+  }
+  if(items.length<2) return;
+  var wa=document.querySelector('a[href*="wa.me"]');
+  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var panel=document.createElement('div'); panel.className='mm-panel'; panel.id='mm-panel';
+  var sheet=document.createElement('div'); sheet.className='mm-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true'); sheet.setAttribute('aria-label','Menú');
+  var top=document.createElement('div'); top.className='mm-top';
+  var title=document.createElement('span'); title.textContent='Menú';
+  var x=document.createElement('button'); x.type='button'; x.className='mm-x'; x.setAttribute('aria-label','Cerrar menú'); x.innerHTML=X;
+  top.append(title,x); sheet.append(top);
+  var nav=document.createElement('nav');
+  items.forEach(function(i){var a=document.createElement('a'); a.href=i.h; a.textContent=i.t; nav.append(a);});
+  sheet.append(nav);
+  if(wa){var c=document.createElement('a'); c.className='mm-cta'; c.href=wa.href; c.target='_blank'; c.rel='noopener'; c.textContent='Escribir por WhatsApp';
+    var bg=getComputedStyle(wa).backgroundColor; if(bg&&!/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)){c.style.background=bg; c.style.color=getComputedStyle(wa).color;}
+    sheet.append(c);}
+  panel.append(sheet); document.body.append(panel);
+  var btn=document.createElement('button'); btn.type='button'; btn.className='mm-btn'; btn.setAttribute('aria-label','Abrir menú'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mm-panel'); btn.innerHTML=ICON;
+  var host=null;
+  var bar=[].slice.call(document.querySelectorAll('header, nav')).filter(function(e){var r=e.getBoundingClientRect(); return r.top<80&&r.height>0&&r.height<140;})[0];
+  if(bar){var fa=[].slice.call(bar.querySelectorAll('a[href^="#"], a[data-mm]')).filter(function(a){return !a.querySelector('img,svg')&&!/brand|logo/i.test(a.className);})[0];
+    if(fa){var list=fa.parentElement; if(list.tagName==='LI') list=list.parentElement; host=(list===bar)?bar:list.parentElement;}}
+  function solid(e){for(;e&&e!==document.body;e=e.parentElement){var c=getComputedStyle(e).backgroundColor; var m=c.match(/[\d.]+/g); if(m&&(m.length<4||+m[3]>0.5)) return true;} return false;}
+  if(host&&!solid(host)) btn.classList.add('mm-dark');
+  if(host&&getComputedStyle(host).display.indexOf('grid')>-1){var last=host.lastElementChild; var wrapEl=document.createElement('span'); wrapEl.className='mm-gridwrap'; host.insertBefore(wrapEl,last); wrapEl.append(last); host=wrapEl;}
+  if(host){var prev=host.lastElementChild; host.append(btn); if(prev&&prev.tagName==='A'&&!prev.querySelector('img')&&!/brand|logo/i.test(prev.className)) prev.classList.add('mm-push');} else {btn.classList.add('mm-fixed'); document.body.append(btn);}
+  if(host&&list){var upd=function(){var cs=getComputedStyle(list); btn.style.display=(cs.display!=='none'&&list.getBoundingClientRect().width>0&&cs.visibility!=='hidden')?'none':'';}; upd(); addEventListener('resize',upd);}
+  function open(){panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.documentElement.style.overflow='hidden'; x.focus();}
+  function close(f){panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.documentElement.style.overflow=''; if(f) btn.focus();}
+  btn.addEventListener('click',open); x.addEventListener('click',function(){close(true);});
+  panel.addEventListener('click',function(e){if(e.target===panel) close(true);});
+  nav.addEventListener('click',function(e){if(e.target.closest('a')) close(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')) close(true);});
+})();
+</script>
+<!-- /menu-movil -->
+</body>
+</html>

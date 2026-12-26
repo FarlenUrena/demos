@@ -9,11 +9,11 @@
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --sky:#8ba7bf;
-    --sky-dk:#5f7f9a;
+    --sky-dk:#4d6d89;
     --mist:#e7eef4;
     --cream:#f6f2ec;
     --sand:#ece4d8;
@@ -35,7 +35,8 @@
   svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .wrap{width:min(1180px,92%);margin:0 auto}
   .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sky-dk);font-weight:500}
-  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  h1,h2{font-weight:600}
   h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
   h2 em{font-style:italic;color:var(--cocoa)}
   .lead{color:var(--muted);max-width:56ch;font-size:1.04rem}
@@ -76,7 +77,7 @@
   .hero{padding:clamp(28px,5vw,56px) 0 clamp(56px,8vw,90px)}
   .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
   .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:16px 0 20px}
-  .hero h1 em{font-family:var(--script);font-style:normal;color:var(--sky-dk);font-size:1.25em;display:inline-block;line-height:.8}
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--sky-dk)}
   .hero .lead{margin-bottom:30px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
   .hero-perks{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:1px solid rgba(30,42,56,.1);font-size:.9rem;color:var(--muted)}
@@ -135,7 +136,7 @@
   .banner{background:var(--sky);color:var(--white);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
   .banner .txt{padding:clamp(34px,6vw,70px);display:grid;gap:16px;align-content:center}
   .banner .eyebrow{color:var(--white);opacity:.85}
-  .banner h2 em{color:var(--white);font-family:var(--script);font-style:normal;font-size:1.3em;margin-right:.12em}
+  .banner h2 em{color:var(--white);font-style:italic}
   .banner p{opacity:.92;max-width:42ch}
   .banner .btn-dark{justify-self:start}
   .banner .pics{display:grid;grid-template-columns:1fr 1fr;gap:0}
@@ -216,6 +217,19 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;z-index:110;pointer-events:none;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+  /* tienda aparte */
+  .more{display:flex;justify-content:center;margin-top:36px}
+  .page-hero{padding:clamp(36px,6vw,70px) 0 clamp(10px,2vw,20px);text-align:center}
+  .page-hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:12px 0 14px}
+  .page-hero h1 em{font-style:italic;color:var(--cocoa)}
+  .page-hero .lead{margin:0 auto}
+  .crumbs{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+  .crumbs a{color:var(--sky-dk)}
+  .shop-perks{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:24px;font-size:.9rem;color:var(--muted)}
+  .shop-perks div{display:flex;gap:10px;align-items:center}
+  .shop-perks svg{color:var(--cocoa)}
+  #tienda.shop{padding-top:clamp(30px,4vw,50px)}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.announce .track{animation:none}}
@@ -240,7 +254,7 @@
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Vanité, inicio"><b>Vanité</b><small>Ropa &amp; accesorios</small></a>
     <ul>
-      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="tienda/" data-mm>Tienda</a></li>
       <li><a href="#como-comprar">Cómo comprar</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -257,7 +271,7 @@
       <h1>Vestite para <em>brillar</em> en cada ocasión</h1>
       <p class="lead">Vestidos de fiesta, blusas, pantalones y abrigos escogidos para que se sienta segura y hermosa. Agregue sus favoritos a la bolsa y le enviamos el pedido a cualquier parte del país.</p>
       <div class="hero-cta">
-        <a href="#tienda" class="btn btn-dark">Ver la tienda</a>
+        <a href="tienda/" class="btn btn-dark">Ver la tienda</a>
         <a href="https://wa.me/50670596465?text=Hola%20Vanit%C3%A9!%20Vi%20su%20p%C3%A1gina%20web%20y%20quiero%20hacer%20una%20consulta" class="btn btn-line" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <div class="hero-perks">
@@ -284,33 +298,24 @@
   </div>
 </div>
 
-<section id="tienda">
+<section id="novedades">
   <div class="wrap">
     <div class="head reveal">
       <div>
-        <span class="eyebrow">Tienda en línea</span>
+        <span class="eyebrow">Novedades</span>
         <h2>Lo más <em>nuevo</em> de Vanité</h2>
-        <p class="lead">Escoja su talla, agréguelo a la bolsa y envíenos el pedido por WhatsApp. Le confirmamos disponibilidad y envío.</p>
+        <p class="lead">Una probadita de lo que encuentra en la tienda. Escoja su talla y agréguelo a la bolsa, o vea todo el catálogo.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar productos">
-        <button type="button" class="on" data-f="todos">Todo</button>
-        <button type="button" data-f="vestidos">Vestidos</button>
-        <button type="button" data-f="blusas">Blusas</button>
-        <button type="button" data-f="pantalones">Pantalones</button>
-        <button type="button" data-f="abrigos">Abrigos</button>
-      </div>
+      <a href="tienda/" class="btn btn-line" data-mm>Ver toda la tienda</a>
     </div>
 
     <div class="grid">
       <article class="card reveal" data-cat="vestidos"><div class="ph"><span class="tag">Nuevo</span><img src="img/p01.jpg" alt="Vestido sirena azul marino con encaje" loading="lazy"></div><div class="body"><h3>Vestido Noche Azul</h3><small>Largo · corte sirena con encaje</small><span class="price">₡34.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Noche Azul" data-p="34900" data-img="img/p01.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
-      <article class="card reveal" data-cat="vestidos"><div class="ph"><img src="img/p02.jpg" alt="Vestido corto halter metalizado plateado" loading="lazy"></div><div class="body"><h3>Vestido Plata</h3><small>Corto · cuello halter metalizado</small><span class="price">₡24.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Plata" data-p="24900" data-img="img/p02.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
-      <article class="card reveal" data-cat="blusas"><div class="ph"><span class="tag sale">Oferta</span><img src="img/p03.jpg" alt="Blusa roja de cuello alto con manga amplia" loading="lazy"></div><div class="body"><h3>Blusa Carmesí</h3><small>Cuello alto · manga amplia</small><span class="price">₡15.900<s>₡18.900</s></span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Blusa Carmesí" data-p="15900" data-img="img/p03.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
-      <article class="card reveal" data-cat="blusas"><div class="ph"><img src="img/p05.jpg" alt="Blusa azul con brillo y cuello caído" loading="lazy"></div><div class="body"><h3>Blusa Brillo</h3><small>Cuello caído · manga larga</small><span class="price">₡17.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Blusa Brillo" data-p="17900" data-img="img/p05.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
       <article class="card reveal" data-cat="vestidos"><div class="ph"><span class="tag">Más vendido</span><img src="img/p06.jpg" alt="Vestido largo de lentejuelas azul con abertura" loading="lazy"></div><div class="body"><h3>Vestido Estrella</h3><small>Largo · lentejuelas con abertura</small><span class="price">₡32.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Estrella" data-p="32900" data-img="img/p06.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
-      <article class="card reveal" data-cat="pantalones"><div class="ph"><img src="img/p07.jpg" alt="Pantalón ancho de lentejuelas negro" loading="lazy"></div><div class="body"><h3>Pantalón Gala</h3><small>Ancho · lentejuelas negras</small><span class="price">₡22.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Pantalón Gala" data-p="22900" data-img="img/p07.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
+      <article class="card reveal" data-cat="blusas"><div class="ph"><span class="tag sale">Oferta</span><img src="img/p03.jpg" alt="Blusa roja de cuello alto con manga amplia" loading="lazy"></div><div class="body"><h3>Blusa Carmesí</h3><small>Cuello alto · manga amplia</small><span class="price">₡15.900<s>₡18.900</s></span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Blusa Carmesí" data-p="15900" data-img="img/p03.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
       <article class="card reveal" data-cat="abrigos"><div class="ph"><span class="tag">Nuevo</span><img src="img/p08.jpg" alt="Abrigo largo color camel con faja" loading="lazy"></div><div class="body"><h3>Abrigo Camel</h3><small>Largo · con faja a la cintura</small><span class="price">₡29.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Abrigo Camel" data-p="29900" data-img="img/p08.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
-      <article class="card reveal" data-cat="vestidos"><div class="ph"><img src="img/p09.jpg" alt="Vestido corto rojo vino fruncido" loading="lazy"></div><div class="body"><h3>Vestido Vino</h3><small>Corto · fruncido con tiritas</small><span class="price">₡21.900</span><div class="sizes"><button type="button">S</button><button type="button" class="on">M</button><button type="button">L</button></div><button type="button" class="add" data-n="Vestido Vino" data-p="21900" data-img="img/p09.jpg"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button></div></article>
     </div>
+    <div class="more"><a href="tienda/" class="btn btn-dark">Ver toda la tienda →</a></div>
     <p class="note">Nombres, precios y tallas de ejemplo para esta propuesta. En la tienda real usted misma agrega y cambia sus productos.</p>
   </div>
 </section>
@@ -321,7 +326,7 @@
       <span class="eyebrow">Temporada de fiestas</span>
       <h2>Brillá en <em>Navidad</em> y fin de año</h2>
       <p>Lentejuelas, metalizados y tonos profundos para cenas, posadas y la fiesta de fin de año. Pregúntenos por combinaciones completas.</p>
-      <a href="#tienda" class="btn btn-dark" data-go="vestidos">Ver vestidos de fiesta</a>
+      <a href="tienda/?cat=vestidos" class="btn btn-dark" data-go="vestidos">Ver vestidos de fiesta</a>
     </div>
     <div class="pics">
       <img src="img/p02.jpg" alt="Vestido metalizado plateado" loading="lazy">
@@ -404,7 +409,9 @@
 
 <script>
 (function(){
-  var bag=[], toastT;
+  var KEY='vanite-bolsa', bag=[], toastT;
+  try{bag=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){bag=[]}
+  var IMGP=document.body.dataset.img||'';
   var $=function(id){return document.getElementById(id)};
   var fmt=function(n){return '₡'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
   var drawer=$('drawer');
@@ -416,13 +423,14 @@
     if(!bag.length) ul.innerHTML='<li class="d-empty"><svg><use href="#i-bag"/></svg>Su bolsa está vacía.<br>Agregue algo de la tienda.</li>';
     bag.forEach(function(i,k){
       var li=document.createElement('li'); li.className='d-item';
-      li.innerHTML='<img src="'+i.img+'" alt=""><div><b></b><small>Talla '+i.t+' · '+fmt(i.p)+'</small></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button type="button" aria-label="Agregar uno">+</button></div>';
+      li.innerHTML='<img src="'+IMGP+i.img+'" alt=""><div><b></b><small>Talla '+i.t+' · '+fmt(i.p)+'</small></div><div class="qty"><button type="button" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button type="button" aria-label="Agregar uno">+</button></div>';
       li.querySelector('b').textContent=i.n;
       var b=li.querySelectorAll('.qty button');
       b[0].onclick=function(){i.q--; if(!i.q) bag.splice(k,1); render()};
       b[1].onclick=function(){i.q++; render()};
       ul.append(li);
     });
+    try{localStorage.setItem(KEY,JSON.stringify(bag))}catch(e){}
     var t=bag.reduce(function(a,i){return a+i.p*i.q},0); $('dTotal').textContent=fmt(t);
     var s=$('dSend');
     if(bag.length){
@@ -442,7 +450,7 @@
     b.addEventListener('click',function(){
       var card=b.closest('.card'), sz=card.querySelector('.sizes .on'), t=sz?sz.textContent:'M';
       var n=b.dataset.n, f=bag.filter(function(i){return i.n===n&&i.t===t})[0];
-      if(f) f.q++; else bag.push({n:n,t:t,p:+b.dataset.p,img:b.dataset.img,q:1});
+      if(f) f.q++; else bag.push({n:n,t:t,p:+b.dataset.p,img:b.dataset.img.replace(/^(\.\.\/)+/,''),q:1});
       render();
       var old=b.innerHTML; b.classList.add('ok'); b.textContent='¡Agregado!'; setTimeout(function(){b.classList.remove('ok'); b.innerHTML=old},1000);
       var bb=$('bagBtn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
@@ -454,7 +462,9 @@
     document.querySelectorAll('#tienda .card').forEach(function(c){c.hidden=f!=='todos'&&c.dataset.cat!==f; c.classList.add('in')});
   }
   document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){filter(b.dataset.f)}});
-  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault(); filter(b.dataset.go); $('tienda').scrollIntoView({behavior:'smooth'})})});
+  var shop=document.querySelector('.filters');
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault(); if(!shop){location.href=b.dataset.href||'tienda/?cat='+b.dataset.go; return} filter(b.dataset.go); $('tienda').scrollIntoView({behavior:'smooth'})})});
+  var qc=new URLSearchParams(location.search).get('cat'); if(shop&&qc&&document.querySelector('.filters [data-f="'+qc+'"]')) filter(qc);
   render();
 })();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
@@ -487,11 +497,11 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   var NAMES={inicio:'Inicio',nosotros:'Nosotros',servicios:'Servicios',tratamientos:'Tratamientos',menu:'Menú',productos:'Productos',arreglos:'Arreglos',galeria:'Galería',fotos:'Fotos',resultados:'Resultados',equipo:'Equipo',precios:'Precios',planes:'Planes',horario:'Horario',ubicacion:'Ubicación',visitenos:'Visítenos',visita:'Visítenos',visitanos:'Visítenos',contacto:'Contacto',eventos:'Eventos',hospedaje:'Hospedaje',talleres:'Talleres',coleccion:'Colección',catalogo:'Catálogo'};
   function txt(a){return (a.textContent||'').replace(/\s+/g,' ').trim();}
   var seen={}, items=[];
-  [].slice.call(document.querySelectorAll('header a[href^="#"], nav a[href^="#"]')).forEach(function(a){
+  [].slice.call(document.querySelectorAll('header a[href^="#"], nav a[href^="#"], header a[data-mm]')).forEach(function(a){
     var h=a.getAttribute('href'); if(!h||h.length<2||seen[h]) return;
     if(a.querySelector('img,svg')||/brand|logo/i.test(a.className)) return;
     var t=txt(a); if(!t||t.length>24) return;
-    if(!document.getElementById(h.slice(1))) return;
+    if(!a.hasAttribute('data-mm')&&!document.getElementById(h.slice(1))) return;
     seen[h]=1; items.push({h:h,t:t});
   });
   if(items.length<2){
@@ -523,7 +533,7 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
   var btn=document.createElement('button'); btn.type='button'; btn.className='mm-btn'; btn.setAttribute('aria-label','Abrir menú'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls','mm-panel'); btn.innerHTML=ICON;
   var host=null;
   var bar=[].slice.call(document.querySelectorAll('header, nav')).filter(function(e){var r=e.getBoundingClientRect(); return r.top<80&&r.height>0&&r.height<140;})[0];
-  if(bar){var fa=[].slice.call(bar.querySelectorAll('a[href^="#"]')).filter(function(a){return !a.querySelector('img,svg')&&!/brand|logo/i.test(a.className);})[0];
+  if(bar){var fa=[].slice.call(bar.querySelectorAll('a[href^="#"], a[data-mm]')).filter(function(a){return !a.querySelector('img,svg')&&!/brand|logo/i.test(a.className);})[0];
     if(fa){var list=fa.parentElement; if(list.tagName==='LI') list=list.parentElement; host=(list===bar)?bar:list.parentElement;}}
   function solid(e){for(;e&&e!==document.body;e=e.parentElement){var c=getComputedStyle(e).backgroundColor; var m=c.match(/[\d.]+/g); if(m&&(m.length<4||+m[3]>0.5)) return true;} return false;}
   if(host&&!solid(host)) btn.classList.add('mm-dark');
