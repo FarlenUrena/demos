@@ -375,8 +375,20 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
 .co-opts{display:flex;flex-direction:column;gap:8px}
 .co-opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.4);cursor:pointer;font-size:.9rem}
 .co-opt b{font-weight:500;color:var(--cocoa2)}
+.co-opt input{accent-color:var(--cocoa)}
 .co-pay{font-size:.9rem;color:var(--cocoa2)}
 .co-demo{font-size:.78rem;color:var(--muted);background:var(--sand);border-radius:10px;padding:12px 14px}
+.co-opt .cards{display:flex;gap:4px}
+.co-opt .cards i{font-style:normal;font-size:.62rem;letter-spacing:.06em;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--cocoa2);background:#fff}
+.co-card{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;max-height:260px;transition:max-height .45s var(--ease),opacity .35s var(--ease),filter .35s var(--ease)}
+.co-card.off{max-height:0;opacity:0;filter:blur(6px)}
+.co-card label{display:flex;flex-direction:column;gap:4px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.co-card label.full{grid-column:1/-1}
+.co-card input{font:inherit;font-size:.95rem;letter-spacing:.02em;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+.co-secure{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--cocoa2)}
+.co-secure svg{width:14px;height:14px;flex:none}
+.co-spin{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cocoa);animation:cospin .8s linear infinite;margin:10px auto}
+@keyframes cospin{to{transform:rotate(360deg)}}
 
 </style>
 </head>
@@ -556,7 +568,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
   <div class="wrap infos rv">
     <div><h3>Envíos</h3><p>Enviamos a todo Costa Rica. El costo se calcula al finalizar la compra.</p></div>
     <div><h3>Tallas</h3><p>Nuestros conjuntos vienen en tallas S y M. Escribinos si tenés dudas con tu talla.</p></div>
-    <div><h3>Pagos</h3><p>SINPE Móvil o transferencia. Al finalizar la compra te mostramos los datos para pagar.</p></div>
+    <div><h3>Pagos</h3><p>Tarjeta de crédito o débito (Visa y Mastercard, pago seguro con Tilopay), SINPE Móvil o transferencia.</p></div>
       </div>
 </section>
 
@@ -611,7 +623,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
       <div class="ship-track" aria-hidden="true"><i id="shipFill"></i></div>
     </div>
     <div class="total"><span>Total</span><span id="total">₡0</span></div>
-    <span class="bag-note">El envío se calcula al finalizar la compra. Podés pagar por SINPE Móvil o transferencia.</span>
+    <span class="bag-note">El envío se calcula al finalizar la compra. Podés pagar con tarjeta, SINPE Móvil o transferencia.</span>
     <a class="btn btn-dark" id="checkoutBtn" href="#finalizar">Finalizar compra</a>
   </div>
 </div>
@@ -689,7 +701,7 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     return reply(cart());
   };
 
-  /* Finalizar compra (muestra): resumen, envío y pago por SINPE */
+  /* Finalizar compra (muestra): resumen, envío y pago con tarjeta (Tilopay) o SINPE */
   const fmt = n => '₡' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   function openCheckout() {
@@ -706,17 +718,45 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
     const ship = free ? [['Envío gratis', 0], ['Retiro (coordinar por Instagram)', 0]] : [['Envío por Correos de Costa Rica', 3000], ['Retiro (coordinar por Instagram)', 0]];
     let cost = ship[0][1];
     const tot = el('div', 'total');
-    const upd = () => { tot.textContent = ''; tot.append(el('span', null, 'Total'), el('span', null, fmt(sub + cost))); };
+    let upd = () => { tot.textContent = ''; tot.append(el('span', null, 'Total'), el('span', null, fmt(sub + cost))); };
     ship.forEach((s, i) => {
       const l = el('label', 'co-opt'); const r = el('input'); r.type = 'radio'; r.name = 'envio'; r.checked = !i;
       r.onchange = () => { cost = s[1]; upd(); };
       l.append(r, el('span', null, s[0]), el('b', null, s[1] ? fmt(s[1]) : 'Gratis')); opts.append(l);
     });
     upd();
-    panel.append(opts, el('div', 'opt-label', 'Pago'), el('p', 'co-pay', 'SINPE Móvil o transferencia. Al confirmar te mostramos el número para pagar, y tu pedido se envía cuando recibimos el comprobante.'), tot);
-    const go = el('button', 'btn btn-dark', 'Realizar el pedido'); go.type = 'button';
-    const note = el('p', 'co-demo', 'Esto es una muestra: en la tienda real aquí se piden nombre, dirección y teléfono, se crea el pedido y a la tienda le llega un correo.');
-    go.onclick = () => { panel.textContent = ''; panel.append(x, el('span', 'eyebrow', 'Pedido de muestra'), el('h3', null, '¡Gracias por tu compra!'), el('p', 'co-pay', 'En la tienda real aquí verías tu número de pedido y los datos de SINPE Móvil para pagar ' + fmt(sub + cost) + '.'), note); save([]); const n = document.getElementById('bagCount'); if (n) n.textContent = '0'; };
+    /* Pago: tarjeta (Tilopay) o SINPE. Los datos de tarjeta vienen escritos de ejemplo y no se pueden cambiar: no se envía nada. */
+    let pay = 'card';
+    const payOpts = el('div', 'co-opts');
+    const card = el('div', 'co-card');
+    [['Nombre en la tarjeta', 'María Rodríguez', 1], ['Número de tarjeta', '4242 4242 4242 4242', 1], ['Vence', '12/28'], ['CVV', '•••']].forEach(f => {
+      const l = el('label', f[2] ? 'full' : null, f[0]); const i = el('input'); i.value = f[1]; i.readOnly = true; i.tabIndex = -1; l.append(i); card.append(l);
+    });
+    const sec = el('p', 'co-secure'); sec.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    sec.append('Pago seguro procesado por Tilopay. La tienda nunca ve los datos de tu tarjeta.'); card.append(sec);
+    const sinpe = el('p', 'co-pay', 'Al confirmar te mostramos el número para pagar, y tu pedido se envía cuando recibimos el comprobante.');
+    sinpe.hidden = true;
+    [['card', 'Tarjeta de crédito o débito'], ['sinpe', 'SINPE Móvil o transferencia']].forEach((o, i) => {
+      const l = el('label', 'co-opt'); const r = el('input'); r.type = 'radio'; r.name = 'pago'; r.checked = !i;
+      r.onchange = () => { pay = o[0]; card.classList.toggle('off', pay !== 'card'); sinpe.hidden = pay === 'card'; go.textContent = pay === 'card' ? 'Pagar ' + fmt(sub + cost) : 'Realizar el pedido'; };
+      const b = el('span', 'cards'); if (!i) ['VISA', 'MC'].forEach(t => b.append(el('i', null, t)));
+      l.append(r, el('span', null, o[1]), b); payOpts.append(l);
+    });
+    panel.append(opts, el('div', 'opt-label', 'Pago'), payOpts, card, sinpe, tot);
+    const go = el('button', 'btn btn-dark', 'Pagar ' + fmt(sub + cost)); go.type = 'button';
+    const oldUpd = upd; upd = () => { oldUpd(); if (go && pay === 'card') go.textContent = 'Pagar ' + fmt(sub + cost); };
+    const note = el('p', 'co-demo', 'Esto es una muestra: no se cobra nada. En la tienda real aquí se piden nombre, dirección y teléfono, la tarjeta se cobra por Tilopay, se crea el pedido y a la tienda le llega un correo.');
+    const done = () => {
+      panel.textContent = '';
+      if (pay === 'card') panel.append(x, el('span', 'eyebrow', 'Pago de muestra'), el('h3', null, '¡Pago aprobado!'), el('p', 'co-pay', 'En la tienda real aquí verías tu número de pedido y el comprobante del cobro de ' + fmt(sub + cost) + ' a tu tarjeta, que también te llega por correo.'), note);
+      else panel.append(x, el('span', 'eyebrow', 'Pedido de muestra'), el('h3', null, '¡Gracias por tu compra!'), el('p', 'co-pay', 'En la tienda real aquí verías tu número de pedido y los datos de SINPE Móvil para pagar ' + fmt(sub + cost) + '.'), note);
+      save([]); const n = document.getElementById('bagCount'); if (n) n.textContent = '0';
+    };
+    go.onclick = () => {
+      if (pay !== 'card') return done();
+      go.disabled = true; panel.textContent = ''; panel.append(el('span', 'eyebrow', 'Tilopay'), el('h3', null, 'Procesando el pago…'), el('div', 'co-spin'), el('p', 'co-pay', 'Confirmando con tu banco. No cierres esta ventana.'));
+      setTimeout(done, 1600);
+    };
     panel.append(go, note);
     box.append(bg, panel); document.body.append(box);
     document.documentElement.style.overflow = 'hidden';
