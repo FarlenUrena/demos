@@ -394,6 +394,21 @@ body.inner .bag-btn{color:var(--cocoa);border-color:var(--line);background:rgba(
 body:not(.on-col) #coleccion{display:none}
 body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
 #coleccion{padding-top:clamp(112px,13vw,150px);min-height:100vh}
+.ct-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-line{background:transparent;color:var(--cocoa);border:1px solid var(--cocoa)}
+.btn-line:hover{background:var(--cocoa);color:var(--ivory)}
+.ctabs .ct-all{margin-left:auto;font-family:var(--sans);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;align-self:center}
+@media (max-width:640px){.ctabs .ct-all{margin-left:0;font-size:.7rem}}
+.filters{align-items:center}
+.col-count{margin-left:auto;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card .ccol{display:none;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:6px 2px 0}
+#coleccion.all-view .card .ccol{display:block}
+.soon-box{grid-column:1/-1;text-align:center;padding:clamp(40px,8vw,90px) 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--sand),var(--ivory))}
+.soon-box h3{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:400;margin:10px 0}
+.soon-box h3 em{font-style:italic;color:var(--cocoa2)}
+.soon-box p{color:var(--muted);max-width:460px;margin:0 auto 24px}
+.soon-box .ct-btns{justify-content:center}
+#coleccion.soon-view #filters{display:none}
 .col-back{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(26px,4vw,40px);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cocoa2);text-decoration:none}
 .col-back span{display:inline-block;transition:transform .45s var(--ease)}
 .col-back:hover span{transform:translateX(-5px)}
@@ -428,7 +443,8 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="MELADE.co inicio">MELADE<span class="tld">.co</span></a>
     <ul class="links">
-      <li><a href="#coleccion">Colección</a></li>
+      <li><a href="#col-bloom">Colección</a></li>
+      <li><a href="#todo">Tienda</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#galeria">Lookbook</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -455,7 +471,7 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
     <h1>Made to move.<br><em>Designed to bloom.</em></h1>
     <p class="lead">Ropa deportiva para mujeres que conocen su fuerza. Piezas cómodas, femeninas y hechas para cada versión de vos.</p>
     <div class="hero-cta">
-      <a class="btn btn-light" href="#coleccion">Ver la colección</a>
+      <a class="btn btn-light" href="#col-bloom">Ver la colección</a>
       <a class="btn btn-ghost" href="https://ig.me/m/melade.co" target="_blank" rel="noopener">Escribir por Instagram</a>    </div>
   </div>
   <div class="dots" id="dots"></div>
@@ -487,14 +503,14 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
         <button class="btn btn-dark" type="submit">Avisame</button>
       </form>
       <p class="notify-msg" id="notifyMsg" role="status" aria-live="polite">Solo te escribimos para avisarte del lanzamiento.</p>
-      <a class="btn btn-dark launch-go" href="#coleccion" data-c="summer-bloom">Ver la colección</a>
+      <a class="btn btn-dark launch-go" href="#col-summer-bloom">Ver la colección</a>
     </div>
   </div>
 </section>
 
 <section class="col-teaser" id="destacada">
   <div class="wrap ct-grid">
-    <a class="ct-stack rv" href="#coleccion" aria-label="Ver la colección Bloom">
+    <a class="ct-stack rv" href="#col-bloom" aria-label="Ver la colección Bloom">
       <img src="img/c21.jpg" alt="" loading="lazy"><img src="img/p07.jpg" alt="Conjunto Petal en el café" loading="lazy"><img src="img/c10.jpg" alt="" loading="lazy">
     </a>
     <div class="ct-info rv">
@@ -502,7 +518,7 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
       <h2>Cinco conjuntos para <em>moverte</em> con vos</h2>
       <p>Chaqueta, top y pantalón acampanado en tonos rosa, arena, crema, marfil y negro. Mirá la colección completa, cada pieza de cerca y armá tu bolsa.</p>
       <div class="ct-names"><span>Petal</span><span>Noir</span><span>Aura</span><span>Luna</span><span>Élan</span></div>
-      <a class="btn btn-dark" href="#coleccion">Ver la colección</a>
+      <div class="ct-btns"><a class="btn btn-dark" href="#col-bloom">Ver la colección</a><a class="btn btn-line" href="#todo">Ver todas las prendas</a></div>
       <span class="ct-from">Desde ₡25.990 · Tallas S y M</span>
     </div>
   </div>
@@ -515,10 +531,17 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
       <div><span class="eyebrow" id="colEyebrow">The Bloom Collection</span><h2 id="colTitle">Diseños que se <em>mueven</em> con vos</h2></div>
       <p id="colDesc">Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa.</p>
     </div>
+    <div class="ctabs rv" id="ctabs" role="tablist" aria-label="Colecciones">
+      <button type="button" role="tab" data-c="bloom" class="on" aria-selected="true">Bloom<small>Nueva</small></button>
+      <button type="button" role="tab" data-c="summer-bloom" aria-selected="false">Summer Bloom<small>Pronto</small></button>
+      <button type="button" role="tab" data-c="all" class="ct-all" aria-selected="false">Todas las prendas</button>
+      <span class="ctabs-line" aria-hidden="true"></span>
+    </div>
     <div class="filters rv" id="filters">
       <button class="on" type="button" data-f="all">Todo</button>
       <button type="button" data-f="claro">Tonos claros</button>
       <button type="button" data-f="oscuro">Tonos oscuros</button>
+      <span class="col-count" id="colCount" aria-live="polite"></span>
     </div>
     <div class="grid" id="grid">
               <article class="card rv has-vid" data-i="0" data-cols="bloom" data-tone="claro" id="p-petal" tabindex="0">
@@ -567,6 +590,7 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
           <div class="sw"></div>
         </article>
             <p class="empty grid-empty" id="gridEmpty" hidden>No hay piezas con ese filtro en esta colección.</p>
+            <div class="soon-box" id="soonBox" hidden><span class="eyebrow">15 de enero · 7:00 pm</span><h3>Summer Bloom <em>llega pronto</em></h3><p>Colores nuevos y telas más frescas. Mientras tanto, mirá la colección Bloom o todas las prendas.</p><div class="ct-btns"><a class="btn btn-dark" href="#lanzamiento">Avisame del lanzamiento</a><a class="btn btn-line" href="#todo">Ver todas las prendas</a></div></div>
     </div>
   </div>
 </section>
@@ -654,7 +678,7 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
 <!-- Lookbook -->
 <div class="lb" id="lb"><img id="lbImg" alt=""><button class="x" type="button" aria-label="Cerrar">×</button><button class="p" type="button" aria-label="Anterior">‹</button><button class="n" type="button" aria-label="Siguiente">›</button></div>
 
-<script id="melade-cols" type="application/json">[{"slug":"bloom","name":"Bloom","label":"Bloom Collection","title":"Diseños que se *mueven* con vos","desc":"Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa."}]</script>
+<script id="melade-cols" type="application/json">[{"slug":"bloom","name":"Bloom","label":"Bloom Collection","title":"Diseños que se *mueven* con vos","desc":"Conjuntos de chaqueta, top y pantalón acampanado. Tocá una pieza para verla de cerca y agregarla a tu bolsa."},{"slug":"summer-bloom","name":"Summer Bloom","label":"Summer Bloom Collection","title":"Lo nuevo *llega pronto*","desc":"La próxima colección de MELADE sale el 15 de enero.","soon":true}]</script>
 <script id="melade-products" type="application/json">[{"id":39,"slug":"petal","name":"Conjunto Petal","price":39990,"imgs":["img/petal-conjunto.jpg","img/c01.jpg","img/c06.jpg","img/c07.jpg","img/c08.jpg","img/p07.jpg","img/p08.jpg","img/p09.jpg"],"colors":[{"slug":"rosa","name":"Rosa","hex":"#ecc5c6"},{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre y aberturas para los pulgares, top cruzado y pantalón acampanado de tiro alto, en rosa. Suave, femenino y listo para moverse con vos.","tag":"Favorito","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/petal.mp4","poster":"reels/petal.jpg"},{"id":49,"slug":"noir","name":"Conjunto Noir","price":25990,"imgs":["img/c10.jpg","img/c12.jpg","img/c11.jpg","img/c05.jpg"],"colors":[{"slug":"negro","name":"Negro","hex":"#141212"},{"slug":"cafe","name":"Café","hex":"#4a2c20"}],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Chaqueta entallada con cierre, top deportivo y pantalón acampanado en negro profundo. El clásico que combina con todo.","tag":"Esencial","tone":"oscuro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"","poster":""},{"id":56,"slug":"aura","name":"Conjunto Aura","price":35990,"imgs":["img/c17.jpg","img/c14.jpg","img/c16.jpg","img/c15.jpg","img/c13.jpg","img/p06.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga de cuello alto y pantalón amplio con cordón, en tono arena. Cómodo para entrenar y para el día a día.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/aura.mp4","poster":"reels/aura.jpg"},{"id":61,"slug":"luna","name":"Conjunto Luna","price":34990,"imgs":["img/c20.jpg","img/c19.jpg","img/c18.jpg","img/p02.jpg","img/p03.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top halter con escote en V y pantalón acampanado de tiro alto, en tono crema. Estiliza la figura y se mueve con vos.","tag":"","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"reels/luna.mp4","poster":"reels/luna.jpg"},{"id":66,"slug":"elan","name":"Conjunto Élan","price":35990,"imgs":["img/c21.jpg","img/c22.jpg","img/c23.jpg","img/c25.jpg","img/c26.jpg","img/c24.jpg"],"colors":[],"sizes":[{"slug":"s","name":"S"},{"slug":"m","name":"M"}],"desc":"Top manga larga con escote redondo y espalda abierta, y pantalón amplio de tiro alto, en marfil. Elegante adelante y con un detalle especial atrás.","tag":"Nuevo","tone":"claro","stock":true,"soon":false,"cols":["bloom"],"label":"Bloom Collection","video":"","poster":""}]</script>
 <footer>
   <div class="wrap"><b>MELADE<span class="tld">.co</span></b><span>Activewear · Costa Rica</span><span>Sitio demo · Propuesta de diseño</span></div>
@@ -682,7 +706,8 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
   <div class="msheet" role="dialog" aria-modal="true" aria-label="Menú">
     <div class="mtop"><span class="brand">MELADE<span class="tld">.co</span></span><button class="close" style="position:static" type="button" data-mclose aria-label="Cerrar menú">×</button></div>
     <nav>
-      <a href="#coleccion">Colección</a>
+      <a href="#col-bloom">Colección</a>
+      <a href="#todo">Tienda · todas las prendas</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#galeria">Lookbook</a>
       <a href="#contacto">Contacto</a>
@@ -986,7 +1011,11 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
         c.classList.toggle('hide', !(okCol && okTone));
         if (okCol && okTone) { shown++; c.classList.add('in'); }
       });
-      const empty = $('#gridEmpty'); if (empty) empty.hidden = shown > 0;
+      const c = COLS.find(x => x.slug === view.col), soon = !!(c && c.soon && !shown);
+      const empty = $('#gridEmpty'); if (empty) empty.hidden = shown > 0 || soon;
+      const sb = $('#soonBox'); if (sb) sb.hidden = !soon;
+      const sec = $('#coleccion'); sec.classList.toggle('all-view', view.col === 'all'); sec.classList.toggle('soon-view', soon);
+      const cnt = $('#colCount'); if (cnt) cnt.textContent = shown + (shown === 1 ? ' prenda' : ' prendas');
     };
     anim && document.startViewTransition && !reduce ? document.startViewTransition(run) : run();
   }
@@ -1006,7 +1035,10 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
     moveLine();
     applyView(anim);
   }
-  $('#ctabs') && ($('#ctabs').onclick = e => { const b = e.target.closest('button'); if (b) selectCol(b.dataset.c, true); });
+  const colHash = () => view.col === 'all' ? '#todo' : '#col-' + view.col;
+  $('#ctabs') && ($('#ctabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.c === view.col) return; selectCol(b.dataset.c, true); history.replaceState(null, '', colHash()); });
+  /* Nombre de la colección en cada tarjeta (se ve en "Todas las prendas") */
+  $$('.card').forEach(c => { const p = P[+c.dataset.i], m = c.querySelector('.meta'); if (p && m) m.after(el('div', 'ccol', p.label || '')); });
   addEventListener('resize', moveLine);
   requestAnimationFrame(moveLine);
   $('#filters').onclick = e => {
@@ -1017,7 +1049,6 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
   };
   applyView(false);
   /* "Ver la colección" del lanzamiento abre su pestaña */
-  $$('.launch-go').forEach(a => a.addEventListener('click', () => a.dataset.c && selectCol(a.dataset.c, false)));
 
   /* Detalle: elemento compartido (FLIP) + lupa */
   const ov = $('#ov'), dImg = $('#dImg'), imgbox = $('#imgbox'), lens = $('#lens');
@@ -1077,7 +1108,7 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
     const to = srcCard && (srcCard.querySelector('.ph') || srcCard);
     if (to && !reduce && noFlip !== true) flip(dImg, to, dImg.src, true);
     ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = '';
-    history.replaceState(null, '', document.body.classList.contains('on-col') ? '#coleccion' : location.pathname + location.search);
+    history.replaceState(null, '', document.body.classList.contains('on-col') ? colHash() : location.pathname + location.search);
     srcCard && srcCard.focus({ preventScroll: true });
   }
   $$('.card').forEach(c => {
@@ -1224,19 +1255,21 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
   });
 
   /* Colección en vista aparte: #coleccion, #col-… y #p-… abren la colección; lo demás vuelve al inicio */
-  const isColHash = h => /^#(coleccion|col-.+|p-.+)$/.test(h);
+  const isColHash = h => /^#(coleccion|todo|col-.+|p-.+)$/.test(h);
   function setView(col, target, anim) {
     const body = document.body, was = body.classList.contains('on-col');
+    const mc = col && String(target || '').match(/^#(?:col-(.+)|(todo))$/);
     const run = () => {
+      if (mc) selectCol(mc[2] ? 'all' : decodeURIComponent(mc[1]), false);
       body.classList.toggle('on-col', col); body.classList.toggle('inner', col);
-      if (col) { if (!was) scrollTo(0, 0); }
+      if (col) { if (!was || mc) scrollTo(0, 0); }
       else if (target && target !== '#inicio') { const t = document.querySelector(target); t && t.scrollIntoView(); }
       else scrollTo(0, 0);
       onScroll();
+      if (col) requestAnimationFrame(moveLine);
     };
-    if (anim && was !== col && document.startViewTransition && !reduce) document.startViewTransition(run);
+    if (anim && (was !== col || mc) && document.startViewTransition && !reduce) document.startViewTransition(run);
     else run();
-    if (col && !was) requestAnimationFrame(moveLine);
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
@@ -1252,8 +1285,6 @@ body.on-col>section:not(#coleccion),body.on-col>.marquee{display:none}
   /* Abrir un producto desde un enlace (#p-nombre), p. ej. desde la bolsa o el pago */
   const fromHash = () => {
     if (isColHash(location.hash)) setView(true, location.hash, false);
-    const mc = location.hash.match(/^#col-(.+)$/);
-    if (mc) { selectCol(decodeURIComponent(mc[1]), false); return; }
     const m = location.hash.match(/^#p-(.+)$/); if (!m) return;
     const c = document.getElementById('p-' + decodeURIComponent(m[1])); if (!c) return;
     const pc = P[+c.dataset.i];
