@@ -2,7 +2,7 @@
 <html lang="es">
 <head><script>/*dominio*/if(location.hostname==='farlenurena.github.io')location.replace('https://code-craftz.com'+location.pathname+location.search+location.hash)</script><script>/*visitas*/(function(){try{var q=new URLSearchParams(location.search).get('yo');if(q==='1')localStorage.setItem('cc-yo','1');if(q==='0')localStorage.removeItem('cc-yo');if(location.hostname!=='code-craftz.com'||localStorage.getItem('cc-yo'))return}catch(e){return}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-4KYE53QZ8R';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-4KYE53QZ8R')})()</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Sasha's Beauty · Cejas, pestañas y estética avanzada en Pérez Zeledón</title>
 <meta name="description" content="Sasha's Beauty by Valeria Chacón Solís: microblading, microshading, powder brows, lifting de pestañas, relleno labial y estética avanzada en Pérez Zeledón y Buenos Aires.">
@@ -40,13 +40,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;
 .mono{display:flex;align-items:center;gap:.7rem;color:#fff}
 .mono b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;letter-spacing:-.06em;color:var(--gold-l);border:1px solid rgba(230,205,151,.5);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
 .mono span{font-family:'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem}
-.nav ul .cita-m{display:none}
 .nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.85rem;letter-spacing:.08em;color:#f3e6ea}
 .nav ul a:hover{color:var(--gold-l)}
-.hb{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;color:#fff}
-.hb span,.hb::before,.hb::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
-.hb::before{top:15px}.hb span{top:21px}.hb::after{top:27px}
-.nav.abierto .hb::before{transform:translateY(6px) rotate(45deg)}.nav.abierto .hb span{opacity:0}.nav.abierto .hb::after{transform:translateY(-6px) rotate(-45deg)}
 .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:500;font-size:.92rem;letter-spacing:.04em;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.3)}
@@ -137,16 +132,7 @@ footer{background:#0e0a0c;color:#8f7d85;text-align:center;padding:1.6rem 1rem;fo
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .hb{display:block}
-  .nav ul{position:absolute;top:68px;left:0;right:0;height:calc(100svh - 68px);flex-direction:column;gap:0;padding:1.5rem 6% 2rem;background:#151013;font-family:'Cormorant Garamond',serif;font-size:1.7rem;letter-spacing:.04em;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-  .nav ul li{border-bottom:1px solid rgba(230,205,151,.18)}
-  .nav ul a{display:block;padding:1rem 0}
-  .nav ul .cita-m{display:block;border:0;margin-top:1.4rem}
-  .nav ul .cita-m a{display:inline-flex;font-family:inherit;font-size:.95rem;padding:.85rem 1.6rem;border-radius:999px;background:var(--gold-l);color:#151013}
-  .nav.abierto{background:#151013;backdrop-filter:none}
-  body.menu-abierto .float-wa{display:none}
-  .nav.abierto ul{opacity:1;visibility:visible}
-  body.menu-abierto{overflow:hidden}
+  .nav ul{display:none}
   .hero .wrap,.about .wrap{grid-template-columns:1fr}
   .hero{text-align:center}
   .hero p.lead{margin-inline:auto}
@@ -166,6 +152,20 @@ footer{background:#0e0a0c;color:#8f7d85;text-align:center;padding:1.6rem 1rem;fo
   .about-img .mini{right:-6px}
   .g .wide{grid-column:span 2}
 }
+/* barra inferior tipo app (solo celular) */
+.tabbar{display:none}
+@media (max-width:900px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(21,16,19,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(230,205,151,.2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:.68rem;letter-spacing:.04em;color:#bfaeb5;-webkit-tap-highlight-color:transparent}
+  .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a.activo{color:var(--gold-l)}
+  .tabbar a.cita{color:#151013}
+  .tabbar a.cita span.ic{display:grid;place-items:center;width:46px;height:46px;margin-top:-22px;border-radius:50%;background:var(--wa);box-shadow:0 6px 18px rgba(0,0,0,.35);border:3px solid #151013}
+  .tabbar a.cita span.ic svg{fill:#fff;stroke:none;width:24px;height:24px}
+  .tabbar a.cita b{font-weight:500;color:#e9dde2}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .float-wa{display:none!important}
+}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.float-wa{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -179,9 +179,7 @@ footer{background:#0e0a0c;color:#8f7d85;text-align:center;padding:1.6rem 1rem;fo
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#galeria">Galería</a></li>
       <li><a href="#visitanos">Sedes</a></li>
-      <li class="cita-m"><a href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar cita</a></li>
     </ul>
-    <button class="hb" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
     <a class="btn btn-line" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener" style="padding:.6rem 1.2rem;font-size:.82rem">Agendar cita</a>
   </div>
 </nav>
@@ -346,8 +344,10 @@ footer{background:#0e0a0c;color:#8f7d85;text-align:center;padding:1.6rem 1rem;fo
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8m8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.1-1.2-6.1-3.5-8.4"/></svg>
 </a>
 
+<nav class="tabbar" aria-label="Navegación"><a href="#inicio" data-sec="inicio" class="activo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a><a href="#servicios" data-sec="servicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg><span>Servicios</span></a><a class="cita" href="https://wa.me/50661503980?text=Hola%20Sasha's%20Beauty%2C%20quisiera%20agendar%20una%20cita" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.11-1.88-.12-.43-.14-.99-.32-1.7-.63-3-1.3-4.95-4.3-5.1-4.5-.15-.2-1.2-1.6-1.2-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.33-.3.5l-.45.53c-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.13.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.7-.17 1.4Z"/></svg></span><b>Cita</b></a><a href="#galeria" data-sec="galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Galería</span></a><a href="#visitanos" data-sec="visitanos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Sedes</span></a></nav>
 <script>
-(()=>{const n=document.getElementById('nav'),b=n.querySelector('.hb');const t=v=>{n.classList.toggle('abierto',v);document.body.classList.toggle('menu-abierto',v);b.setAttribute('aria-expanded',v)};b.addEventListener('click',()=>t(!n.classList.contains('abierto')));n.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>t(false)))})();
+(()=>{const ts=[...document.querySelectorAll('.tabbar a[data-sec]')];const secs=ts.map(t=>document.getElementById(t.dataset.sec)).filter(Boolean);const marca=()=>{const y=innerHeight*.4;let act=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=y)act=s});ts.forEach(t=>t.classList.toggle('activo',t.dataset.sec===act.id))};addEventListener('scroll',marca,{passive:true});marca()})();
+
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
