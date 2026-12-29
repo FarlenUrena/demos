@@ -155,6 +155,21 @@
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.fab{animation:none}html{scroll-behavior:auto}}
 </style>
+<style>/*menu-movil*/
+.mm-hb{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;color:inherit;flex:none;margin-left:6px}
+.mm-hb span,.mm-hb::before,.mm-hb::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
+.mm-hb::before{top:15px}.mm-hb span{top:21px}.mm-hb::after{top:27px}
+.mm-abierto .mm-hb::before{transform:translateY(6px) rotate(45deg)}.mm-abierto .mm-hb span{opacity:0}.mm-abierto .mm-hb::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:860px){
+ .mm-hb{display:block}
+ .mm-abierto ul.mm-panel{display:flex!important;flex-direction:column;align-items:stretch;gap:0;position:fixed;z-index:999;overflow-y:auto;margin:0;padding:1.4rem 6% 2rem;list-style:none;font-size:1.45rem!important;box-sizing:border-box}
+ .mm-abierto ul.mm-panel a{font-size:inherit!important;color:inherit}
+ .mm-abierto ul.mm-panel li{border-bottom:1px solid rgba(128,128,128,.22)}
+ .mm-abierto ul.mm-panel a{display:block;padding:.95rem 0}
+ body.mm-bloq{overflow:hidden}
+ body.mm-bloq .float-wa,body.mm-bloq .wa-float,body.mm-bloq .fab{display:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -168,6 +183,7 @@
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a class="btn btn-gold" href="https://ig.me/m/clinicasymmetrycr" target="_blank" rel="noopener">Agendar</a>
+  <button class="mm-hb" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
   </div>
 </header>
 
@@ -363,5 +379,12 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script>/*menu-movil*/(()=>{const h=document.querySelector('header#top');if(!h)return;const ul=h.querySelector('ul');const b=h.querySelector('.mm-hb');ul.classList.add('mm-panel');
+const fondo=()=>{const solido=c=>{const m=(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(',').map(x=>parseFloat(x));if(v.length>3&&v[3]===0)return null;return `rgb(${v[0]},${v[1]},${v[2]})`};
+for(const e of [h,h.firstElementChild,document.body,document.documentElement]){const c=e&&solido(getComputedStyle(e).backgroundColor);if(c)return c}
+const t=getComputedStyle(h).color.match(/\d+/g).map(Number);return (t[0]+t[1]+t[2])/3>128?'#151515':'#ffffff'};
+const pos=()=>{const top=h.getBoundingClientRect().bottom;Object.assign(ul.style,{top:top+'px',left:'0px',width:innerWidth+'px',height:(innerHeight-top)+'px'});const r=ul.getBoundingClientRect();if(Math.abs(r.top-top)>1)ul.style.top=(2*top-r.top)+'px';if(Math.abs(r.left)>1)ul.style.left=(-r.left)+'px'};
+const t=v=>{h.classList.toggle('mm-abierto',v);document.body.classList.toggle('mm-bloq',v);b.setAttribute('aria-expanded',v);if(v){const bg=fondo();ul.style.background=bg;const n=(bg.match(/\d+/g)||[255,255,255]).slice(0,3).map(Number);const tx=(n[0]*.3+n[1]*.59+n[2]*.11)<140?'#ffffff':'#222222';ul.style.color=tx;b.style.color=tx;pos()}else{ul.removeAttribute('style');b.style.color=''}};
+b.addEventListener('click',()=>t(!h.classList.contains('mm-abierto')));ul.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>t(false)));addEventListener('resize',()=>{if(h.classList.contains('mm-abierto'))pos()})})();</script>
 </body>
 </html>
