@@ -443,7 +443,7 @@ $('#tape2').innerHTML=('<span>'+T2+'</span>').repeat(6);
 /* partículas: el nombre se arma con puntos y se dispersa con el dedo */
 (()=>{const cv=$('#parts'),x=cv.getContext('2d');let W,H,pts=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2);
  const COLS=['#ecebe6','#ecebe6','#ecebe6','#3dff8f','#b46bff','#ff2e45'];
- function build(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ function build(){W=cv.clientWidth;H=cv.clientHeight;if(!W||!H){pts=[];return}cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
   const fs=Math.min(W*0.2,190);ox.fillStyle='#fff';ox.textAlign='center';ox.textBaseline='middle';
   ox.font=fs+'px "Pirata One", serif';
@@ -452,13 +452,13 @@ $('#tape2').innerHTML=('<span>'+T2+'</span>').repeat(6);
   const d=ox.getImageData(0,0,W,H).data,step=W<640?5:6,old=pts;pts=[];
   for(let y=0;y<H;y+=step)for(let xx=0;xx<W;xx+=step){if(d[(y*W+xx)*4+3]>128){const q=old[pts.length];pts.push({tx:xx,ty:y,x:q?q.x:Math.random()*W,y:q?q.y:Math.random()*H,vx:0,vy:0,c:COLS[Math.random()*COLS.length|0],r:Math.random()*1.2+1})}}
   if(RM)pts.forEach(p=>{p.x=p.tx;p.y=p.ty});}
- function tick(){x.clearRect(0,0,W,H);for(const p of pts){const dx=p.x-m.x,dy=p.y-m.y,dd=dx*dx+dy*dy;if(dd<9000){const f=(9000-dd)/9000*6;const a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}
+ function tick(){if(!pts.length&&cv.clientWidth)build();x.clearRect(0,0,W,H);for(const p of pts){const dx=p.x-m.x,dy=p.y-m.y,dd=dx*dx+dy*dy;if(dd<9000){const f=(9000-dd)/9000*6;const a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}
   p.vx+=(p.tx-p.x)*.06;p.vy+=(p.ty-p.y)*.06;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r)}
   if(!RM)requestAnimationFrame(tick)}
  const mv=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;m.x=t.clientX-r.left;m.y=t.clientY-r.top};
  const hero=$('#inicio');hero.addEventListener('pointermove',mv);hero.addEventListener('touchmove',mv,{passive:true});hero.addEventListener('pointerleave',()=>{m.x=m.y=-999});hero.addEventListener('touchend',()=>{m.x=m.y=-999});
  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cv.clientWidth!==W)build()},200)});
- (document.fonts?document.fonts.load('100px "Pirata One"'):Promise.resolve()).finally(()=>{build();tick()});})();
+ (document.fonts?document.fonts.load('100px "Pirata One"'):Promise.resolve()).catch(()=>{}).then(()=>{try{build()}catch(e){}tick()});})();
 
 /* parallax del fondo */
 const hb=$('#heroBg');if(!RM)addEventListener('scroll',()=>{if(scrollY<innerHeight*1.2)hb.style.transform='translateY('+scrollY*.35+'px) scale(1.05)'},{passive:true});
