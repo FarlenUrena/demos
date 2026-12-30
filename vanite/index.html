@@ -280,8 +280,8 @@
       </div>
     </div>
     <div class="hero-art reveal">
-      <figure class="a"><img src="img/p01.jpg" alt="Modelo con vestido largo azul marino con encaje"></figure>
-      <figure class="b"><img src="img/p06.jpg" alt="Modelo con vestido largo de lentejuelas azul"></figure>
+      <figure class="a" data-fade="img/p04.jpg,img/p07.jpg"><img src="img/p01.jpg" alt="Modelo con vestido largo azul marino con encaje"></figure>
+      <figure class="b" data-fade="img/p02.jpg,img/p09.jpg"><img src="img/p06.jpg" alt="Modelo con vestido largo de lentejuelas azul"></figure>
       <div class="stamp"><img src="img/logo.jpg" alt="Logo de Vanité"><div><b>Vanité</b><small>Nueva colección</small></div></div>
     </div>
   </div>
@@ -470,6 +470,199 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
+<!-- efectos -->
+<style>
+  /* crossfade entre páginas (inicio ↔ tienda) con la barra fija como elemento compartido */
+  @view-transition{navigation:auto}
+  header{view-transition-name:site-top}
+  ::view-transition-old(root){animation:.32s ease both fx-out}
+  ::view-transition-new(root){animation:.42s ease .06s both fx-in}
+  @keyframes fx-out{to{opacity:0;filter:blur(6px)}}
+  @keyframes fx-in{from{opacity:0;filter:blur(6px)}}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+
+  /* blur al aparecer */
+  .reveal{filter:blur(8px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+  .reveal.in{filter:none}
+
+  /* crossfade de fotos en el hero */
+  .hero-art figure{position:relative}
+  .hero-art figure img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+  .hero-art figure img.on{opacity:1}
+
+  /* tarjetas: ver de cerca */
+  .ph{cursor:zoom-in}
+  .ph .zoom{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,253,250,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+  .ph .zoom svg{width:18px;height:18px}
+  .card:hover .ph .zoom,.ph:focus-visible .zoom{opacity:1;transform:none}
+  @media (hover:none){.ph .zoom{opacity:1;transform:none}}
+
+  /* vista de cerca (elemento compartido + lupa) */
+  .qv{position:fixed;inset:0;z-index:105;display:none;align-items:center;justify-content:center;padding:20px}
+  .qv.open{display:flex}
+  .qv-shade{position:absolute;inset:0;background:rgba(20,29,39,.38);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+  .qv-box{position:relative;background:var(--white);border-radius:24px;width:min(900px,100%);max-height:calc(100dvh - 40px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 80px rgba(20,29,39,.3)}
+  .qv-media{position:relative;overflow:hidden;background:var(--mist);aspect-ratio:3/4;touch-action:pan-y}
+  .qv-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;cursor:zoom-in}
+  .qv-media.zoomed{touch-action:none}
+  .qv-media.zoomed img{cursor:zoom-out}
+  .qv-lens{position:absolute;width:180px;height:180px;border-radius:50%;border:3px solid var(--white);box-shadow:0 12px 34px rgba(20,29,39,.35);background-repeat:no-repeat;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+  .qv-lens.on{opacity:1;transform:none}
+  .qv-hint{position:absolute;left:12px;bottom:12px;background:rgba(255,253,250,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:.76rem;color:var(--ink);pointer-events:none;transition:opacity .3s}
+  .qv-media.zoomed .qv-hint,.qv-media.lensing .qv-hint{opacity:0}
+  .qv-info{padding:clamp(24px,4vw,40px);display:grid;gap:10px;align-content:center}
+  .qv-info h3{font-size:clamp(1.6rem,3vw,2.1rem)}
+  .qv-info .price{font-size:1.15rem}
+  .qv-info p{color:var(--muted);font-size:.95rem}
+  .qv-info .sizes button{width:44px;height:40px}
+  .qv-info .add{padding:14px;font-size:.95rem;margin-top:14px}
+  .qv-x{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,250,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(20,29,39,.15)}
+  .qv.novt.open .qv-shade{animation:fx-fade .3s ease both}
+  .qv.novt.open .qv-box{animation:fx-pop .35s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes fx-fade{from{opacity:0}}
+  @keyframes fx-pop{from{opacity:0;transform:scale(.96);filter:blur(6px)}}
+  ::view-transition-group(qv-pic){animation-duration:.5s}
+  @media (max-width:700px){
+    .qv{padding:0;align-items:flex-end}
+    .qv-box{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:94dvh}
+    .qv-media{aspect-ratio:auto;height:58dvh}
+    .qv-lens{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{filter:none}
+    .hero-art figure img{transition:none}
+    ::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none}
+  }
+</style>
+<div class="qv" id="qv" aria-hidden="true">
+  <div class="qv-shade" data-qclose></div>
+  <div class="qv-box" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <button type="button" class="qv-x" data-qclose aria-label="Cerrar">×</button>
+    <div class="qv-media" id="qvMedia"><img id="qvImg" alt=""><div class="qv-lens" id="qvLens"></div><span class="qv-hint" id="qvHint">Pase el cursor para ver de cerca</span></div>
+    <div class="qv-info">
+      <span class="eyebrow" id="qvCat"></span>
+      <h3 id="qvTitle"></h3>
+      <span class="price" id="qvPrice"></span>
+      <p id="qvDesc"></p>
+      <div class="sizes" id="qvSizes"></div>
+      <button type="button" class="add" id="qvAdd"><svg class="ic"><use href="#i-bag"/></svg>Agregar a la bolsa</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var canVT=!!document.startViewTransition&&!reduce;
+  function vt(fn){if(canVT) return document.startViewTransition(fn).finished.catch(function(){}); fn(); return Promise.resolve();}
+
+  /* crossfade en el hero */
+  document.querySelectorAll('[data-fade]').forEach(function(fig,k){
+    var first=fig.querySelector('img'); first.classList.add('on');
+    fig.dataset.fade.split(',').forEach(function(src){var i=new Image(); i.src=src; i.alt=''; i.setAttribute('aria-hidden','true'); fig.append(i);});
+    if(reduce) return;
+    var imgs=fig.querySelectorAll('img'), n=0;
+    setTimeout(function(){setInterval(function(){if(document.hidden) return; imgs[n].classList.remove('on'); n=(n+1)%imgs.length; imgs[n].classList.add('on');},5200);},k*2600);
+  });
+
+  /* categorías del filtro: las tarjetas se acomodan con transición compartida */
+  var fb=document.querySelectorAll('.filters button');
+  fb.forEach(function(b){
+    var orig=b.onclick; if(!orig) return;
+    b.onclick=function(){
+      if(!canVT){orig.call(b); return;}
+      var cards=[].slice.call(document.querySelectorAll('#tienda .card'));
+      cards.forEach(function(c,i){c.style.viewTransitionName='card-'+i;});
+      vt(function(){orig.call(b);}).then(function(){cards.forEach(function(c){c.style.viewTransitionName='';});});
+    };
+  });
+
+  /* vista de cerca */
+  var qv=document.getElementById('qv'); if(!qv) return;
+  var media=document.getElementById('qvMedia'), big=document.getElementById('qvImg'), lens=document.getElementById('qvLens'), hint=document.getElementById('qvHint');
+  var CATS={vestidos:'Vestidos',blusas:'Blusas',pantalones:'Pantalones',abrigos:'Abrigos'};
+  var cur=null, curImg=null, lastFocus=null, Z=2.4;
+  var touch=matchMedia('(hover:none)').matches;
+  hint.textContent=touch?'Toque la foto para ampliar':'Pase el cursor para ver de cerca';
+  var ZI='<span class="zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>';
+  document.querySelectorAll('.card .ph').forEach(function(ph){
+    var card=ph.closest('.card');
+    ph.insertAdjacentHTML('beforeend',ZI);
+    ph.tabIndex=0; ph.setAttribute('role','button'); ph.setAttribute('aria-label','Ver de cerca: '+card.querySelector('h3').textContent);
+    ph.addEventListener('click',function(){open(card)});
+    ph.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); open(card)}});
+  });
+  function fill(card){
+    var img=card.querySelector('.ph img');
+    big.src=img.currentSrc||img.src; big.alt=img.alt;
+    document.getElementById('qvCat').textContent=CATS[card.dataset.cat]||'Vanité';
+    document.getElementById('qvTitle').textContent=card.querySelector('h3').textContent;
+    document.getElementById('qvPrice').innerHTML=card.querySelector('.price').innerHTML;
+    document.getElementById('qvDesc').textContent=card.querySelector('.body small').textContent+'. Escoja su talla y agréguelo a la bolsa; le confirmamos por WhatsApp.';
+    var s=document.getElementById('qvSizes'); s.innerHTML=card.querySelector('.sizes').innerHTML;
+  }
+  function open(card){
+    cur=card; curImg=card.querySelector('.ph img'); lastFocus=document.activeElement;
+    unzoom();
+    qv.classList.toggle('novt',!canVT);
+    if(canVT) curImg.style.viewTransitionName='qv-pic';
+    vt(function(){
+      curImg.style.viewTransitionName='';
+      fill(card); qv.classList.add('open'); qv.setAttribute('aria-hidden','false');
+      document.documentElement.style.overflow='hidden';
+      if(canVT) big.style.viewTransitionName='qv-pic';
+    }).then(function(){big.style.viewTransitionName=''; qv.querySelector('.qv-x').focus({preventScroll:true});});
+  }
+  function close(){
+    if(!qv.classList.contains('open')) return;
+    unzoom();
+    var r=curImg&&curImg.getBoundingClientRect(), visible=r&&r.bottom>0&&r.top<innerHeight&&r.width>0;
+    if(canVT&&visible) big.style.viewTransitionName='qv-pic';
+    vt(function(){
+      big.style.viewTransitionName='';
+      qv.classList.remove('open'); qv.setAttribute('aria-hidden','true');
+      document.documentElement.style.overflow='';
+      if(canVT&&visible) curImg.style.viewTransitionName='qv-pic';
+    }).then(function(){if(curImg) curImg.style.viewTransitionName=''; if(lastFocus) lastFocus.focus({preventScroll:true});});
+  }
+  qv.querySelectorAll('[data-qclose]').forEach(function(e){e.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close()});
+  document.getElementById('qvSizes').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||!cur) return;
+    var i=[].indexOf.call(this.children,b);
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+    var cs=cur.querySelectorAll('.sizes button'); if(cs[i]) cs[i].click();
+  });
+  document.getElementById('qvAdd').addEventListener('click',function(){
+    if(!cur) return; cur.querySelector('.add').click();
+    var b=this, old=b.innerHTML; b.classList.add('ok'); b.textContent='¡Agregado!'; setTimeout(function(){b.classList.remove('ok'); b.innerHTML=old},1000);
+  });
+
+  /* lupa (con mouse) y ampliar con el dedo (celular) */
+  function pos(e){var r=media.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height};}
+  function lensAt(e){
+    var p=pos(e), L=180;
+    if(p.x<0||p.y<0||p.x>p.w||p.y>p.h){lens.classList.remove('on'); media.classList.remove('lensing'); return;}
+    lens.style.left=(p.x-L/2)+'px'; lens.style.top=(p.y-L/2)+'px';
+    lens.style.backgroundImage='url("'+big.src+'")';
+    lens.style.backgroundSize=(p.w*Z)+'px '+(p.h*Z)+'px';
+    lens.style.backgroundPosition=(-(p.x*Z-L/2))+'px '+(-(p.y*Z-L/2))+'px';
+    lens.classList.add('on'); media.classList.add('lensing');
+  }
+  function pan(e){var p=pos(e); big.style.transformOrigin=(p.x/p.w*100)+'% '+(p.y/p.h*100)+'%';}
+  function unzoom(){media.classList.remove('zoomed','lensing'); big.style.transform=''; lens.classList.remove('on');}
+  media.addEventListener('pointermove',function(e){
+    if(e.pointerType==='mouse'&&innerWidth>700) lensAt(e);
+    else if(media.classList.contains('zoomed')) pan(e);
+  });
+  media.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){lens.classList.remove('on'); media.classList.remove('lensing');}});
+  media.addEventListener('click',function(e){
+    if(e.pointerType==='mouse'&&innerWidth>700) return;
+    if(media.classList.contains('zoomed')){unzoom(); return;}
+    pan(e); media.classList.add('zoomed'); big.style.transform='scale(2.2)';
+  });
+})();
+</script>
+<!-- /efectos -->
 <!-- menu-movil -->
 <style>
 .mm-btn{display:none}
